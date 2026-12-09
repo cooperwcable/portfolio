@@ -98,12 +98,13 @@ function renderGrid(c) {
     const thumb = it.thumb ? `<img src="${mediaUrl(it.thumb)}" alt="" loading="lazy">` : "";
     const others = content.categories.filter((o) => o.slug !== c.slug).map((o) => `<option value="${o.slug}">${esc(o.title)}</option>`).join("");
     li.innerHTML = `
-      <div class="thumb">${thumb}<span class="badge">${it.type}</span>${isCover ? '<span class="cover-flag">★ Home cover</span>' : ""}<span class="pos">${idx + 1}</span></div>
+      <div class="thumb">${thumb}<span class="badge">${it.type}</span>${isCover ? '<span class="cover-flag">★ Home cover</span>' : ""}<span class="pos">${idx + 1}</span>${it.type === "video" && !/\.mp4$/i.test(it.src) ? '<button class="convert" title="This format may only play in Safari">⚠ Fix for all browsers</button>' : ""}</div>
       <input class="title" placeholder="Caption (optional)" value="${esc(it.title)}" aria-label="Caption">
       <div class="actions">
         <button class="left" title="Move earlier" aria-label="Move earlier">←</button>
         <button class="right" title="Move later" aria-label="Move later">→</button>
         <button class="cover ${isCover ? "is-cover" : ""}" title="Use as home page cover" aria-label="Use as home page cover">★</button>
+        ${it.type === "video" ? '<button class="frame" title="Choose thumbnail" aria-label="Choose thumbnail">🎞</button>' : ""}
         <select class="move" aria-label="Move to another category"><option value="">Move…</option>${others}</select>
         <button class="del" title="Remove" aria-label="Remove">🗑</button>
       </div>`;
@@ -112,6 +113,11 @@ function renderGrid(c) {
     $(".left", li).onclick = () => moveItem(c, idx, idx - 1);
     $(".right", li).onclick = () => moveItem(c, idx, idx + 1);
     $(".cover", li).onclick = () => { c.cover = it.thumb || it.poster || it.src; saveContent("Home page cover updated ✓").then(() => renderGrid(cat(c.slug))); };
+    if (it.type === "video") {
+      $(".frame", li).onclick = () => openThumbPicker(c.slug, it);
+      const conv = $(".convert", li);
+      if (conv) conv.onclick = (e) => { e.stopPropagation(); convertVideo(c.slug, it, conv); };
+    }
     $(".move", li).onchange = async (e) => {
       const to = e.target.value;
       if (!to) return;
@@ -181,29 +187,167 @@ function uploadOne(url, file, onProgress) {
   });
 }
 
-// Grab a frame from a video file in the browser to use as its thumbnail.
-function grabPoster(file) {
-  return new Promise((resolve) => {
+// ---------- video thumbnails ----------
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+// Load a video into a hidden <video> that is attached to the page.
+// (Safari only hands back real pixels for videos that are in the page; otherwise frames come out black.)
+function loadVideo(src) {
+  return new Promise((resolve, reject) => {
     const v = document.createElement("video");
-    const objUrl = URL.createObjectURL(file);
-    const done = (blob) => { URL.revokeObjectURL(objUrl); resolve(blob); };
-    const timer = setTimeout(() => done(null), 20000);
     v.muted = true;
     v.playsInline = true;
     v.preload = "auto";
-    v.onerror = () => { clearTimeout(timer); done(null); };
-    v.onloadedmetadata = () => { v.currentTime = Math.min(1, (v.duration || 0) * 0.1); };
-    v.onseeked = () => {
-      const scale = Math.min(1, 1600 / v.videoWidth);
-      const cv = document.createElement("canvas");
-      cv.width = Math.round(v.videoWidth * scale);
-      cv.height = Math.round(v.videoHeight * scale);
-      if (!cv.width || !cv.height) { clearTimeout(timer); return done(null); }
-      cv.getContext("2d").drawImage(v, 0, 0, cv.width, cv.height);
-      cv.toBlob((b) => { clearTimeout(timer); done(b); }, "image/jpeg", 0.85);
-    };
-    v.src = objUrl;
+    Object.assign(v.style, { position: "fixed", left: "0", top: "0", width: "320px", opacity: "0", pointerEvents: "none", zIndex: "-1" });
+    const timer = setTimeout(() => { v.remove(); reject(new Error("Timed out reading the video.")); }, 30000);
+    v.onloadeddata = () => { clearTimeout(timer); resolve(v); };
+    v.onerror = () => { clearTimeout(timer); v.remove(); reject(new Error("This browser can't read the video.")); };
+    document.body.appendChild(v);
+    v.src = src;
   });
+}
+
+// Wait until the frame at the new position has actually been decoded and shown.
+function nextFrame(v) {
+  return new Promise((res) => {
+    if (v.requestVideoFrameCallback) {
+      let done = false;
+      v.requestVideoFrameCallback(() => { done = true; res(); });
+      setTimeout(() => { if (!done) res(); }, 300);
+    } else setTimeout(res, 150);
+  });
+}
+
+async function seekTo(v, t) {
+  await new Promise((res) => { v.onseeked = res; v.currentTime = Math.max(0.01, Math.min(t, v.duration - 0.05)); });
+  await nextFrame(v);
+}
+
+// How "interesting" a frame is: brightness + contrast. Pure black frames score ~0.
+function frameScore(v) {
+  const cv = document.createElement("canvas");
+  cv.width = 96;
+  cv.height = Math.max(1, Math.round(96 * v.videoHeight / v.videoWidth));
+  const ctx = cv.getContext("2d", { willReadFrequently: true });
+  ctx.drawImage(v, 0, 0, cv.width, cv.height);
+  const d = ctx.getImageData(0, 0, cv.width, cv.height).data;
+  let s = 0, s2 = 0;
+  for (let i = 0; i < d.length; i += 4) { const l = 0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2]; s += l; s2 += l * l; }
+  const n = d.length / 4, mean = s / n, sd = Math.sqrt(Math.max(0, s2 / n - mean * mean));
+  return { mean, sd, score: sd + 0.3 * mean, black: mean < 3 && sd < 3 };
+}
+
+function frameToJpeg(v) {
+  const scale = Math.min(1, 1600 / v.videoWidth);
+  const cv = document.createElement("canvas");
+  cv.width = Math.round(v.videoWidth * scale);
+  cv.height = Math.round(v.videoHeight * scale);
+  cv.getContext("2d").drawImage(v, 0, 0, cv.width, cv.height);
+  return new Promise((res) => cv.toBlob(res, "image/jpeg", 0.88));
+}
+
+// Make a poster JPEG. With no time given, try several points in the video and keep the best-looking frame.
+async function capturePoster(src, time = null) {
+  const v = await loadVideo(src);
+  try {
+    let best = time;
+    if (best == null) {
+      let top = -1;
+      for (const f of [0.15, 0.3, 0.45, 0.6, 0.75, 0.9]) {
+        await seekTo(v, v.duration * f);
+        const s = frameScore(v);
+        if (s.score > top) { top = s.score; best = v.currentTime; }
+      }
+    }
+    await seekTo(v, best);
+    if (frameScore(v).black) {
+      // Safari sometimes needs the video to actually play before it gives up real pixels.
+      try { await v.play(); await sleep(250); v.pause(); } catch {}
+      if (frameScore(v).black) return null;
+    }
+    return { blob: await frameToJpeg(v), time: v.currentTime };
+  } finally {
+    v.remove();
+  }
+}
+
+// Width/height of a local file before uploading (so portrait videos keep their full size when converted).
+async function videoShape(file) {
+  const url = URL.createObjectURL(file);
+  try {
+    const v = await loadVideo(url);
+    const shape = { portrait: v.videoHeight > v.videoWidth };
+    v.remove();
+    return shape;
+  } catch { return { portrait: false }; } finally { URL.revokeObjectURL(url); }
+}
+
+async function makePoster(item) {
+  const shot = await capturePoster(mediaUrl(item.src)).catch(() => null);
+  if (shot) return api(`/api/poster?id=${item.id}`, { method: "POST", body: shot.blob });
+  return api(`/api/poster-auto?id=${item.id}`, { method: "POST" }); // macOS Quick Look fallback
+}
+
+async function convertVideo(slug, it, btn) {
+  btn.disabled = true;
+  btn.textContent = "Converting…";
+  try {
+    const v = await loadVideo(mediaUrl(it.src)).catch(() => null);
+    const portrait = v ? v.videoHeight > v.videoWidth : false;
+    if (v) v.remove();
+    const { item } = await api(`/api/convert?id=${it.id}&portrait=${portrait ? 1 : 0}`, { method: "POST" });
+    await makePoster(item);
+    content = await api("/api/content");
+    renderGrid(cat(slug)); refreshStatus();
+    toast("Converted — it now plays in every browser ✓");
+  } catch (e) {
+    toast(e.message, true);
+    btn.disabled = false;
+    btn.textContent = "⚠ Fix for all browsers";
+  }
+}
+
+// Pick-a-frame dialog for a video's thumbnail.
+function openThumbPicker(slug, it) {
+  const m = document.createElement("div");
+  m.className = "modal";
+  m.innerHTML = `<div class="modal-box" role="dialog" aria-modal="true" aria-label="Choose thumbnail">
+    <h3>Choose thumbnail</h3>
+    <video src="${mediaUrl(it.src)}" controls muted playsinline preload="auto"></video>
+    <p class="hint">Scrub or play to the frame you want, then click <strong>Use this frame</strong>.</p>
+    <div class="modal-actions">
+      <button class="ghost auto">Auto-pick best frame</button>
+      <span style="flex:1"></span>
+      <button class="ghost cancel">Cancel</button>
+      <button class="primary use">Use this frame</button>
+    </div></div>`;
+  document.body.appendChild(m);
+  const v = $("video", m);
+  const close = () => m.remove();
+  m.addEventListener("click", (e) => { if (e.target === m) close(); });
+  $(".cancel", m).onclick = close;
+  const busy = (on, label) => m.querySelectorAll("button").forEach((b) => { b.disabled = on; if (on && b.classList.contains("use")) b.textContent = label; });
+  const finish = async (promise) => {
+    try {
+      await promise;
+      content = await api("/api/content");
+      renderGrid(cat(slug)); refreshStatus();
+      toast("Thumbnail updated ✓");
+      close();
+    } catch (e) { toast(e.message, true); busy(false); $(".use", m).textContent = "Use this frame"; }
+  };
+  $(".use", m).onclick = () => {
+    busy(true, "Saving…");
+    v.pause();
+    finish((async () => {
+      let blob = null;
+      if (!frameScore(v).black) blob = await frameToJpeg(v);
+      else { const shot = await capturePoster(mediaUrl(it.src), v.currentTime); blob = shot && shot.blob; }
+      if (!blob) throw new Error("Couldn't capture that frame — try another spot in the video.");
+      return api(`/api/poster?id=${it.id}`, { method: "POST", body: blob });
+    })());
+  };
+  $(".auto", m).onclick = () => { busy(true, "Picking…"); finish(makePoster(it)); };
 }
 
 async function uploadFiles(slug, files, list) {
@@ -218,13 +362,22 @@ async function uploadFiles(slug, files, list) {
       if (file.size > 95 * 1048576) {
         throw new Error(`${file.name} is ${mb} MB. GitHub only accepts files under 100 MB; export a smaller version (e.g. 1080p H.264 MP4) and try again.`);
       }
-      const { item } = await uploadOne(`/api/upload?category=${encodeURIComponent(slug)}&name=${encodeURIComponent(file.name)}`, file, (p) => (bar.value = p));
+      const isVideo = /^video\//.test(file.type) || /\.(mov|mp4|m4v|webm)$/i.test(file.name);
+      const shape = isVideo ? await videoShape(file) : { portrait: false };
+      const label = $("span", li);
+      const { item, warning } = await uploadOne(
+        `/api/upload?category=${encodeURIComponent(slug)}&name=${encodeURIComponent(file.name)}&portrait=${shape.portrait ? 1 : 0}`,
+        file,
+        (p) => {
+          bar.value = p;
+          if (p >= 1 && isVideo && !li.dataset.prep) { li.dataset.prep = 1; bar.removeAttribute("value"); label.insertAdjacentHTML("beforeend", ' <span class="muted">· preparing video for all browsers…</span>'); }
+        }
+      );
       if (item.type === "video") {
-        bar.removeAttribute("value"); // indeterminate while making the thumbnail
-        const poster = await grabPoster(file);
-        if (poster) await api(`/api/poster?id=${item.id}`, { method: "POST", body: poster });
-        else li.insertAdjacentHTML("beforeend", `<span class="error">Uploaded, but this browser couldn't read the video to make a thumbnail. It may not play on the site either. Export it as MP4 (H.264) for the best results.</span>`);
+        bar.removeAttribute("value");
+        await makePoster(item).catch(() => li.insertAdjacentHTML("beforeend", `<span class="error">Uploaded, but no thumbnail could be made. Use 🎞 on the tile to pick one.</span>`));
       }
+      if (warning) li.insertAdjacentHTML("beforeend", `<span class="error">${esc(warning)}</span>`);
       bar.replaceWith(Object.assign(document.createElement("span"), { className: "done", textContent: "✓ Added" }));
     } catch (e) {
       bar.remove();

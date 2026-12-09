@@ -66,6 +66,43 @@ async function makeThumb(srcRel, category) {
   return r.ok && fs.existsSync(pub(thumbRel)) ? thumbRel : null;
 }
 
+// ---------- video helpers ----------
+// A video plays in every browser only if it's an MP4 with H.264 video (8-bit, baseline/main/high profile).
+// iPhone / Final Cut exports are often HEVC (H.265) or ProRes, which only Safari handles reliably.
+function isWebSafeVideo(abs) {
+  if (!/\.(mp4|m4v)$/i.test(abs)) return false;
+  const d = fs.readFileSync(abs);
+  const i = d.indexOf("avcC");
+  if (i < 0 || d.indexOf("hvcC") >= 0) return false; // no H.264, or HEVC present
+  return [66, 77, 100].includes(d[i + 5]); // baseline / main / high (8-bit)
+}
+
+// Convert to H.264 MP4 with macOS's built-in avconvert. Landscape videos are capped at 1920x1080;
+// portrait videos at 1080x1920 (the 4K preset caps the long side at 2160, so they aren't shrunk).
+async function toWebMp4(rel, portrait) {
+  const out = rel.replace(/\.[^.]+$/, "") + (/\.mp4$/i.test(rel) ? "-web" : "") + ".mp4";
+  const preset = portrait ? "Preset3840x2160" : "Preset1920x1080";
+  const r = await run("avconvert", ["--source", pub(rel), "--preset", preset, "--output", pub(out), "--replace"], { timeout: 30 * 60 * 1000 });
+  if (!r.ok || !fs.existsSync(pub(out)) || !isWebSafeVideo(pub(out))) {
+    if (fs.existsSync(pub(out))) fs.unlinkSync(pub(out));
+    return { ok: false, rel, error: r.out };
+  }
+  moveToTrash(rel); // keep the original in .trash, not in the published site
+  return { ok: true, rel: out };
+}
+
+// Fallback thumbnail using macOS Quick Look, for when the browser can't capture a frame.
+async function quickLookPoster(rel) {
+  const tmp = fs.mkdtempSync(path.join(require("os").tmpdir(), "ql-"));
+  await run("qlmanage", ["-t", "-s", "1600", "-o", tmp, pub(rel)], { timeout: 60 * 1000 });
+  const png = fs.readdirSync(tmp).find((f) => f.endsWith(".png"));
+  if (!png) return null;
+  const poster = rel.replace(/\.[^.]+$/, "-poster.jpg");
+  const r = await run("sips", ["-s", "format", "jpeg", "-s", "formatOptions", "85", path.join(tmp, png), "--out", pub(poster)]);
+  fs.rmSync(tmp, { recursive: true, force: true });
+  return r.ok ? poster : null;
+}
+
 function receiveFile(req, destAbs) {
   fs.mkdirSync(path.dirname(destAbs), { recursive: true });
   return new Promise((resolve, reject) =>
@@ -206,24 +243,66 @@ const server = http.createServer(async (req, res) => {
         const r = await run("sips", ["-s", "format", "jpeg", "-s", "formatOptions", "90", pub(rel), "--out", pub(jpg)]);
         if (r.ok) { fs.unlinkSync(pub(rel)); rel = jpg; }
       }
+      let warning;
+      if (kind === "video" && !isWebSafeVideo(pub(rel))) {
+        const conv = await toWebMp4(rel, u.searchParams.get("portrait") === "1");
+        if (conv.ok) rel = conv.rel;
+        else warning = "This video couldn't be converted to MP4, so it may only play in Safari. Try exporting it as H.264 MP4.";
+      }
       const item = { id: crypto.randomBytes(5).toString("hex"), type: kind, src: rel, title: "" };
       if (kind !== "video") item.thumb = (await makeThumb(rel, cat.slug)) || (kind === "image" ? rel : undefined);
       const position = u.searchParams.get("position") === "end" ? "end" : "start";
       position === "end" ? cat.items.push(item) : cat.items.unshift(item);
       save();
-      return send(res, 200, { item, category: cat.slug });
+      return send(res, 200, { item, category: cat.slug, warning });
+    }
+
+    const findVideo = (id) => {
+      const cat = content.categories.find((c) => c.items.some((i) => i.id === id && i.type === "video"));
+      return cat ? { cat, item: cat.items.find((i) => i.id === id) } : {};
+    };
+
+    // Swap in a new poster/thumbnail. Old files go to .trash; new names avoid stale browser caches.
+    async function setPoster(cat, item, posterRel) {
+      const oldFiles = [item.poster, item.thumb];
+      const wasCover = cat.cover && oldFiles.includes(cat.cover);
+      item.poster = posterRel;
+      item.thumb = (await makeThumb(posterRel, cat.slug)) || posterRel;
+      if (wasCover) cat.cover = item.thumb;
+      for (const f of oldFiles) if (f && f !== item.poster && f !== item.thumb && !isUsedElsewhere(f)) moveToTrash(f);
+      save();
     }
 
     // Poster frame for a video (the browser grabs it and sends a JPEG).
     if (p === "/api/poster" && req.method === "POST") {
-      const id = u.searchParams.get("id");
-      const cat = content.categories.find((c) => c.items.some((i) => i.id === id));
-      if (!cat) return send(res, 404, { error: "Video not found." });
-      const item = cat.items.find((i) => i.id === id);
-      const rel = item.src.replace(/\.[^.]+$/, "-poster.jpg");
+      const { cat, item } = findVideo(u.searchParams.get("id"));
+      if (!item) return send(res, 404, { error: "Video not found." });
+      const rel = item.src.replace(/\.[^.]+$/, `-poster-${crypto.randomBytes(2).toString("hex")}.jpg`);
       await receiveFile(req, pub(rel));
-      item.poster = rel;
-      item.thumb = (await makeThumb(rel, cat.slug)) || rel;
+      await setPoster(cat, item, rel);
+      return send(res, 200, { item });
+    }
+
+    // Fallback: let macOS Quick Look make the poster (used if the browser can't read the video).
+    if (p === "/api/poster-auto" && req.method === "POST") {
+      const { cat, item } = findVideo(u.searchParams.get("id"));
+      if (!item) return send(res, 404, { error: "Video not found." });
+      const rel = await quickLookPoster(item.src);
+      if (!rel) return send(res, 500, { error: "Couldn't make a thumbnail for this video." });
+      const named = rel.replace(/\.jpg$/, `-${crypto.randomBytes(2).toString("hex")}.jpg`);
+      fs.renameSync(pub(rel), pub(named));
+      await setPoster(cat, item, named);
+      return send(res, 200, { item });
+    }
+
+    // Convert an existing video to a format every browser can play.
+    if (p === "/api/convert" && req.method === "POST") {
+      const { item } = findVideo(u.searchParams.get("id"));
+      if (!item) return send(res, 404, { error: "Video not found." });
+      if (isWebSafeVideo(pub(item.src))) return send(res, 200, { item, unchanged: true });
+      const conv = await toWebMp4(item.src, u.searchParams.get("portrait") === "1");
+      if (!conv.ok) return send(res, 500, { error: "Conversion failed: " + conv.error });
+      item.src = conv.rel;
       save();
       return send(res, 200, { item });
     }

@@ -83,3 +83,44 @@ if (tiles.length) {
     if (e.key === "ArrowRight") show(index + 1);
   });
 }
+
+// Hover preview: rest the mouse on a video tile and it starts playing (muted, looping).
+// Only on devices with a real mouse/trackpad; phones and tablets just tap to open.
+if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+  const HOVER_DELAY = 450; // ms before the preview starts
+  document.querySelectorAll(".tile[data-video]").forEach((tile) => {
+    let timer = null;
+    let video = null;
+
+    const stop = () => {
+      clearTimeout(timer);
+      timer = null;
+      tile.classList.remove("previewing");
+      if (video) {
+        video.pause();
+        video.removeAttribute("src");
+        video.load(); // releases the network connection
+        video.remove();
+        video = null;
+      }
+    };
+
+    tile.addEventListener("mouseenter", () => {
+      timer = setTimeout(() => {
+        video = document.createElement("video");
+        video.className = "preview";
+        video.muted = true;
+        video.loop = true;
+        video.playsInline = true;
+        video.preload = "auto";
+        video.setAttribute("aria-hidden", "true");
+        video.src = tile.dataset.video;
+        video.addEventListener("playing", () => tile.classList.add("previewing"), { once: true });
+        tile.appendChild(video);
+        video.play().catch(() => {});
+      }, HOVER_DELAY);
+    });
+    tile.addEventListener("mouseleave", stop);
+    tile.addEventListener("click", stop); // the full-size viewer takes over
+  });
+}
