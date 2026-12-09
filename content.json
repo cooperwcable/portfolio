@@ -6,77 +6,6 @@
   },
   "categories": [
     {
-      "slug": "graphic-design",
-      "title": "Graphic Design",
-      "cover": "media/graphic-design/thumbs/01.jpg",
-      "items": [
-        {
-          "id": "51a04e686e",
-          "type": "image",
-          "src": "media/graphic-design/01.jpg",
-          "title": "",
-          "thumb": "media/graphic-design/thumbs/01.jpg"
-        },
-        {
-          "id": "54f7be99b6",
-          "type": "image",
-          "src": "media/graphic-design/02.jpg",
-          "title": "",
-          "thumb": "media/graphic-design/thumbs/02.jpg"
-        },
-        {
-          "id": "e390b2fc60",
-          "type": "image",
-          "src": "media/graphic-design/03.jpg",
-          "title": "",
-          "thumb": "media/graphic-design/thumbs/03.jpg"
-        },
-        {
-          "id": "ba77bcf8c4",
-          "type": "image",
-          "src": "media/graphic-design/04.jpg",
-          "title": "",
-          "thumb": "media/graphic-design/thumbs/04.jpg"
-        },
-        {
-          "id": "4e73d0635b",
-          "type": "image",
-          "src": "media/graphic-design/05.jpg",
-          "title": "",
-          "thumb": "media/graphic-design/thumbs/05.jpg"
-        },
-        {
-          "id": "5eddb7b73e",
-          "type": "image",
-          "src": "media/graphic-design/06.jpg",
-          "title": "",
-          "thumb": "media/graphic-design/thumbs/06.jpg"
-        },
-        {
-          "id": "161125c7e5",
-          "type": "image",
-          "src": "media/graphic-design/07.jpg",
-          "title": "",
-          "thumb": "media/graphic-design/thumbs/07.jpg"
-        },
-        {
-          "id": "0940267570",
-          "type": "image",
-          "src": "media/graphic-design/08.png",
-          "title": "",
-          "thumb": "media/graphic-design/thumbs/08.jpg"
-        },
-        {
-          "id": "d178c0330d",
-          "type": "video",
-          "src": "media/graphic-design/09-advertisment.mp4",
-          "title": "",
-          "poster": "media/graphic-design/09-advertisment-poster.jpg",
-          "thumb": "media/graphic-design/thumbs/09-advertisment.jpg"
-        }
-      ]
-    },
-    {
       "slug": "3d-work",
       "title": "3D Work",
       "cover": "media/site/home-3d-work.jpg",
@@ -379,6 +308,77 @@
           "title": "",
           "poster": "media/motion-design/14-vfx-17-1-poster.jpg",
           "thumb": "media/motion-design/thumbs/14-vfx-17-1.jpg"
+        }
+      ]
+    },
+    {
+      "slug": "graphic-design",
+      "title": "Graphic Design",
+      "cover": "media/graphic-design/thumbs/01.jpg",
+      "items": [
+        {
+          "id": "51a04e686e",
+          "type": "image",
+          "src": "media/graphic-design/01.jpg",
+          "title": "",
+          "thumb": "media/graphic-design/thumbs/01.jpg"
+        },
+        {
+          "id": "54f7be99b6",
+          "type": "image",
+          "src": "media/graphic-design/02.jpg",
+          "title": "",
+          "thumb": "media/graphic-design/thumbs/02.jpg"
+        },
+        {
+          "id": "e390b2fc60",
+          "type": "image",
+          "src": "media/graphic-design/03.jpg",
+          "title": "",
+          "thumb": "media/graphic-design/thumbs/03.jpg"
+        },
+        {
+          "id": "ba77bcf8c4",
+          "type": "image",
+          "src": "media/graphic-design/04.jpg",
+          "title": "",
+          "thumb": "media/graphic-design/thumbs/04.jpg"
+        },
+        {
+          "id": "4e73d0635b",
+          "type": "image",
+          "src": "media/graphic-design/05.jpg",
+          "title": "",
+          "thumb": "media/graphic-design/thumbs/05.jpg"
+        },
+        {
+          "id": "5eddb7b73e",
+          "type": "image",
+          "src": "media/graphic-design/06.jpg",
+          "title": "",
+          "thumb": "media/graphic-design/thumbs/06.jpg"
+        },
+        {
+          "id": "161125c7e5",
+          "type": "image",
+          "src": "media/graphic-design/07.jpg",
+          "title": "",
+          "thumb": "media/graphic-design/thumbs/07.jpg"
+        },
+        {
+          "id": "0940267570",
+          "type": "image",
+          "src": "media/graphic-design/08.png",
+          "title": "",
+          "thumb": "media/graphic-design/thumbs/08.jpg"
+        },
+        {
+          "id": "d178c0330d",
+          "type": "video",
+          "src": "media/graphic-design/09-advertisment.mp4",
+          "title": "",
+          "poster": "media/graphic-design/09-advertisment-poster.jpg",
+          "thumb": "media/graphic-design/thumbs/09-advertisment.jpg"
         }
       ]
     },
