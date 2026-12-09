@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio Admin</title>
+<link rel="icon" href="/media/site/logo.png">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><img src="/media/site/logo.png" alt=""> Portfolio Admin</div>
+  <div class="top-actions">
+    <a class="ghost" href="/" target="_blank" rel="noopener">View site ↗</a>
+    <span id="publish-status" class="muted"></span>
+    <button id="publish" class="primary">Publish</button>
+  </div>
+</header>
+
+<nav class="tabs" id="tabs" aria-label="Sections"></nav>
+
+<main id="view"></main>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<template id="tpl-category">
+  <section class="category">
+    <label class="dropzone" tabindex="0">
+      <input type="file" multiple accept="image/*,video/*,.pdf,.heic,.mov" hidden>
+      <strong>Drop images, videos or PDFs here</strong>
+      <span>or click to choose files · new uploads go to the top</span>
+    </label>
+    <ul class="uploads"></ul>
+    <p class="hint">Drag tiles to reorder. ★ sets the picture shown for this category on the home page.</p>
+    <ul class="grid"></ul>
+  </section>
+</template>
+
+<template id="tpl-about">
+  <section class="about-admin">
+    <p class="hint">Replace any of the files on your About page. The old file is moved to the <code>.trash</code> folder, not deleted.</p>
+    <div class="slots"></div>
+    <h2>Projects / Experience</h2>
+    <label class="field">Subtitle <input id="proj-subtitle"></label>
+    <ol id="proj-list" class="proj-list"></ol>
+    <button id="proj-add" class="ghost">+ Add entry</button>
+  </section>
+</template>
+
+<script src="admin.js"></script>
+</body>
+</html>

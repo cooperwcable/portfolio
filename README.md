@@ -1,0 +1,31 @@
+# Cooper Cable — Portfolio
+
+## Adding or changing work
+
+1. Double-click **Open Portfolio Admin.command**. Your browser opens the admin page.
+2. Pick a tab (Graphic Design, 3D Work, Motion Design, Photography).
+3. Drag images, videos or PDFs onto the box at the top, or click it to choose files.
+4. Drag tiles to reorder them. You can also use ← →, set the ★ home page cover, add captions,
+   move a piece to another category, or remove it.
+5. Use **View site ↗** to check it, then click **Publish** to put it live.
+
+The **About & Projects** tab lets you replace your résumé, cover letter and business card,
+and edit the Projects / Experience list.
+
+Close the Terminal window when you're done to stop the admin.
+
+## Good to know
+
+- **Videos:** export as **MP4 (H.264)**, 1080p. Files must be under 100 MB.
+  ProRes and some .mov files won't play in web browsers.
+- **iPhone photos (HEIC)** are converted to JPG automatically.
+- **Removed files** go to the `.trash` folder (not deleted), so you can get them back.
+- Click **Publish** and your live site updates within a couple of minutes (via GitHub Pages).
+- Needs Node.js (https://nodejs.org). The admin only runs on your computer; it is never part of the live site.
+
+## How it's put together
+
+- `content.json` — the list of everything on the site, in order (the admin edits this for you)
+- `public/` — the finished website that gets hosted (`media/` holds all images, videos and PDFs)
+- `build.js` — turns `content.json` into the HTML pages in `public/`
+- `admin/` — the local admin page

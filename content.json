@@ -1,0 +1,498 @@
+{
+  "site": {
+    "name": "Cooper Cable",
+    "tagline": "Media Production / Advertising",
+    "email": "cooper.cable2@gmail.com"
+  },
+  "categories": [
+    {
+      "slug": "graphic-design",
+      "title": "Graphic Design",
+      "cover": "media/site/home-graphic-design.jpg",
+      "items": [
+        {
+          "id": "51a04e686e",
+          "type": "image",
+          "src": "media/graphic-design/01.jpg",
+          "title": "",
+          "thumb": "media/graphic-design/thumbs/01.jpg"
+        },
+        {
+          "id": "54f7be99b6",
+          "type": "image",
+          "src": "media/graphic-design/02.jpg",
+          "title": "",
+          "thumb": "media/graphic-design/thumbs/02.jpg"
+        },
+        {
+          "id": "e390b2fc60",
+          "type": "image",
+          "src": "media/graphic-design/03.jpg",
+          "title": "",
+          "thumb": "media/graphic-design/thumbs/03.jpg"
+        },
+        {
+          "id": "ba77bcf8c4",
+          "type": "image",
+          "src": "media/graphic-design/04.jpg",
+          "title": "",
+          "thumb": "media/graphic-design/thumbs/04.jpg"
+        },
+        {
+          "id": "4e73d0635b",
+          "type": "image",
+          "src": "media/graphic-design/05.jpg",
+          "title": "",
+          "thumb": "media/graphic-design/thumbs/05.jpg"
+        },
+        {
+          "id": "5eddb7b73e",
+          "type": "image",
+          "src": "media/graphic-design/06.jpg",
+          "title": "",
+          "thumb": "media/graphic-design/thumbs/06.jpg"
+        },
+        {
+          "id": "161125c7e5",
+          "type": "image",
+          "src": "media/graphic-design/07.jpg",
+          "title": "",
+          "thumb": "media/graphic-design/thumbs/07.jpg"
+        },
+        {
+          "id": "0940267570",
+          "type": "image",
+          "src": "media/graphic-design/08.png",
+          "title": "",
+          "thumb": "media/graphic-design/thumbs/08.jpg"
+        },
+        {
+          "id": "d178c0330d",
+          "type": "video",
+          "src": "media/graphic-design/09-advertisment.mp4",
+          "title": "",
+          "poster": "media/graphic-design/09-advertisment-poster.jpg",
+          "thumb": "media/graphic-design/thumbs/09-advertisment.jpg"
+        }
+      ]
+    },
+    {
+      "slug": "3d-work",
+      "title": "3D Work",
+      "cover": "media/site/home-3d-work.jpg",
+      "items": [
+        {
+          "id": "143274870e",
+          "type": "image",
+          "src": "media/3d-work/01.jpg",
+          "title": "",
+          "thumb": "media/3d-work/thumbs/01.jpg"
+        },
+        {
+          "id": "c2d572d89d",
+          "type": "image",
+          "src": "media/3d-work/02.jpg",
+          "title": "",
+          "thumb": "media/3d-work/thumbs/02.jpg"
+        },
+        {
+          "id": "b2df751b2d",
+          "type": "video",
+          "src": "media/3d-work/03-christmasrenderfinnal1.mp4",
+          "title": "",
+          "poster": "media/3d-work/03-christmasrenderfinnal1-poster.jpg",
+          "thumb": "media/3d-work/thumbs/03-christmasrenderfinnal1.jpg"
+        },
+        {
+          "id": "178942e8f3",
+          "type": "video",
+          "src": "media/3d-work/04-army-man.mp4",
+          "title": "",
+          "poster": "media/3d-work/04-army-man-poster.jpg",
+          "thumb": "media/3d-work/thumbs/04-army-man.jpg"
+        },
+        {
+          "id": "438d7d6883",
+          "type": "image",
+          "src": "media/3d-work/05.jpg",
+          "title": "",
+          "thumb": "media/3d-work/thumbs/05.jpg"
+        },
+        {
+          "id": "2d77e00a54",
+          "type": "video",
+          "src": "media/3d-work/06-wide-straight-angle-v1-1.mp4",
+          "title": "",
+          "poster": "media/3d-work/06-wide-straight-angle-v1-1-poster.jpg",
+          "thumb": "media/3d-work/thumbs/06-wide-straight-angle-v1-1.jpg"
+        },
+        {
+          "id": "54a339b30f",
+          "type": "video",
+          "src": "media/3d-work/07-tight-3-side-angle-v1-2-1.mp4",
+          "title": "",
+          "poster": "media/3d-work/07-tight-3-side-angle-v1-2-1-poster.jpg",
+          "thumb": "media/3d-work/thumbs/07-tight-3-side-angle-v1-2-1.jpg"
+        },
+        {
+          "id": "0aa3874fd2",
+          "type": "video",
+          "src": "media/3d-work/08-2final-1.mp4",
+          "title": "",
+          "poster": "media/3d-work/08-2final-1-poster.jpg",
+          "thumb": "media/3d-work/thumbs/08-2final-1.jpg"
+        },
+        {
+          "id": "9b8ef1090f",
+          "type": "video",
+          "src": "media/3d-work/09-vfx-19-1.mp4",
+          "title": "",
+          "poster": "media/3d-work/09-vfx-19-1-poster.jpg",
+          "thumb": "media/3d-work/thumbs/09-vfx-19-1.jpg"
+        },
+        {
+          "id": "547654ff8e",
+          "type": "video",
+          "src": "media/3d-work/10-comp-1.mp4",
+          "title": "",
+          "poster": "media/3d-work/10-comp-1-poster.jpg",
+          "thumb": "media/3d-work/thumbs/10-comp-1.jpg"
+        },
+        {
+          "id": "4dd508a353",
+          "type": "video",
+          "src": "media/3d-work/11-vfx-19-alt-1.mp4",
+          "title": "",
+          "poster": "media/3d-work/11-vfx-19-alt-1-poster.jpg",
+          "thumb": "media/3d-work/thumbs/11-vfx-19-alt-1.jpg"
+        },
+        {
+          "id": "4629b24bdf",
+          "type": "video",
+          "src": "media/3d-work/12-satisfying-render-1.mp4",
+          "title": "",
+          "poster": "media/3d-work/12-satisfying-render-1-poster.jpg",
+          "thumb": "media/3d-work/thumbs/12-satisfying-render-1.jpg"
+        },
+        {
+          "id": "8fdf1cd4be",
+          "type": "video",
+          "src": "media/3d-work/13-animation-final-3-1.mp4",
+          "title": "",
+          "poster": "media/3d-work/13-animation-final-3-1-poster.jpg",
+          "thumb": "media/3d-work/thumbs/13-animation-final-3-1.jpg"
+        },
+        {
+          "id": "e03b71f8ca",
+          "type": "video",
+          "src": "media/3d-work/14-blender-rough-draft-1.mp4",
+          "title": "",
+          "poster": "media/3d-work/14-blender-rough-draft-1-poster.jpg",
+          "thumb": "media/3d-work/thumbs/14-blender-rough-draft-1.jpg"
+        },
+        {
+          "id": "a6ad7e0f9a",
+          "type": "video",
+          "src": "media/3d-work/15-ocean-animation-final.mp4",
+          "title": "",
+          "poster": "media/3d-work/15-ocean-animation-final-poster.jpg",
+          "thumb": "media/3d-work/thumbs/15-ocean-animation-final.jpg"
+        },
+        {
+          "id": "f5dc6341fd",
+          "type": "image",
+          "src": "media/3d-work/16.jpg",
+          "title": "",
+          "thumb": "media/3d-work/thumbs/16.jpg"
+        },
+        {
+          "id": "2671dd31ba",
+          "type": "video",
+          "src": "media/3d-work/17-final-v1-i-guess-1.mp4",
+          "title": "",
+          "poster": "media/3d-work/17-final-v1-i-guess-1-poster.jpg",
+          "thumb": "media/3d-work/thumbs/17-final-v1-i-guess-1.jpg"
+        },
+        {
+          "id": "3b598ccd8b",
+          "type": "video",
+          "src": "media/3d-work/18-sick-puppy-pl3-full-mix-vfx01-1.mp4",
+          "title": "",
+          "poster": "media/3d-work/18-sick-puppy-pl3-full-mix-vfx01-1-poster.jpg",
+          "thumb": "media/3d-work/thumbs/18-sick-puppy-pl3-full-mix-vfx01-1.jpg"
+        },
+        {
+          "id": "2e10387aa1",
+          "type": "video",
+          "src": "media/3d-work/19-stylized-lifm-animation-final-1-1.mp4",
+          "title": "",
+          "poster": "media/3d-work/19-stylized-lifm-animation-final-1-1-poster.jpg",
+          "thumb": "media/3d-work/thumbs/19-stylized-lifm-animation-final-1-1.jpg"
+        },
+        {
+          "id": "223ff05787",
+          "type": "video",
+          "src": "media/3d-work/20-tight-2-side-angle-v1-1.mp4",
+          "title": "",
+          "poster": "media/3d-work/20-tight-2-side-angle-v1-1-poster.jpg",
+          "thumb": "media/3d-work/thumbs/20-tight-2-side-angle-v1-1.jpg"
+        },
+        {
+          "id": "ccf9c38a74",
+          "type": "video",
+          "src": "media/3d-work/21-tight-1-side-angle-v2-1.mp4",
+          "title": "",
+          "poster": "media/3d-work/21-tight-1-side-angle-v2-1-poster.jpg",
+          "thumb": "media/3d-work/thumbs/21-tight-1-side-angle-v2-1.jpg"
+        },
+        {
+          "id": "bd57ffb6b2",
+          "type": "video",
+          "src": "media/3d-work/22-lebron.mp4",
+          "title": "",
+          "poster": "media/3d-work/22-lebron-poster.jpg",
+          "thumb": "media/3d-work/thumbs/22-lebron.jpg"
+        }
+      ]
+    },
+    {
+      "slug": "motion-design",
+      "title": "Motion Design",
+      "cover": "media/site/home-motion-design.jpg",
+      "items": [
+        {
+          "id": "c3d93de6f1",
+          "type": "video",
+          "src": "media/motion-design/01-screen-recording-2026-10-14-at-12-01-15-pm-1.mp4",
+          "title": "",
+          "poster": "media/motion-design/01-screen-recording-2026-10-14-at-12-01-15-pm-1-poster.jpg",
+          "thumb": "media/motion-design/thumbs/01-screen-recording-2026-10-14-at-12-01-15-pm-1.jpg"
+        },
+        {
+          "id": "d040d3cc53",
+          "type": "video",
+          "src": "media/motion-design/02-cable-logo-animation.mp4",
+          "title": "",
+          "poster": "media/motion-design/02-cable-logo-animation-poster.jpg",
+          "thumb": "media/motion-design/thumbs/02-cable-logo-animation.jpg"
+        },
+        {
+          "id": "5f6e32cba7",
+          "type": "video",
+          "src": "media/motion-design/03-animation-final-1-1-1.mp4",
+          "title": "",
+          "poster": "media/motion-design/03-animation-final-1-1-1-poster.jpg",
+          "thumb": "media/motion-design/thumbs/03-animation-final-1-1-1.jpg"
+        },
+        {
+          "id": "797a009b19",
+          "type": "video",
+          "src": "media/motion-design/04-3-out-of-90-vfx-shots-done-for-a-feature-length-fi.mp4",
+          "title": "",
+          "poster": "media/motion-design/04-3-out-of-90-vfx-shots-done-for-a-feature-length-fi-poster.jpg",
+          "thumb": "media/motion-design/thumbs/04-3-out-of-90-vfx-shots-done-for-a-feature-length-fi.jpg"
+        },
+        {
+          "id": "4fd7709b58",
+          "type": "video",
+          "src": "media/motion-design/05-study-sprint-animation.mp4",
+          "title": "",
+          "poster": "media/motion-design/05-study-sprint-animation-poster.jpg",
+          "thumb": "media/motion-design/thumbs/05-study-sprint-animation.jpg"
+        },
+        {
+          "id": "9e27b624de",
+          "type": "video",
+          "src": "media/motion-design/06-vfx-19-1.mp4",
+          "title": "",
+          "poster": "media/motion-design/06-vfx-19-1-poster.jpg",
+          "thumb": "media/motion-design/thumbs/06-vfx-19-1.jpg"
+        },
+        {
+          "id": "e2ad280ed9",
+          "type": "video",
+          "src": "media/motion-design/07-release-graphic-loop-1-1.mp4",
+          "title": "",
+          "poster": "media/motion-design/07-release-graphic-loop-1-1-poster.jpg",
+          "thumb": "media/motion-design/thumbs/07-release-graphic-loop-1-1.jpg"
+        },
+        {
+          "id": "7d34800457",
+          "type": "video",
+          "src": "media/motion-design/08-final-v2.mp4",
+          "title": "",
+          "poster": "media/motion-design/08-final-v2-poster.jpg",
+          "thumb": "media/motion-design/thumbs/08-final-v2.jpg"
+        },
+        {
+          "id": "91fd84a02c",
+          "type": "video",
+          "src": "media/motion-design/09-vfx-19-alt-1.mp4",
+          "title": "",
+          "poster": "media/motion-design/09-vfx-19-alt-1-poster.jpg",
+          "thumb": "media/motion-design/thumbs/09-vfx-19-alt-1.jpg"
+        },
+        {
+          "id": "f0ff8174a3",
+          "type": "video",
+          "src": "media/motion-design/10-motion1-final-2-1.mp4",
+          "title": "",
+          "poster": "media/motion-design/10-motion1-final-2-1-poster.jpg",
+          "thumb": "media/motion-design/thumbs/10-motion1-final-2-1.jpg"
+        },
+        {
+          "id": "3905a4a52f",
+          "type": "video",
+          "src": "media/motion-design/11-final-3-1-1.mp4",
+          "title": "",
+          "poster": "media/motion-design/11-final-3-1-1-poster.jpg",
+          "thumb": "media/motion-design/thumbs/11-final-3-1-1.jpg"
+        },
+        {
+          "id": "c3c3a34e25",
+          "type": "video",
+          "src": "media/motion-design/12-vfx-18-1.mp4",
+          "title": "",
+          "poster": "media/motion-design/12-vfx-18-1-poster.jpg",
+          "thumb": "media/motion-design/thumbs/12-vfx-18-1.jpg"
+        },
+        {
+          "id": "901fb4b592",
+          "type": "video",
+          "src": "media/motion-design/13-churchani-w-bgr-2-1.mp4",
+          "title": "",
+          "poster": "media/motion-design/13-churchani-w-bgr-2-1-poster.jpg",
+          "thumb": "media/motion-design/thumbs/13-churchani-w-bgr-2-1.jpg"
+        },
+        {
+          "id": "8e9d6930da",
+          "type": "video",
+          "src": "media/motion-design/14-vfx-17-1.mp4",
+          "title": "",
+          "poster": "media/motion-design/14-vfx-17-1-poster.jpg",
+          "thumb": "media/motion-design/thumbs/14-vfx-17-1.jpg"
+        }
+      ]
+    },
+    {
+      "slug": "photography",
+      "title": "Photography",
+      "cover": "media/site/home-photography.jpg",
+      "items": [
+        {
+          "id": "57e3c10316",
+          "type": "image",
+          "src": "media/photography/01.jpg",
+          "title": "",
+          "thumb": "media/photography/thumbs/01.jpg"
+        },
+        {
+          "id": "e550741f76",
+          "type": "image",
+          "src": "media/photography/02.jpg",
+          "title": "",
+          "thumb": "media/photography/thumbs/02.jpg"
+        },
+        {
+          "id": "d25b47dc3f",
+          "type": "image",
+          "src": "media/photography/03.jpg",
+          "title": "",
+          "thumb": "media/photography/thumbs/03.jpg"
+        },
+        {
+          "id": "98f6b917f5",
+          "type": "image",
+          "src": "media/photography/04.jpg",
+          "title": "",
+          "thumb": "media/photography/thumbs/04.jpg"
+        },
+        {
+          "id": "06ee83fbd8",
+          "type": "image",
+          "src": "media/photography/05.jpg",
+          "title": "",
+          "thumb": "media/photography/thumbs/05.jpg"
+        },
+        {
+          "id": "45f5a0ef25",
+          "type": "image",
+          "src": "media/photography/06.jpg",
+          "title": "",
+          "thumb": "media/photography/thumbs/06.jpg"
+        },
+        {
+          "id": "b1a5e01c98",
+          "type": "image",
+          "src": "media/photography/07.jpg",
+          "title": "",
+          "thumb": "media/photography/thumbs/07.jpg"
+        },
+        {
+          "id": "d955b46fb8",
+          "type": "image",
+          "src": "media/photography/08.jpg",
+          "title": "",
+          "thumb": "media/photography/thumbs/08.jpg"
+        },
+        {
+          "id": "a508b96d9c",
+          "type": "image",
+          "src": "media/photography/09.jpg",
+          "title": "",
+          "thumb": "media/photography/thumbs/09.jpg"
+        },
+        {
+          "id": "d5d10546e3",
+          "type": "image",
+          "src": "media/photography/10.jpg",
+          "title": "",
+          "thumb": "media/photography/thumbs/10.jpg"
+        }
+      ]
+    }
+  ],
+  "projects": {
+    "subtitle": "Selected Projects & Professional Experience",
+    "entries": [
+      {
+        "title": "FEATURE FILM MARKETING — 2026",
+        "body": "Created and coordinated a marketing deliverables package for a feature length film that generated a 35x ROI"
+      },
+      {
+        "title": "FREELANCE VISUAL EFFECTS — 2018–PRESENT",
+        "body": "Visual effects work across two feature-length films and three short films."
+      },
+      {
+        "title": "LET IT FLY MEDIA — 3D GENERALIST / 2024",
+        "body": "Internship work in texturing, lighting and modeling for internal and external projects."
+      },
+      {
+        "title": "ACTION COACH KC — 3D & ADVERTISING / 2023",
+        "body": "Created 3D animations for brands’ social media pages and websites."
+      },
+      {
+        "title": "TARGET ELECTRONICS — SALES TRAINER / 2022–2025",
+        "body": "Trained team members, promoted consumer electronics and used customer insights to support engagement and sales."
+      },
+      {
+        "title": "PLEASANT VALLEY BAPTIST — MOTION DESIGN / 2023",
+        "body": "Refreshed presentation and website graphics and produced motion design work through a Northland CAPS internship."
+      },
+      {
+        "title": "AE PLUMBING — GRAPHIC DESIGN / 2020–2021",
+        "body": "Designed direct-mail materials for prospective clients."
+      },
+      {
+        "title": "EDUCATION — WEBSTER UNIVERSITY",
+        "body": "Webster University — Media Production / Business Administration."
+      }
+    ]
+  },
+  "about": {
+    "resumePreview": "media/site/resume-preview.png",
+    "resume": "media/docs/cooper-cable-resume.pdf",
+    "businessCard": "media/site/business-card.webp",
+    "coverLetter": "media/docs/cooper-cable-cover-letter.pdf"
+  }
+}

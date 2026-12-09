@@ -1,0 +1,128 @@
+// Builds the static site in public/ from content.json.
+// Run directly with `node build.js`, or let the admin run it for you on every change.
+const fs = require("fs");
+const path = require("path");
+
+const ROOT = __dirname;
+const PUBLIC = path.join(ROOT, "public");
+
+const esc = (s = "") =>
+  String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+// Encode each path segment so file names with spaces etc. still work.
+const url = (p = "") => p.split("/").map(encodeURIComponent).join("/");
+
+function build(content) {
+  const { site, categories, projects, about } = content;
+
+  const pages = [
+    ...categories.map((c) => ({ file: `${c.slug}.html`, title: c.title })),
+    { file: "projects.html", title: "Projects / Experience" },
+    { file: "about.html", title: "About Me" },
+  ];
+
+  const header = (current) => `<header class="site-header"><div class="wrap">
+  <a class="logo" href="index.html" aria-label="${esc(site.name)} — home"><img src="media/site/logo.png" alt="${esc(site.name)} logo" width="78" height="53"></a>
+  <button class="menu-toggle" aria-label="Open menu">Menu</button>
+  <nav class="nav" aria-label="Site"><button class="menu-toggle menu-close" aria-label="Close menu">Close</button><ul>
+${pages.map((p) => `    <li><a href="${p.file}"${p.file === current ? ' aria-current="page"' : ""}>${esc(p.title)}</a></li>`).join("\n")}
+  </ul></nav>
+</div></header>`;
+
+  const footer = `<footer class="site-footer"><div class="wrap"><span>${esc(site.name.toUpperCase())}</span><a href="mailto:${esc(site.email)}">EMAIL ↗</a></div></footer>
+<script src="js/main.js"></script>`;
+
+  const page = (file, title, body) => {
+    const fullTitle = file === "index.html" ? `${site.name} Portfolio` : `${title} | ${site.name} Portfolio`;
+    const html = `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(fullTitle)}</title>
+<meta name="description" content="${esc(site.name)} — ${esc(site.tagline)}. Graphic design, 3D, motion design and photography portfolio.">
+<link rel="icon" href="media/site/logo.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+${header(file)}
+<main><div class="wrap">
+${body}
+</div></main>
+${footer}
+</body>
+</html>
+`;
+    fs.writeFileSync(path.join(PUBLIC, file), html);
+  };
+
+  // Home
+  const cards = categories
+    .map((c, i) => {
+      const cover = c.cover || (c.items[0] && c.items[0].thumb) || "";
+      return `<a class="card" href="${c.slug}.html">${cover ? `<img src="${url(cover)}" alt="${esc(c.title)}">` : '<span class="card-empty"></span>'}<span class="card-label">${String(i + 1).padStart(2, "0")}<br>${esc(c.title)} →</span></a>`;
+    })
+    .join("\n");
+  page("index.html", "Home", `<h1 class="page-title hero-title">${esc(site.name)}</h1>
+<p class="subtitle">${esc(site.tagline)}</p>
+<hr class="rule">
+<div class="cards">
+${cards}
+</div>`);
+
+  // Gallery pages
+  for (const c of categories) {
+    const tiles = c.items
+      .map((it, i) => {
+        const alt = esc(it.title || `${c.title} ${i + 1}`);
+        const cap = it.title ? ` data-title="${esc(it.title)}"` : "";
+        const img = it.thumb ? `<img src="${url(it.thumb)}" alt="${alt}" loading="lazy">` : "";
+        if (it.type === "video")
+          return `<button class="tile" data-video="${url(it.src)}" data-full="${url(it.poster || it.thumb || "")}"${cap}>${img}<span class="play" aria-hidden="true"></span></button>`;
+        if (it.type === "pdf")
+          return `<button class="tile tile-pdf" data-pdf="${url(it.src)}"${cap}>${img}<span class="pdf-badge">PDF</span></button>`;
+        return `<button class="tile" data-full="${url(it.src)}"${cap}>${img}</button>`;
+      })
+      .join("\n");
+    page(`${c.slug}.html`, c.title, `<h1 class="page-title">${esc(c.title)}</h1>
+<div class="gallery">
+${tiles || '<p class="empty">New work coming soon.</p>'}
+</div>`);
+  }
+
+  // Projects
+  const entries = projects.entries
+    .map((e, i) => `<details><summary>${String(i + 1).padStart(2, "0")} / ${esc(e.title)}</summary><p>${esc(e.body)}</p></details>`)
+    .join("\n");
+  page("projects.html", "Projects / Experience", `<h1 class="page-title">Projects / Experience</h1>
+<p class="subtitle">${esc(projects.subtitle)}</p>
+<hr class="rule">
+<div class="accordion">
+${entries}
+</div>`);
+
+  // About
+  page("about.html", "About Me", `<h1 class="page-title sans">About Me</h1>
+<div class="about">
+  <div>
+    <img src="${url(about.resumePreview)}" alt="Preview of ${esc(site.name)}'s résumé">
+    <a class="btn" href="${url(about.resume)}" target="_blank" rel="noopener">Download Résumé ↓</a>
+  </div>
+  <div class="about-side">
+    <img src="${url(about.businessCard)}" alt="${esc(site.name)} business card">
+    <a class="btn" href="${url(about.businessCard)}" download>Download Business Card ↓</a>
+    <a class="btn" href="${url(about.coverLetter)}" target="_blank" rel="noopener">Download Cover Letter ↓</a>
+  </div>
+</div>`);
+}
+
+function loadContent() {
+  return JSON.parse(fs.readFileSync(path.join(ROOT, "content.json"), "utf8"));
+}
+
+module.exports = { build, loadContent };
+
+if (require.main === module) {
+  build(loadContent());
+  console.log("Site built into public/");
+}
