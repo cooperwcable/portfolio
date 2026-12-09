@@ -22,7 +22,7 @@ function build(content) {
   ];
 
   const header = (current) => `<header class="site-header"><div class="wrap">
-  <a class="logo" href="index.html" aria-label="${esc(site.name)} — home"><img src="media/site/logo.png" alt="${esc(site.name)} logo" width="78" height="53"></a>
+  <a class="logo" href="index.html" aria-label="${esc(site.name)} — home"><img src="media/site/logo-cc.png" alt="${esc(site.name)} logo" width="78" height="53"></a>
   <button class="menu-toggle" aria-label="Open menu">Menu</button>
   <nav class="nav" aria-label="Site"><button class="menu-toggle menu-close" aria-label="Close menu">Close</button><ul>
 ${pages.map((p) => `    <li><a href="${p.file}"${p.file === current ? ' aria-current="page"' : ""}>${esc(p.title)}</a></li>`).join("\n")}
@@ -41,7 +41,8 @@ ${pages.map((p) => `    <li><a href="${p.file}"${p.file === current ? ' aria-cur
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(fullTitle)}</title>
 <meta name="description" content="${esc(site.name)} — ${esc(site.tagline)}. Graphic design, 3D, motion design and photography portfolio.">
-<link rel="icon" href="media/site/logo.png">
+<link rel="icon" type="image/png" href="media/site/favicon.png">
+<link rel="apple-touch-icon" href="media/site/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400&display=swap">
