@@ -256,7 +256,7 @@ main { flex: 1; padding-bottom: 90px; }
 .accordion summary {
   list-style: none;
   cursor: pointer;
-  font-family: var(--serif);
+  font-family: Fraunces, var(--serif);
   font-size: clamp(14px, 1.6vw, 16px);
   text-transform: uppercase;
   padding: 16px 0;
@@ -355,3 +355,86 @@ main { flex: 1; padding-bottom: 90px; }
 .lb-caption a { color: #fff; }
 .card-empty { display: block; aspect-ratio: 4 / 3.4; background: #e4e4e4; }
 .empty { font-family: var(--mono); grid-column: 1 / -1; }
+
+/* =====================================================================
+   Desktop: scale everything with the window, the way the Wix Studio
+   design does. --u is 1px at a 1280px-wide window and grows/shrinks
+   in proportion (1.25px at 1680px). All numbers below are the Wix
+   measurements at 1280px.
+   ===================================================================== */
+@media (min-width: 1001px) {
+  :root { --u: calc((100vw + 320px) / 1600); }
+
+  .wrap { max-width: none; width: calc(var(--u) * 1158.6); padding: 0; }
+
+  /* Header: logo scales with the window, menu text stays 13px */
+  .site-header .wrap {
+    width: 100%;
+    height: calc(10.27vw * 183 / 270);
+    padding: 0 calc(var(--u) * 50) 0 3.125vw;
+  }
+  .logo img { width: 10.27vw; height: auto; }
+  .nav ul { gap: 28px; }
+  .nav a { font-size: 13px; }
+
+  main { min-height: calc(var(--u) * 861); padding-bottom: calc(var(--u) * 60); }
+
+  /* Page titles */
+  .page-title {
+    font-size: calc(var(--u) * 56.66);
+    line-height: 1.08;
+    letter-spacing: 0.04em;
+    margin: calc(var(--u) * 92) 0 0;
+  }
+  .hero-title { font-size: calc(var(--u) * 86); }
+  .subtitle { font-size: calc(var(--u) * 27.32); line-height: 1.2; margin: calc(var(--u) * 37.9) 0 0; }
+  .hero-title + .subtitle { margin-top: calc(var(--u) * 6.2); }
+  .rule { margin: calc(var(--u) * 60.5) 0 0; }
+
+  /* Home cards */
+  .rule + .cards { margin-top: calc(var(--u) * 38.2); }
+  .cards { gap: calc(var(--u) * 24.3); padding: 0 calc(var(--u) * 2); }
+  .card img { aspect-ratio: 270.4 / 229.2; }
+  .card-label {
+    font-size: calc(var(--u) * 13.15);
+    line-height: calc(var(--u) * 21);
+    padding: calc(var(--u) * 18.9) calc(var(--u) * 17.9) calc(var(--u) * 9.9);
+  }
+
+  /* Galleries: 4 columns, 10px gaps */
+  .page-title + .gallery { margin-top: calc(var(--u) * 70.6); }
+  .gallery { gap: 10px; grid-template-columns: repeat(4, 1fr); }
+
+  /* Projects */
+  .rule + .accordion { margin-top: calc(var(--u) * 41.1 - 2.3px); margin-right: calc(var(--u) * 12); }
+  .accordion summary { font-size: 18px; line-height: 25.2px; padding: 16px 0; }
+
+  /* About */
+  .page-title.sans {
+    font-size: calc(var(--u) * 42);
+    line-height: 1.3;
+    letter-spacing: 0;
+    margin-top: calc(var(--u) * 41.4);
+  }
+  .about {
+    grid-template-columns: calc(var(--u) * 688.1) calc(var(--u) * 414.9);
+    column-gap: calc(var(--u) * 50.5);
+    margin-top: calc(var(--u) * 87.6);
+    margin-bottom: calc(var(--u) * 86.1);
+  }
+  .btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: calc(var(--u) * 15);
+    height: calc(var(--u) * 46.5);
+    padding: 0;
+    width: calc(var(--u) * 253);
+    margin-top: calc(var(--u) * 49.8);
+  }
+  .about-side .btn { width: calc(var(--u) * 313.7); min-width: 0; margin-top: calc(var(--u) * 35.5); }
+  .about-side .btn + .btn { margin-top: calc(var(--u) * 24.4); }
+
+  /* Footer: fixed size, one centered line */
+  .site-footer .wrap { width: 100%; height: 90px; padding: 0; align-items: center; justify-content: center; gap: 358px; }
+}

@@ -42,6 +42,9 @@ ${pages.map((p) => `    <li><a href="${p.file}"${p.file === current ? ' aria-cur
 <title>${esc(fullTitle)}</title>
 <meta name="description" content="${esc(site.name)} — ${esc(site.tagline)}. Graphic design, 3D, motion design and photography portfolio.">
 <link rel="icon" href="media/site/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400&display=swap">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
