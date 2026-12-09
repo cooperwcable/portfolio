@@ -82,6 +82,14 @@
       "cover": "media/site/home-3d-work.jpg",
       "items": [
         {
+          "id": "529cfcd58e",
+          "type": "video",
+          "src": "media/3d-work/rain-84e502.mov",
+          "title": "",
+          "poster": "media/3d-work/rain-84e502-poster.jpg",
+          "thumb": "media/3d-work/thumbs/rain-84e502.jpg"
+        },
+        {
           "id": "143274870e",
           "type": "image",
           "src": "media/3d-work/01.jpg",
