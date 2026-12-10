@@ -24,7 +24,7 @@
 .motion .rule { transform-origin: left center; animation: mo-draw 1.1s 0.35s cubic-bezier(0.65, 0, 0.2, 1) both; }
 
 /* ---------- Scroll reveal: hidden from the very first frame, motion.js adds .shown as each comes into view ---------- */
-.motion :is(.cards > .card, .more-link, .gallery > .tile, .accordion details, .about-intro > *, .about > *):not(.shown) {
+.motion :is(.cards > .card, .more-link, .gallery > .tile, .accordion details, .about-intro > *, .about > *, .contact-cta .wrap > *):not(.shown) {
   opacity: 0;
   transform: translateY(24px);
 }
@@ -33,7 +33,7 @@
 }
 /* While something is gliding in: prepare it for animation up front, and ignore the mouse so hover effects
    (image zoom, video preview) don't start halfway through. */
-.motion :is(.cards > .card, .more-link, .gallery > .tile, .accordion details, .about-intro > *, .about > *):not(.settled) {
+.motion :is(.cards > .card, .more-link, .gallery > .tile, .accordion details, .about-intro > *, .about > *, .contact-cta .wrap > *):not(.settled) {
   will-change: opacity, transform;
   pointer-events: none;
 }

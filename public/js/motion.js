@@ -8,7 +8,7 @@
 
   // ---------- Scroll reveal: things glide up as they come into view, one after another ----------
   const targets = document.querySelectorAll(
-    ".cards > .card, .more-link, .gallery > .tile, .accordion details, .about-intro > *, .about > *"
+    ".cards > .card, .more-link, .gallery > .tile, .accordion details, .about-intro > *, .about > *, .contact-cta .wrap > *"
   );
   if (calm || !("IntersectionObserver" in window)) {
     targets.forEach((el) => el.classList.add("shown", "settled"));

@@ -10,8 +10,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400&display=swap">
-<link rel="stylesheet" href="css/style.css?v=e6a009d3">
-<link rel="stylesheet" href="css/motion.css?v=43d20c5b">
+<link rel="stylesheet" href="css/style.css?v=841d3d34">
+<link rel="stylesheet" href="css/motion.css?v=42d5edaa">
 <script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("motion");</script>
 <link rel="stylesheet" href="css/gallery-fx.css?v=1980c3cf">
 <link rel="stylesheet" href="css/true-shapes.css?v=c313482e">
@@ -19,7 +19,7 @@
 <body>
 <header class="site-header"><div class="wrap">
   <a class="logo" href="index.html" aria-label="Cooper Cable — home"><img src="media/site/logo-cc.png" alt="Cooper Cable logo" width="78" height="53"></a>
-  <button class="menu-toggle" aria-label="Open menu">Menu</button>
+  <div class="header-end">
   <nav class="nav" aria-label="Site"><button class="menu-toggle menu-close" aria-label="Close menu">Close</button><ul>
     <li><a href="3d-work.html">3D Work</a></li>
     <li><a href="motion-design.html">Motion Design</a></li>
@@ -28,6 +28,9 @@
     <li><a href="projects.html">Projects / Experience</a></li>
     <li><a href="about.html">About Me</a></li>
   </ul></nav>
+  <a class="contact-btn" href="mailto:cooper.cable2@gmail.com" data-contact>Contact</a>
+  <button class="menu-toggle" aria-label="Open menu">Menu</button>
+  </div>
 </div></header>
 <main><div class="wrap">
 <h1 class="page-title">Photography</h1>
@@ -44,9 +47,27 @@
 <button class="tile" data-ar="1.503" data-full="media/photography/10.jpg"><img src="media/photography/thumbs/10.jpg" alt="Photography 10" loading="lazy"></button>
 </div>
 </div></main>
+<section class="contact-cta" aria-labelledby="contact-title"><div class="wrap">
+  <p class="cta-kicker">Have a project in mind?</p>
+  <h2 class="cta-title" id="contact-title">Let’s work together</h2>
+  <div class="cta-row">
+    <a class="cta-email" href="mailto:cooper.cable2@gmail.com">cooper.cable2@gmail.com <span aria-hidden="true">↗</span></a>
+    <button class="cta-copy" type="button" data-copy="cooper.cable2@gmail.com">Copy email</button>
+  </div>
+</div></section>
+<dialog class="contact-dialog" aria-labelledby="contact-dialog-title">
+  <form method="dialog"><button class="contact-close" aria-label="Close">×</button></form>
+  <p class="cta-kicker">Get in touch</p>
+  <h2 class="contact-dialog-title" id="contact-dialog-title">Let’s work together</h2>
+  <p class="contact-address">cooper.cable2@gmail.com</p>
+  <div class="contact-actions">
+    <button class="contact-primary" type="button" data-copy="cooper.cable2@gmail.com">Copy email</button>
+    <a class="contact-secondary" href="mailto:cooper.cable2@gmail.com">Open mail app <span aria-hidden="true">↗</span></a>
+  </div>
+</dialog>
 <footer class="site-footer"><div class="wrap"><span>COOPER CABLE</span><a href="mailto:cooper.cable2@gmail.com">EMAIL ↗</a></div></footer>
-<script src="js/main.js?v=da85cc90"></script>
-<script src="js/motion.js?v=983b8e2f"></script>
+<script src="js/main.js?v=13daf3bf"></script>
+<script src="js/motion.js?v=3046b8db"></script>
 <script src="js/true-shapes.js?v=532dc736"></script>
 <script src="js/gallery-fx.js?v=3a08f543"></script>
 </body>

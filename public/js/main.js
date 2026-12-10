@@ -4,6 +4,47 @@ document.querySelectorAll(".menu-toggle").forEach((btn) =>
   btn.addEventListener("click", () => nav.classList.toggle("open"))
 );
 
+// Contact: the header's Contact button opens a small card (email address, Copy, open mail app).
+// Browsers without <dialog> support just follow the mailto link.
+const contactCard = document.querySelector(".contact-dialog");
+if (contactCard && contactCard.showModal) {
+  document.querySelectorAll("[data-contact]").forEach((a) =>
+    a.addEventListener("click", (e) => {
+      e.preventDefault();
+      nav.classList.remove("open");
+      contactCard.showModal();
+    })
+  );
+  // Clicking the dimmed area around the card closes it.
+  contactCard.addEventListener("click", (e) => { if (e.target === contactCard) contactCard.close(); });
+}
+
+// "Copy email" buttons: copy the address and confirm with "Copied ✓".
+document.querySelectorAll("[data-copy]").forEach((btn) => {
+  const label = btn.textContent;
+  let timer = 0;
+  btn.addEventListener("click", async () => {
+    const text = btn.dataset.copy;
+    let ok = false;
+    try { await navigator.clipboard.writeText(text); ok = true; } catch {}
+    if (!ok) {
+      // Fallback for older browsers
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.cssText = "position:fixed;opacity:0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { ok = document.execCommand("copy"); } catch {}
+      ta.remove();
+    }
+    btn.textContent = ok ? "Copied ✓" : "Select & copy above";
+    btn.classList.toggle("copied", ok);
+    clearTimeout(timer);
+    timer = setTimeout(() => { btn.textContent = label; btn.classList.remove("copied"); }, 1800);
+  });
+});
+
 // Gallery lightbox (images + videos)
 const tiles = [...document.querySelectorAll(".tile")];
 if (tiles.length) {

@@ -44,6 +44,7 @@ img, video { display: block; max-width: 100%; }
   padding-bottom: 18px;
 }
 
+.logo { flex-shrink: 0; }
 .logo img { width: 78px; height: auto; }
 
 .nav ul {
@@ -74,7 +75,9 @@ img, video { display: block; max-width: 100%; }
   padding: 8px;
 }
 
-@media (max-width: 860px) {
+/* Below 1100px the full menu plus the Contact button no longer fit beside the logo,
+   so the menu folds into the "Menu" button (Contact stays visible next to it). */
+@media (max-width: 1099px) {
   .menu-toggle { display: block; }
   .nav {
     position: fixed;
@@ -91,7 +94,7 @@ img, video { display: block; max-width: 100%; }
   .nav .menu-close { position: absolute; top: 22px; right: var(--pad); }
 }
 
-@media (min-width: 861px) { .nav .menu-close { display: none; } }
+@media (min-width: 1100px) { .nav .menu-close { display: none; } }
 
 /* ---------- Main ---------- */
 main { flex: 1; padding-bottom: 90px; }
@@ -393,6 +396,148 @@ main { flex: 1; padding-bottom: 90px; }
   .about-intro .about-photo { order: -1; width: 100%; max-width: 240px; justify-self: start; }
   .about-bio p { font-size: 15px; }
 }
+
+/* ---------- Contact: header button ---------- */
+.header-end { display: flex; align-items: center; gap: clamp(14px, 2.4vw, 28px); }
+
+.contact-btn {
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  padding: 8px 16px;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.contact-btn:hover, .contact-btn:focus-visible { background: var(--ink); color: var(--bg); }
+
+@media (max-width: 860px) {
+  .header-end { gap: 6px; }
+  .contact-btn { font-size: 14px; padding: 8px 14px; }
+}
+
+/* ---------- Contact: "Let's work together" section above the footer ---------- */
+.contact-cta {
+  text-align: center;
+  padding-bottom: clamp(60px, 9vw, 120px);
+}
+/* divider line, as wide as the page content */
+.contact-cta .wrap::before {
+  content: "";
+  display: block;
+  height: 1px;
+  background: var(--line);
+  margin-bottom: clamp(56px, 9vw, 110px);
+}
+
+.cta-kicker {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin: 0 0 14px;
+}
+
+.cta-title {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: clamp(22px, 2.4vw, 34px);
+  letter-spacing: 0.04em;
+  line-height: 1.1;
+  text-transform: uppercase;
+  margin: 0 0 clamp(16px, 2vw, 24px);
+}
+
+.cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 12px 18px;
+}
+
+.cta-email {
+  font-family: var(--serif);
+  font-size: clamp(16px, 1.5vw, 20px);
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) left bottom / 100% 1px no-repeat;
+  padding-bottom: 3px;
+  overflow-wrap: anywhere;
+  transition: background-size 0.3s ease;
+}
+.cta-email:hover { background-size: 0% 1px; background-position: right bottom; }
+.cta-email span { display: inline-block; transition: transform 0.25s ease; }
+.cta-email:hover span { transform: translate(3px, -3px); }
+
+.cta-copy, .contact-primary, .contact-secondary {
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 1;
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--ink);
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.cta-copy, .contact-secondary { background: transparent; color: var(--ink); }
+.cta-copy:hover, .contact-secondary:hover { background: var(--ink); color: var(--bg); }
+.contact-primary { background: var(--ink); color: var(--bg); }
+.contact-primary:hover { background: #333; }
+.copied { background: var(--ink) !important; color: var(--bg) !important; }
+
+/* ---------- Contact: the card the header button opens ---------- */
+.contact-dialog {
+  width: min(440px, calc(100vw - 32px));
+  border: 0;
+  border-radius: 16px;
+  padding: 34px 30px 30px;
+  background: var(--bg);
+  color: var(--ink);
+  text-align: center;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.25);
+}
+.contact-dialog::backdrop { background: rgba(20, 16, 10, 0.45); }
+.contact-dialog[open] { animation: contact-in 0.28s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.contact-dialog[open]::backdrop { animation: contact-fade 0.28s ease; }
+@keyframes contact-in { from { opacity: 0; transform: translateY(14px) scale(0.97); } }
+@keyframes contact-fade { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .contact-dialog[open], .contact-dialog[open]::backdrop { animation: none; }
+}
+
+.contact-dialog form { position: absolute; top: 10px; right: 12px; margin: 0; }
+.contact-close {
+  background: none;
+  border: 0;
+  font-size: 26px;
+  line-height: 1;
+  padding: 4px 8px;
+  cursor: pointer;
+  color: var(--ink);
+}
+
+.contact-dialog-title {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 26px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin: 0 0 16px;
+}
+
+.contact-address {
+  font-family: var(--mono);
+  font-size: 15px;
+  margin: 0 0 22px;
+  user-select: all;
+  overflow-wrap: anywhere;
+}
+
+.contact-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
 
 /* ---------- Footer ---------- */
 .site-footer {

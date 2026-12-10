@@ -51,13 +51,37 @@ function build(content) {
 
   const header = (current) => `<header class="site-header"><div class="wrap">
   <a class="logo" href="index.html" aria-label="${esc(site.name)} — home"><img src="media/site/logo-cc.png" alt="${esc(site.name)} logo" width="78" height="53"></a>
-  <button class="menu-toggle" aria-label="Open menu">Menu</button>
+  <div class="header-end">
   <nav class="nav" aria-label="Site"><button class="menu-toggle menu-close" aria-label="Close menu">Close</button><ul>
 ${pages.map((p) => `    <li><a href="${p.file}"${p.file === current ? ' aria-current="page"' : ""}>${esc(p.title)}</a></li>`).join("\n")}
   </ul></nav>
+  <a class="contact-btn" href="mailto:${esc(site.email)}" data-contact>Contact</a>
+  <button class="menu-toggle" aria-label="Open menu">Menu</button>
+  </div>
 </div></header>`;
 
-  const footer = `<footer class="site-footer"><div class="wrap"><span>${esc(site.name.toUpperCase())}</span><a href="mailto:${esc(site.email)}">EMAIL ↗</a></div></footer>
+  // "Let's work together" section at the bottom of every page, plus the small card the header's
+  // Contact button opens (email address, Copy button, and a link that opens the mail app).
+  const contact = `<section class="contact-cta" aria-labelledby="contact-title"><div class="wrap">
+  <p class="cta-kicker">Have a project in mind?</p>
+  <h2 class="cta-title" id="contact-title">Let’s work together</h2>
+  <div class="cta-row">
+    <a class="cta-email" href="mailto:${esc(site.email)}">${esc(site.email)} <span aria-hidden="true">↗</span></a>
+    <button class="cta-copy" type="button" data-copy="${esc(site.email)}">Copy email</button>
+  </div>
+</div></section>
+<dialog class="contact-dialog" aria-labelledby="contact-dialog-title">
+  <form method="dialog"><button class="contact-close" aria-label="Close">×</button></form>
+  <p class="cta-kicker">Get in touch</p>
+  <h2 class="contact-dialog-title" id="contact-dialog-title">Let’s work together</h2>
+  <p class="contact-address">${esc(site.email)}</p>
+  <div class="contact-actions">
+    <button class="contact-primary" type="button" data-copy="${esc(site.email)}">Copy email</button>
+    <a class="contact-secondary" href="mailto:${esc(site.email)}">Open mail app <span aria-hidden="true">↗</span></a>
+  </div>
+</dialog>
+`;
+  const footer = `${contact}<footer class="site-footer"><div class="wrap"><span>${esc(site.name.toUpperCase())}</span><a href="mailto:${esc(site.email)}">EMAIL ↗</a></div></footer>
 <script src="${ver("js/main.js")}"></script>${motion ? `\n<script src="${ver("js/motion.js")}"></script>` : ""}`;
   const galleryScript = `\n<script src="${ver("js/gallery-fx.js")}"></script>`;
   const shapesScript = `\n<script src="${ver("js/true-shapes.js")}"></script>`;
