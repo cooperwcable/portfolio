@@ -69,10 +69,12 @@ img, video { display: block; max-width: 100%; }
   display: none;
   background: none;
   border: 0;
+  color: var(--ink); /* iPhone Safari otherwise colours buttons blue */
   font-family: var(--mono);
   font-size: 14px;
   cursor: pointer;
   padding: 8px;
+  -webkit-tap-highlight-color: transparent;
 }
 
 /* Below 1100px the full menu plus the Contact button no longer fit beside the logo,
@@ -413,9 +415,24 @@ main { flex: 1; padding-bottom: 90px; }
 }
 .contact-btn:hover, .contact-btn:focus-visible { background: var(--ink); color: var(--bg); }
 
-@media (max-width: 860px) {
-  .header-end { gap: 6px; }
-  .contact-btn { font-size: 14px; padding: 8px 14px; }
+/* When the menu is folded: Menu and Contact are a matching pair of outlined pills, same size and weight. */
+@media (max-width: 1099px) {
+  .header-end { gap: 8px; }
+  .header-end > .menu-toggle,
+  .contact-btn {
+    font-size: 14px;
+    line-height: 1;
+    padding: 9px 15px;
+    border: 1px solid var(--ink);
+    border-radius: 999px;
+  }
+  .header-end > .menu-toggle { background: transparent; }
+}
+
+/* Hover colours only on devices with a mouse, so they don't stick after a tap on phones. */
+@media (hover: none) {
+  .contact-btn:hover { background: transparent; color: var(--ink); }
+  .cta-copy:hover, .cta-linkedin:hover, .contact-secondary:hover { background: transparent; color: var(--ink); }
 }
 
 /* ---------- Contact: "Let's work together" section above the footer ---------- */
