@@ -72,7 +72,15 @@ ${footer}
 <hr class="rule">
 <div class="cards">
 ${cards}
-</div>`);
+</div>
+<nav class="more" aria-label="More about ${esc(site.name)}">
+${[
+    ["about.html", "About Me", "Bio, résumé & cover letter"],
+    ["projects.html", "Projects / Experience", projects.subtitle || "Selected projects & experience"],
+  ]
+    .map(([href, title, sub], i) => `<a class="more-link" href="${href}"><span class="more-num">${String(categories.length + i + 1).padStart(2, "0")}</span><span class="more-title">${esc(title)}</span><span class="more-sub">${esc(sub)}</span><span class="more-arrow" aria-hidden="true">→</span></a>`)
+    .join("\n")}
+</nav>`);
 
   // Gallery pages
   for (const c of categories) {
