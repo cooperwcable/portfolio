@@ -120,7 +120,6 @@ ${intro}<div class="about">
     <a class="btn" href="${url(about.resume)}" target="_blank" rel="noopener">Download Résumé ↓</a>
   </div>
   <div class="about-side">
-    <img src="${url(about.businessCard)}" alt="${esc(site.name)} business card">
     <a class="btn" href="${url(about.businessCard)}" download>Download Business Card ↓</a>
     <a class="btn" href="${url(about.coverLetter)}" target="_blank" rel="noopener">Download Cover Letter ↓</a>
   </div>

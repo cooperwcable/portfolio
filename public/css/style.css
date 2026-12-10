@@ -311,6 +311,7 @@ main { flex: 1; padding-bottom: 90px; }
 
 .about-side .btn { display: block; width: fit-content; min-width: 75%; text-align: center; }
 .about-side .btn + .btn { margin-top: 16px; }
+.about-side .btn:first-child { margin-top: 0; }
 
 /* Photo + bio at the top of the About page */
 .about-intro {
@@ -321,20 +322,21 @@ main { flex: 1; padding-bottom: 90px; }
   margin: 0 0 56px;
 }
 .about .about-photo, .about-intro .about-photo { box-shadow: none; }
-.about-photo { width: 100%; height: auto; display: block; }
+.about-photo { width: 72%; height: auto; display: block; justify-self: end; }
 .about-bio p {
-  font-family: var(--sans);
-  font-size: 17px;
-  line-height: 1.6;
+  font-family: var(--mono);
+  font-size: 16px;
+  line-height: 1.65;
   margin: 0 0 18px;
 }
 .about-bio p:last-child { margin-bottom: 0; }
 
 @media (max-width: 760px) {
-  .about { grid-template-columns: 1fr; }
+  .about { grid-template-columns: 1fr; row-gap: 16px; }
+  .about .btn { display: block; width: 100%; min-width: 0; text-align: center; }
   .about-intro { grid-template-columns: 1fr; }
-  .about-intro .about-photo { order: -1; max-width: 360px; }
-  .about-bio p { font-size: 16px; }
+  .about-intro .about-photo { order: -1; width: 100%; max-width: 240px; justify-self: start; }
+  .about-bio p { font-size: 15px; }
 }
 
 /* ---------- Footer ---------- */
@@ -432,7 +434,7 @@ main { flex: 1; padding-bottom: 90px; }
     column-gap: calc(var(--u) * 50.5);
     margin-top: calc(var(--u) * 70.6);
   }
-  .about-bio p { font-size: calc(var(--u) * 19); margin-bottom: calc(var(--u) * 22); }
+  .about-bio p { font-size: calc(var(--u) * 17); margin-bottom: calc(var(--u) * 22); }
   .about {
     grid-template-columns: calc(var(--u) * 688.1) calc(var(--u) * 414.9);
     column-gap: calc(var(--u) * 50.5);
@@ -449,8 +451,9 @@ main { flex: 1; padding-bottom: 90px; }
     width: calc(var(--u) * 253);
     margin-top: calc(var(--u) * 49.8);
   }
-  .about-side .btn { width: calc(var(--u) * 313.7); min-width: 0; margin-top: calc(var(--u) * 35.5); }
+  .about-side .btn { width: 72%; min-width: 0; margin-left: auto; margin-top: calc(var(--u) * 35.5); }
   .about-side .btn + .btn { margin-top: calc(var(--u) * 24.4); }
+  .about-side .btn:first-child { margin-top: 0; }
 
   /* Footer: fixed size, one centered line */
   .site-footer .wrap { width: 100%; height: 90px; padding: 0; align-items: center; justify-content: center; gap: 358px; }
