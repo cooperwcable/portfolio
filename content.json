@@ -234,6 +234,14 @@
           "thumb": "media/motion-design/thumbs/03-animation-final-1-1-1.jpg"
         },
         {
+          "id": "3905a4a52f",
+          "type": "video",
+          "src": "media/motion-design/11-final-3-1-1.mp4",
+          "title": "",
+          "poster": "media/motion-design/11-final-3-1-1-poster-3b4b.jpg",
+          "thumb": "media/motion-design/thumbs/11-final-3-1-1-poster-3b4b.jpg"
+        },
+        {
           "id": "797a009b19",
           "type": "video",
           "src": "media/motion-design/04-3-out-of-90-vfx-shots-done-for-a-feature-length-fi.mp4",
@@ -288,14 +296,6 @@
           "title": "",
           "poster": "media/motion-design/10-motion1-final-2-1-poster.jpg",
           "thumb": "media/motion-design/thumbs/10-motion1-final-2-1.jpg"
-        },
-        {
-          "id": "3905a4a52f",
-          "type": "video",
-          "src": "media/motion-design/11-final-3-1-1.mp4",
-          "title": "",
-          "poster": "media/motion-design/11-final-3-1-1-poster.jpg",
-          "thumb": "media/motion-design/thumbs/11-final-3-1-1.jpg"
         },
         {
           "id": "c3c3a34e25",
@@ -398,7 +398,7 @@
     {
       "slug": "photography",
       "title": "Photography",
-      "cover": "media/photography/thumbs/01.jpg",
+      "cover": "media/photography/thumbs/02.jpg",
       "items": [
         {
           "id": "57e3c10316",

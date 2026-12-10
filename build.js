@@ -89,6 +89,40 @@ ${pages.map((p) => `    <li><a href="${p.file}"${p.file === current ? ' aria-cur
   const galleryScript = `\n<script src="${ver("js/gallery-fx.js")}"></script>`;
   const shapesScript = `\n<script src="${ver("js/true-shapes.js")}"></script>`;
 
+  // Link previews (iMessage, LinkedIn, Slack…): pictures made by make-share-images.js.
+  const SITE_URL = (site.url || "https://cooperwcable.com").replace(/\/$/, "");
+  const shareFor = (file) => {
+    const own = `media/site/share-${file.replace(/\.html$/, "")}.jpg`;
+    const pick = fs.existsSync(path.join(PUBLIC, own)) ? own : "media/site/share-home.jpg";
+    return fs.existsSync(path.join(PUBLIC, pick)) ? `${SITE_URL}/${ver(pick)}` : "";
+  };
+  const describe = (file, title) => {
+    const cat = categories.find((c) => `${c.slug}.html` === file);
+    if (cat) return `${cat.title} by ${site.name}: ${cat.items.length} pieces. ${site.tagline} portfolio.`;
+    if (file === "about.html") return `About ${site.name}: bio, résumé and cover letter. ${site.tagline}.`;
+    if (file === "projects.html") return `Projects and experience from ${site.name}, ${site.tagline}.`;
+    return `${site.name}: ${site.tagline}. ${categories.map((c) => c.title).join(", ")}.`;
+  };
+  const previewTags = (file, fullTitle) => {
+    const pageUrl = file === "index.html" ? `${SITE_URL}/` : `${SITE_URL}/${file}`;
+    const img = shareFor(file);
+    const d = esc(describe(file, fullTitle));
+    return `<link rel="canonical" href="${pageUrl}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="${esc(site.name)} Portfolio">
+<meta property="og:title" content="${esc(fullTitle)}">
+<meta property="og:description" content="${d}">
+<meta property="og:url" content="${pageUrl}">${img ? `
+<meta property="og:image" content="${img}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${esc(fullTitle)}">` : ""}
+<meta name="twitter:card" content="${img ? "summary_large_image" : "summary"}">
+<meta name="twitter:title" content="${esc(fullTitle)}">
+<meta name="twitter:description" content="${d}">${img ? `
+<meta name="twitter:image" content="${img}">` : ""}`;
+  };
+
   const page = (file, title, body) => {
     const fullTitle = file === "index.html" ? `${site.name} Portfolio` : `${title} | ${site.name} Portfolio`;
     const html = `<!DOCTYPE html>
@@ -97,7 +131,8 @@ ${pages.map((p) => `    <li><a href="${p.file}"${p.file === current ? ' aria-cur
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(fullTitle)}</title>
-<meta name="description" content="${esc(site.name)} — ${esc(site.tagline)}. Graphic design, 3D, motion design and photography portfolio.">
+<meta name="description" content="${esc(describe(file, fullTitle))}">
+${previewTags(file, fullTitle)}
 <link rel="icon" type="image/png" href="media/site/favicon.png">
 <link rel="apple-touch-icon" href="media/site/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">

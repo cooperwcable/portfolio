@@ -31,6 +31,8 @@ Close the Terminal window when you're done to stop the admin.
   their own switch in the same place. They live in `public/css/gallery-fx.css` and `public/js/gallery-fx.js`.
 - **True-shape gallery layout** (pieces at their real proportions in a staggered grid) has its own switch too.
   It lives in `public/css/true-shapes.css` and `public/js/true-shapes.js`.
+- **Link previews** (the picture and text shown when a link is shared): `node make-share-images.js` redraws the
+  pictures in `public/media/site/share-*.jpg` (needs Google Chrome). Run it again after changing a cover.
 - **iPhone photos (HEIC)** are converted to JPG automatically.
 - **Removed files** go to the `.trash` folder (not deleted), so you can get them back.
 - Click **Publish** and your live site updates within a couple of minutes (via GitHub Pages).
