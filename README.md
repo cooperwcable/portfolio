@@ -24,7 +24,7 @@ Close the Terminal window when you're done to stop the admin.
   🎞 on the tile, scrub to the frame you want and click **Use this frame**.
 - If a video tile shows **⚠ Fix for all browsers**, click it to convert that video.
 - On the live site, resting the mouse on a video tile plays a silent preview.
-- **Extra animations** (page fades, scroll-in effects, hover/click effects, swiping between photos) can be
+- **Extra animations** (entrance and scroll-in effects, hover/click effects, swiping between photos) can be
   switched off in **About & Projects → Site settings**. They live in `public/css/motion.css` and
   `public/js/motion.js`. Visitors whose device has *Reduce Motion* turned on don't see them.
 - **iPhone photos (HEIC)** are converted to JPG automatically.

@@ -2,16 +2,8 @@
    Everything here is optional: turn it off in the admin (About & Projects → Site settings → Extra animations)
    and this file and js/motion.js stop being loaded. Visitors who ask their device for reduced motion never see it. */
 
-@media (prefers-reduced-motion: no-preference) {
-  /* Smooth fade between pages (Chrome, Edge, Safari 18+). The header stays put. */
-  @view-transition { navigation: auto; }
-  .site-header { view-transition-name: site-header; }
-  ::view-transition-old(root) { animation: mo-fade-out 0.25s ease both; }
-  ::view-transition-new(root) { animation: mo-fade-in 0.35s ease both; }
-}
+/* No page-to-page fade on purpose: it showed a white flash between pages. Each page plays its own entrance instead. */
 
-@keyframes mo-fade-out { to { opacity: 0; } }
-@keyframes mo-fade-in { from { opacity: 0; } }
 @keyframes mo-fade-up { from { opacity: 0; transform: translateY(14px); } }
 @keyframes mo-hero-in { from { opacity: 0; transform: translateY(22px) scale(0.985); } }
 @keyframes mo-draw { from { transform: scaleX(0); } }
