@@ -31,6 +31,7 @@ async function saveContent(msg = "Saved ✓") {
       body: JSON.stringify({
         categories: content.categories.map((c) => ({ slug: c.slug, cover: c.cover, items: c.items.map((i) => ({ id: i.id, title: i.title })) })),
         projects: content.projects,
+        about: { bio: content.about.bio || "" },
       }),
     });
     toast(msg);
@@ -392,6 +393,7 @@ async function uploadFiles(slug, files, list) {
 
 // ---------- About & Projects ----------
 const SLOTS = [
+  { key: "photo", label: "Your photo", accept: "image/*,.heic" },
   { key: "resume", label: "Résumé (PDF)", accept: ".pdf" },
   { key: "resumePreview", label: "Résumé preview image", accept: "image/*,.heic" },
   { key: "businessCard", label: "Business card image", accept: "image/*,.heic" },
@@ -404,14 +406,14 @@ function renderAbout() {
   view.appendChild($("#tpl-about").content.cloneNode(true));
   const slots = $(".slots", view);
   for (const s of SLOTS) {
-    const file = content.about[s.key];
+    const file = content.about[s.key] || "";
     const isPdf = /\.pdf$/i.test(file);
     const div = document.createElement("div");
     div.className = "slot";
     div.innerHTML = `
       <h3>${s.label}</h3>
-      <div class="preview">${isPdf ? `<span class="muted">PDF</span>` : `<img src="${mediaUrl(file)}" alt="">`}</div>
-      <a href="${mediaUrl(file)}" target="_blank" rel="noopener">Open current ↗</a>
+      <div class="preview">${!file ? `<span class="muted">None yet</span>` : isPdf ? `<span class="muted">PDF</span>` : `<img src="${mediaUrl(file)}" alt="">`}</div>
+      ${file ? `<a href="${mediaUrl(file)}" target="_blank" rel="noopener">Open current ↗</a>` : ""}
       <label class="ghost" style="text-align:center">Replace…<input type="file" accept="${s.accept}" hidden></label>`;
     $("input", div).onchange = async (e) => {
       const f = e.target.files[0];
@@ -426,6 +428,10 @@ function renderAbout() {
     };
     slots.appendChild(div);
   }
+
+  const bio = $("#about-bio");
+  bio.value = content.about.bio || "";
+  bio.onchange = () => { content.about.bio = bio.value; saveContent("Bio saved ✓"); };
 
   const sub = $("#proj-subtitle");
   sub.value = content.projects.subtitle;

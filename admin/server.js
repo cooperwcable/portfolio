@@ -26,6 +26,7 @@ const ABOUT_SLOTS = {
   coverLetter: { dir: "media/docs", types: PDF },
   businessCard: { dir: "media/site", types: IMAGE },
   resumePreview: { dir: "media/site", types: IMAGE },
+  photo: { dir: "media/site", types: IMAGE },
 };
 
 let content = JSON.parse(fs.readFileSync(CONTENT_FILE, "utf8"));
@@ -199,6 +200,7 @@ const server = http.createServer(async (req, res) => {
       if (next.site) {
         for (const k of ["name", "tagline", "email"]) if (typeof next.site[k] === "string") content.site[k] = next.site[k];
       }
+      if (next.about && typeof next.about.bio === "string") content.about.bio = next.about.bio.slice(0, 5000);
       if (next.projects && Array.isArray(next.projects.entries)) {
         content.projects.subtitle = String(next.projects.subtitle || "");
         content.projects.entries = next.projects.entries.map((e) => ({ title: String(e.title || ""), body: String(e.body || "") }));

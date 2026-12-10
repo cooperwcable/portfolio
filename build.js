@@ -106,8 +106,15 @@ ${entries}
 </div>`);
 
   // About
-  page("about.html", "About Me", `<h1 class="page-title sans">About Me</h1>
-<div class="about">
+  const bio = String(about.bio || "").split(/\n\s*\n/).map((t) => t.trim()).filter(Boolean)
+    .map((t) => `    <p>${esc(t).replace(/\n/g, "<br>")}</p>`).join("\n");
+  const intro = about.photo || bio ? `<section class="about-intro">
+  ${bio ? `<div class="about-bio">\n${bio}\n  </div>` : ""}
+  ${about.photo ? `<img class="about-photo" src="${url(about.photo)}" alt="Portrait of ${esc(site.name)}" width="1046" height="1320">` : ""}
+</section>
+` : "";
+  page("about.html", "About Me", `<h1 class="page-title">About Me</h1>
+${intro}<div class="about">
   <div>
     <img src="${url(about.resumePreview)}" alt="Preview of ${esc(site.name)}'s résumé">
     <a class="btn" href="${url(about.resume)}" target="_blank" rel="noopener">Download Résumé ↓</a>

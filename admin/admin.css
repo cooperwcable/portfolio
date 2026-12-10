@@ -142,7 +142,7 @@ main { background: var(--panel); margin: 0 24px 40px; padding: 24px; border-radi
 .slot { border: 1px solid var(--line); border-radius: 8px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
 .slot h3 { margin: 0; font-size: 15px; }
 .slot .preview { height: 150px; background: #f4f4f4; display: grid; place-items: center; overflow: hidden; border-radius: 4px; }
-.slot .preview img { max-width: 100%; max-height: 100%; }
+.slot .preview img { max-width: 100%; max-height: 150px; object-fit: contain; }
 .slot a { font-size: 13px; }
 
 h2 { margin: 36px 0 10px; font-size: 18px; }
@@ -207,3 +207,5 @@ h2 { margin: 36px 0 10px; font-size: 18px; }
 .modal-box h3 { margin: 0 0 12px; }
 .modal-box video { width: 100%; max-height: 60vh; background: #000; border-radius: 6px; }
 .modal-actions { display: flex; gap: 10px; align-items: center; margin-top: 8px; }
+
+.bio-field textarea { padding: 10px; border: 1px solid var(--line); border-radius: 6px; color: var(--ink); line-height: 1.5; resize: vertical; }
