@@ -90,36 +90,13 @@
   .gfx-thumb { width: 46px; height: 34px; }
 }
 
-/* ---------- VIEW / PLAY label that follows the mouse ---------- */
-.gfx-cursor { position: fixed; left: 0; top: 0; z-index: 90; pointer-events: none; }
-.gfx-cursor span {
-  display: grid;
-  place-items: center;
-  width: 76px;
-  height: 76px;
-  margin: -38px 0 0 -38px;
-  border-radius: 50%;
-  background: #000;
-  color: #ece5d5;
-  font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  opacity: 0;
-  transform: scale(0.2);
-  transition: transform 0.4s cubic-bezier(0.3, 1.5, 0.5, 1), opacity 0.2s ease;
-}
-.gfx-cursor.show span { opacity: 1; transform: scale(1); }
-.gfx-cursor-on .gallery .tile { cursor: none; }
-.gfx-cursor-on .gallery .tile:hover .play { opacity: 0; }
-
 /* ---------- Spotlight: hovering one piece dims the rest ---------- */
 @media (hover: hover) and (pointer: fine) {
-  .gfx :where(.gallery:has(.tile:hover)) .tile:not(:hover) { opacity: 0.35; }
+  .gfx :where(.gallery:has(.tile:hover)) .tile:not(:hover) { opacity: 0.82; }
   .gfx:not(.motion) .gallery .tile,
   .gfx .gallery .tile.settled { transition: transform 0.3s ease, opacity 0.45s ease; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .gfx .lightbox, .gfx-thumb, .gfx-cursor span { transition: none !important; }
+  .gfx .lightbox, .gfx-thumb { transition: none !important; }
 }

@@ -2,7 +2,6 @@
 //  - a piece grows out of its tile when opened and shrinks back into it when closed
 //  - the viewer glows with the colours of the piece you're looking at
 //  - a filmstrip of thumbnails to jump between pieces
-//  - a VIEW / PLAY label that follows the mouse over the grid
 //  - spotlight: hovering one piece dims the others (pure CSS)
 // Optional: switch off in the admin (About & Projects → Site settings → Gallery viewer effects).
 // Works with or without the "Extra animations" switch (motion.js).
@@ -12,7 +11,6 @@
   const root = document.documentElement;
   root.classList.add("gfx");
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const finePointer = matchMedia("(hover: hover) and (pointer: fine)").matches;
 
   const lb = L.el;
   const stage = lb.querySelector(".stage");
@@ -58,8 +56,8 @@
         // Average, then push the colour away from grey a little so the glow has some life.
         let c = [r / 36, g / 36, b / 36];
         const m = (c[0] + c[1] + c[2]) / 3;
-        c = c.map((v) => Math.max(0, Math.min(255, m + (v - m) * 1.5)));
-        return `rgba(${c.map(Math.round).join(",")},0.55)`;
+        c = c.map((v) => Math.max(0, Math.min(255, m + (v - m) * 1.2)));
+        return `rgba(${c.map(Math.round).join(",")},0.22)`;
       };
       return [avg(0, 0), avg(6, 6)];
     } catch { return null; }
@@ -178,7 +176,6 @@
   }
 
   let closing = false;
-  let hideCursor = () => {};
   const origClose = L.close;
   function shrinkClose() {
     if (closing) return;
@@ -204,7 +201,6 @@
     );
     anim.finished.catch(() => {}).then(() => {
       origClose();
-      hideCursor(); // reappears on the next mouse move, at the right spot
       lb.classList.remove("gfx-closing");
       stage.style.transform = stage.style.opacity = "";
       requestAnimationFrame(() => { clearGhost(); closing = false; });
@@ -222,45 +218,14 @@
   const origOpen = L.open;
   L.show = (i) => { clearGhost(); origShow(i); after(); };
   L.open = (i) => {
-    hideCursor();
     clearGhost();
     buildStrip();
     origOpen(i);
     after();
     grow(L.index);
   };
-  L.close = () => { hideCursor(); shrinkClose(); };
+  L.close = shrinkClose;
   L.fx = true;
   addEventListener("resize", () => { if (lb.classList.contains("open")) sizeMedia(L.index); });
 
-  // ---------- VIEW / PLAY label that follows the mouse ----------
-  if (finePointer) {
-    root.classList.add("gfx-cursor-on");
-    const tag = document.createElement("div");
-    tag.className = "gfx-cursor";
-    tag.setAttribute("aria-hidden", "true");
-    tag.innerHTML = "<span></span>";
-    document.body.appendChild(tag);
-    const label = tag.firstChild;
-    let x = 0, y = 0, tx = 0, ty = 0, on = false, raf = 0;
-    const loop = () => {
-      x += (tx - x) * (calm ? 1 : 0.22);
-      y += (ty - y) * (calm ? 1 : 0.22);
-      tag.style.transform = `translate3d(${x}px, ${y}px, 0)`;
-      raf = on || Math.abs(tx - x) + Math.abs(ty - y) > 0.5 ? requestAnimationFrame(loop) : 0;
-    };
-    document.addEventListener("pointermove", (e) => {
-      const t = !lb.classList.contains("open") && e.target.closest && e.target.closest(".gallery .tile");
-      tx = e.clientX; ty = e.clientY;
-      if (t) {
-        const text = t.dataset.video ? "Play" : t.dataset.pdf ? "Open" : "View";
-        if (label.textContent !== text) label.textContent = text;
-        if (!on) { x = tx; y = ty; } // appear right at the pointer, then follow smoothly
-      }
-      if (!!t !== on) { on = !!t; tag.classList.toggle("show", on); }
-      if (!raf) raf = requestAnimationFrame(loop);
-    }, { passive: true });
-    hideCursor = () => { on = false; tag.classList.remove("show"); };
-    document.addEventListener("pointerleave", hideCursor);
-  }
 })();
