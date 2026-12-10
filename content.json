@@ -2,7 +2,8 @@
   "site": {
     "name": "Cooper Cable",
     "tagline": "Media Production / Advertising",
-    "email": "cooper.cable2@gmail.com"
+    "email": "cooper.cable2@gmail.com",
+    "motion": true
   },
   "categories": [
     {

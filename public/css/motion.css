@@ -1,0 +1,94 @@
+/* Extra movement and click/swipe effects.
+   Everything here is optional: turn it off in the admin (About & Projects → Site settings → Extra animations)
+   and this file and js/motion.js stop being loaded. Visitors who ask their device for reduced motion never see it. */
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Smooth fade between pages (Chrome, Edge, Safari 18+). The header stays put. */
+  @view-transition { navigation: auto; }
+  .site-header { view-transition-name: site-header; }
+  ::view-transition-old(root) { animation: mo-fade-out 0.25s ease both; }
+  ::view-transition-new(root) { animation: mo-fade-up 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+}
+
+@keyframes mo-fade-out { to { opacity: 0; } }
+@keyframes mo-fade-up { from { opacity: 0; transform: translateY(14px); } }
+@keyframes mo-track-in { from { opacity: 0; letter-spacing: 0.22em; filter: blur(6px); } }
+@keyframes mo-draw { from { transform: scaleX(0); } }
+@keyframes mo-zoom-in { from { opacity: 0; transform: scale(0.94); } }
+@keyframes mo-from-right { from { opacity: 0; transform: translateX(70px); } }
+@keyframes mo-from-left { from { opacity: 0; transform: translateX(-70px); } }
+
+.motion main { overflow-x: clip; }
+
+/* ---------- Page load ---------- */
+.motion .page-title { animation: mo-fade-up 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.motion .hero-title { animation: mo-track-in 1.2s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.motion .subtitle { animation: mo-fade-up 0.8s 0.25s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.motion .rule { transform-origin: left center; animation: mo-draw 1.1s 0.35s cubic-bezier(0.65, 0, 0.2, 1) both; }
+
+/* ---------- Scroll reveal (motion.js adds .reveal, then .in as things come into view) ---------- */
+.motion .reveal { opacity: 0; transform: translateY(28px); }
+.motion .reveal.in {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.7s ease, transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* ---------- Header ---------- */
+.motion .logo img { transition: transform 0.5s cubic-bezier(0.3, 1.6, 0.5, 1); }
+.motion .logo:hover img { transform: rotate(-8deg) scale(1.06); }
+
+/* Menu links: underline sweeps in from the left */
+.motion .nav a {
+  background: linear-gradient(currentColor, currentColor) left bottom / 0 1px no-repeat;
+  padding-bottom: 2px;
+  transition: background-size 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.motion .nav a:hover,
+.motion .nav a[aria-current="page"] { text-decoration: none; background-size: 100% 1px; }
+
+/* ---------- Home cards ---------- */
+.motion .card { overflow: hidden; }
+.motion .card img { transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1), filter 0.5s ease; }
+.motion .card:hover img { transform: scale(1.06); filter: saturate(1.12); }
+.motion .card-label { position: relative; z-index: 1; background: var(--card); transition: letter-spacing 0.35s ease; }
+.motion .card:hover .card-label { letter-spacing: 0.06em; }
+
+/* ---------- Press feedback (click / tap) ---------- */
+.motion .card:active,
+.motion .more-link:active { transform: translateY(-1px) scale(0.98); transition-duration: 0.1s; }
+.motion .tile:active,
+.motion .btn:active { transform: scale(0.97); transition: transform 0.1s ease; }
+.motion .tile { transition: transform 0.3s ease; }
+
+/* ---------- Gallery ---------- */
+.motion .tile img { transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.3s ease; }
+.motion .tile:hover img { transform: scale(1.07); }
+.motion .tile .play { transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1), opacity 0.2s ease; }
+.motion .tile:hover .play { transform: scale(1.15); }
+
+/* ---------- Lightbox: zoom in on open, slide between items, follow your finger on swipe ---------- */
+.motion .lightbox.open { animation: mo-lb-fade 0.3s ease both; }
+@keyframes mo-lb-fade { from { opacity: 0; } }
+.motion .lightbox .stage > * { animation: mo-zoom-in 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.motion .lightbox[data-dir="next"] .stage > * { animation-name: mo-from-right; }
+.motion .lightbox[data-dir="prev"] .stage > * { animation-name: mo-from-left; }
+.motion .lightbox .stage > .lb-caption { animation-delay: 0.12s; }
+.motion .lightbox .stage { transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.3s ease; }
+.motion .lightbox .stage.dragging { transition: none; }
+.motion .lightbox.closing { opacity: 0; transition: opacity 0.22s ease; }
+.motion .lightbox.closing .stage { transform: scale(0.96); }
+.motion .lb-prev, .motion .lb-next { transition: opacity 0.2s ease, transform 0.25s ease; }
+.motion .lb-prev:hover { transform: translate(-4px, -50%); }
+.motion .lb-next:hover { transform: translate(4px, -50%); }
+
+/* ---------- Projects accordion: content glides open ---------- */
+.motion .accordion details[open] > :not(summary) { animation: mo-fade-up 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+
+/* ---------- Buttons ---------- */
+.motion .btn { transition: opacity 0.2s ease, transform 0.25s ease; }
+.motion .btn:hover { transform: translateY(-2px); }
+
+@media (prefers-reduced-motion: reduce) {
+  .motion * { animation: none !important; transition: none !important; }
+}

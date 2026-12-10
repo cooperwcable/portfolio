@@ -209,3 +209,6 @@ h2 { margin: 36px 0 10px; font-size: 18px; }
 .modal-actions { display: flex; gap: 10px; align-items: center; margin-top: 8px; }
 
 .bio-field textarea { padding: 10px; border: 1px solid var(--line); border-radius: 6px; color: var(--ink); line-height: 1.5; resize: vertical; }
+
+.check-field { display: flex; gap: 10px; align-items: flex-start; max-width: 640px; margin: 8px 0 24px; line-height: 1.45; cursor: pointer; }
+.check-field input { width: 18px; height: 18px; margin: 2px 0 0; flex: none; }

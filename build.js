@@ -14,6 +14,8 @@ const url = (p = "") => p.split("/").map(encodeURIComponent).join("/");
 
 function build(content) {
   const { site, categories, projects, about } = content;
+  // Extra animations (css/motion.css + js/motion.js). Switch in the admin: About & Projects → Site settings.
+  const motion = site.motion !== false;
 
   const pages = [
     ...categories.map((c) => ({ file: `${c.slug}.html`, title: c.title })),
@@ -30,7 +32,7 @@ ${pages.map((p) => `    <li><a href="${p.file}"${p.file === current ? ' aria-cur
 </div></header>`;
 
   const footer = `<footer class="site-footer"><div class="wrap"><span>${esc(site.name.toUpperCase())}</span><a href="mailto:${esc(site.email)}">EMAIL ↗</a></div></footer>
-<script src="js/main.js"></script>`;
+<script src="js/main.js"></script>${motion ? '\n<script src="js/motion.js"></script>' : ""}`;
 
   const page = (file, title, body) => {
     const fullTitle = file === "index.html" ? `${site.name} Portfolio` : `${title} | ${site.name} Portfolio`;
@@ -46,7 +48,7 @@ ${pages.map((p) => `    <li><a href="${p.file}"${p.file === current ? ' aria-cur
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400&display=swap">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css">${motion ? '\n<link rel="stylesheet" href="css/motion.css">' : ""}
 </head>
 <body>
 ${header(file)}
