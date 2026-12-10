@@ -62,12 +62,15 @@ ${pages.map((p) => `    <li><a href="${p.file}"${p.file === current ? ' aria-cur
 
   // "Let's work together" section at the bottom of every page, plus the small card the header's
   // Contact button opens (email address, Copy button, and a link that opens the mail app).
+  const linkedinIcon = `<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>`;
+  const linkedin = (cls) =>
+    site.linkedin ? `\n    <a class="${cls}" href="${esc(site.linkedin)}" target="_blank" rel="noopener">${linkedinIcon}LinkedIn <span aria-hidden="true">↗</span></a>` : "";
   const contact = `<section class="contact-cta" aria-labelledby="contact-title"><div class="wrap">
   <p class="cta-kicker">Have a project in mind?</p>
   <h2 class="cta-title" id="contact-title">Let’s work together</h2>
   <div class="cta-row">
     <a class="cta-email" href="mailto:${esc(site.email)}">${esc(site.email)} <span aria-hidden="true">↗</span></a>
-    <button class="cta-copy" type="button" data-copy="${esc(site.email)}">Copy email</button>
+    <button class="cta-copy" type="button" data-copy="${esc(site.email)}">Copy email</button>${linkedin("cta-linkedin")}
   </div>
 </div></section>
 <dialog class="contact-dialog" aria-labelledby="contact-dialog-title">
@@ -77,11 +80,11 @@ ${pages.map((p) => `    <li><a href="${p.file}"${p.file === current ? ' aria-cur
   <p class="contact-address">${esc(site.email)}</p>
   <div class="contact-actions">
     <button class="contact-primary" type="button" data-copy="${esc(site.email)}">Copy email</button>
-    <a class="contact-secondary" href="mailto:${esc(site.email)}">Open mail app <span aria-hidden="true">↗</span></a>
+    <a class="contact-secondary" href="mailto:${esc(site.email)}">Open mail app <span aria-hidden="true">↗</span></a>${linkedin("contact-secondary contact-linkedin")}
   </div>
 </dialog>
 `;
-  const footer = `${contact}<footer class="site-footer"><div class="wrap"><span>${esc(site.name.toUpperCase())}</span><a href="mailto:${esc(site.email)}">EMAIL ↗</a></div></footer>
+  const footer = `${contact}<footer class="site-footer"><div class="wrap"><span>${esc(site.name.toUpperCase())}</span><a href="mailto:${esc(site.email)}">EMAIL ↗</a>${site.linkedin ? `<a href="${esc(site.linkedin)}" target="_blank" rel="noopener">LINKEDIN ↗</a>` : ""}</div></footer>
 <script src="${ver("js/main.js")}"></script>${motion ? `\n<script src="${ver("js/motion.js")}"></script>` : ""}`;
   const galleryScript = `\n<script src="${ver("js/gallery-fx.js")}"></script>`;
   const shapesScript = `\n<script src="${ver("js/true-shapes.js")}"></script>`;

@@ -471,7 +471,7 @@ main { flex: 1; padding-bottom: 90px; }
 .cta-email span { display: inline-block; transition: transform 0.25s ease; }
 .cta-email:hover span { transform: translate(3px, -3px); }
 
-.cta-copy, .contact-primary, .contact-secondary {
+.cta-copy, .cta-linkedin, .contact-primary, .contact-secondary {
   font-family: var(--mono);
   font-size: 13px;
   line-height: 1;
@@ -483,8 +483,10 @@ main { flex: 1; padding-bottom: 90px; }
   white-space: nowrap;
   transition: background-color 0.2s ease, color 0.2s ease;
 }
-.cta-copy, .contact-secondary { background: transparent; color: var(--ink); }
-.cta-copy:hover, .contact-secondary:hover { background: var(--ink); color: var(--bg); }
+.cta-copy, .cta-linkedin, .contact-secondary { background: transparent; color: var(--ink); }
+.cta-copy:hover, .cta-linkedin:hover, .contact-secondary:hover { background: var(--ink); color: var(--bg); }
+.cta-linkedin, .contact-linkedin { display: inline-flex; align-items: center; gap: 7px; }
+.cta-linkedin svg, .contact-linkedin svg { margin-top: -1px; }
 .contact-primary { background: var(--ink); color: var(--bg); }
 .contact-primary:hover { background: #333; }
 .copied { background: var(--ink) !important; color: var(--bg) !important; }

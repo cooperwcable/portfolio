@@ -214,7 +214,7 @@ const server = http.createServer(async (req, res) => {
         if (typeof nc.cover === "string") c.cover = nc.cover;
       }
       if (next.site) {
-        for (const k of ["name", "tagline", "email"]) if (typeof next.site[k] === "string") content.site[k] = next.site[k];
+        for (const k of ["name", "tagline", "email", "linkedin"]) if (typeof next.site[k] === "string") content.site[k] = next.site[k];
         if (typeof next.site.motion === "boolean") content.site.motion = next.site.motion;
         if (typeof next.site.galleryFx === "boolean") content.site.galleryFx = next.site.galleryFx;
         if (typeof next.site.trueShapes === "boolean") content.site.trueShapes = next.site.trueShapes;
