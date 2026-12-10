@@ -52,10 +52,12 @@ if (tiles.length) {
       v.addEventListener("ended", () => { v.currentTime = 0; v.play().catch(() => {}); });
       quietControls(v);
       stage.appendChild(v);
-      // Start playing straight away. If the browser won't allow sound yet, play muted and show the controls.
+      // Start playing straight away, controls hidden. If the browser won't allow sound (e.g. iPhone Low Power Mode),
+      // play muted and still keep the screen clear — a tap brings up the controls to unmute. Only if it can't play
+      // at all are the controls shown, so there's a play button.
       v.play().catch(() => {
         v.muted = true;
-        v.play().catch(() => {}).finally(() => v.dispatchEvent(new Event("pointermove")));
+        v.play().catch(() => { v.controls = true; });
       });
     } else if (t.dataset.pdf) {
       const f = document.createElement("iframe");
