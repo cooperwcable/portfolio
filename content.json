@@ -8,7 +8,8 @@
     "trueShapes": true,
     "linkedin": "https://www.linkedin.com/in/coopercable",
     "homeHover": true,
-    "cinema": false
+    "cinema": false,
+    "grain": true
   },
   "categories": [
     {

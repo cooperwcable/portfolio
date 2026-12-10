@@ -220,6 +220,7 @@ const server = http.createServer(async (req, res) => {
         if (typeof next.site.trueShapes === "boolean") content.site.trueShapes = next.site.trueShapes;
         if (typeof next.site.homeHover === "boolean") content.site.homeHover = next.site.homeHover;
         if (typeof next.site.cinema === "boolean") content.site.cinema = next.site.cinema;
+        if (typeof next.site.grain === "boolean") content.site.grain = next.site.grain;
       }
       if (next.about && typeof next.about.bio === "string") content.about.bio = next.about.bio.slice(0, 5000);
       if (next.projects && Array.isArray(next.projects.entries)) {

@@ -32,7 +32,7 @@ async function saveContent(msg = "Saved ✓") {
         categories: content.categories.map((c) => ({ slug: c.slug, cover: c.cover, items: c.items.map((i) => ({ id: i.id, title: i.title })) })),
         projects: content.projects,
         about: { bio: content.about.bio || "" },
-        site: { motion: content.site.motion !== false, galleryFx: content.site.galleryFx !== false, trueShapes: content.site.trueShapes === true, homeHover: content.site.homeHover === true, cinema: content.site.cinema === true },
+        site: { motion: content.site.motion !== false, galleryFx: content.site.galleryFx !== false, trueShapes: content.site.trueShapes === true, homeHover: content.site.homeHover === true, cinema: content.site.cinema === true, grain: content.site.grain === true },
       }),
     });
     toast(msg);
@@ -467,6 +467,13 @@ function renderAbout() {
   cinema.onchange = () => {
     content.site.cinema = cinema.checked;
     saveContent(cinema.checked ? "Cinema mode on ✓" : "Cinema mode off ✓");
+  };
+
+  const grain = $("#site-grain");
+  grain.checked = content.site.grain === true;
+  grain.onchange = () => {
+    content.site.grain = grain.checked;
+    saveContent(grain.checked ? "Background grain on ✓" : "Background grain off ✓");
   };
 
   const bio = $("#about-bio");

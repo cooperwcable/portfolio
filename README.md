@@ -34,6 +34,8 @@ Close the Terminal window when you're done to stop the admin.
 - **Home cards play on hover** and **Cinema mode** each have their own switch in Site settings. The 3D Work card's clip
   is set by `hoverVideo` in content.json; other cards use the video whose thumbnail is the cover (no clip → slow zoom).
   Files: `public/css|js/home-hover.*` and `public/css|js/cinema.*`.
+- **Background grain** has its own switch in Site settings. The tile is `public/media/site/grain.png`, made by
+  `node make-grain.js` (add a number for strength, e.g. `node make-grain.js 0.7` for softer). Styles: `public/css/grain.css`.
 - **Link previews** (the picture and text shown when a link is shared): `node make-share-images.js` redraws the
   pictures in `public/media/site/share-*.jpg` (needs Google Chrome). Run it again after changing a cover.
 - **iPhone photos (HEIC)** are converted to JPG automatically.

@@ -1,0 +1,12 @@
+/* Subtle grain on the tan background: a small repeating tile (media/site/grain.png, made by make-grain.js)
+   layered over the background photo. Only the page background gets it, never your artwork.
+   Switch: admin → About & Projects → Site settings → "Background grain". */
+body {
+  background:
+    url("../media/site/grain.png") 0 0 / 128px 128px repeat,
+    var(--bg) url("../media/site/background.jpg") center top / cover fixed;
+}
+/* With Extra animations on, the page uses a flat tan (no fixed photo, which caused flicker) */
+.motion body {
+  background: url("../media/site/grain.png") 0 0 / 128px 128px repeat, #ece5d5;
+}
