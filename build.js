@@ -216,6 +216,9 @@ ${tiles || '<p class="empty">New work coming soon.</p>'}
   }
 
   // Projects
+  // Entry text: a blank line starts a new paragraph, a single line break stays a line break.
+  const paras = (t = "") => String(t).split(/\n\s*\n/).map((x) => x.trim()).filter(Boolean)
+    .map((x) => `<p>${esc(x).replace(/\n/g, "<br>")}</p>`).join("");
   // Linked media: pieces from the galleries, picked per entry in the admin.
   const byId = new Map(categories.flatMap((c) => c.items.map((it) => [it.id, { it, c }])));
   const entries = projects.entries
@@ -224,7 +227,7 @@ ${tiles || '<p class="empty">New work coming soon.</p>'}
       const media = linked.length
         ? `<div class="entry-media">${linked.map(({ it, c }) => tileHtml(it, `${e.title} — ${c.title}`, false)).join("")}</div>`
         : "";
-      return `<details><summary>${String(i + 1).padStart(2, "0")} / ${esc(e.title)}</summary>${e.body ? `<p>${esc(e.body)}</p>` : ""}${media}</details>`;
+      return `<details><summary>${String(i + 1).padStart(2, "0")} / ${esc(e.title)}</summary>${paras(e.body)}${media}</details>`;
     })
     .join("\n");
   page("projects.html", "Projects / Experience", `<h1 class="page-title">Projects / Experience</h1>

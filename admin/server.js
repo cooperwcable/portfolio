@@ -30,8 +30,13 @@ const ABOUT_SLOTS = {
 };
 
 let content = JSON.parse(fs.readFileSync(CONTENT_FILE, "utf8"));
+// Revision number: goes up on every change. An admin window must send the revision it loaded, so an old
+// window (opened before other changes were made) can't save over newer work.
+let rev = Date.now();
+const withRev = () => ({ ...content, rev });
 
 function save() {
+  rev++;
   fs.writeFileSync(CONTENT_FILE + ".tmp", JSON.stringify(content, null, 2));
   fs.renameSync(CONTENT_FILE + ".tmp", CONTENT_FILE);
   build(content);
@@ -198,11 +203,13 @@ const server = http.createServer(async (req, res) => {
     if (req.method !== "GET" && req.headers.origin && !/^http:\/\/(localhost|127\.0\.0\.1):\d+$/.test(req.headers.origin))
       return send(res, 403, { error: "Forbidden" });
 
-    if (p === "/api/content" && req.method === "GET") return send(res, 200, content);
+    if (p === "/api/content" && req.method === "GET") return send(res, 200, withRev());
 
     // Save order / titles / covers / projects. Only known fields are accepted.
     if (p === "/api/content" && req.method === "PUT") {
       const next = await readJson(req);
+      if (next.rev !== rev)
+        return send(res, 409, { stale: true, error: "This admin page is out of date (changes were made in another window). Reload the page (⌘R) and redo your last change." });
       for (const nc of next.categories || []) {
         const c = findCategory(nc.slug);
         if (!c) continue;
@@ -236,7 +243,7 @@ const server = http.createServer(async (req, res) => {
         });
       }
       save();
-      return send(res, 200, content);
+      return send(res, 200, withRev());
     }
 
     // Upload a file: raw body, ?category=slug&name=original.ext  (or ?slot=resume etc. for the About page)
@@ -353,7 +360,7 @@ const server = http.createServer(async (req, res) => {
       if (cat.cover && [item.thumb, item.poster, item.src].includes(cat.cover)) cat.cover = "";
       for (const f of new Set([item.src, item.thumb, item.poster])) if (f && !isUsedElsewhere(f)) moveToTrash(f);
       save();
-      return send(res, 200, content);
+      return send(res, 200, withRev());
     }
 
     // Move an item to another category.
@@ -365,7 +372,7 @@ const server = http.createServer(async (req, res) => {
       a.items = a.items.filter((i) => i.id !== id);
       b.items.unshift(item);
       save();
-      return send(res, 200, content);
+      return send(res, 200, withRev());
     }
 
     if (p === "/api/status" && req.method === "GET") {

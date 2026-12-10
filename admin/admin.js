@@ -17,28 +17,69 @@ function toast(msg, isErr = false) {
 async function api(path, opts = {}) {
   const res = await fetch(path, opts);
   const data = await res.json().catch(() => ({}));
-  if (!res.ok) throw new Error(data.error || `Request failed (${res.status})`);
+  if (!res.ok) throw Object.assign(new Error(data.error || `Request failed (${res.status})`), { stale: !!data.stale });
   return data;
 }
 
 const cat = (slug) => content.categories.find((c) => c.slug === slug);
 
-async function saveContent(msg = "Saved ✓") {
+// Saves go out one at a time, in order, so a quick second edit can't overtake the first.
+let saving = Promise.resolve();
+const pendingText = new Map(); // text boxes typed in but not saved yet: element -> save function
+
+// Text boxes save as you type (after a short pause) and when you click away, so nothing is lost.
+function liveText(el, apply, msg) {
+  let timer = 0;
+  const flush = () => {
+    clearTimeout(timer);
+    if (!pendingText.has(el)) return saving;
+    pendingText.delete(el);
+    apply(el.value);
+    return saveContent(msg);
+  };
+  el.oninput = () => {
+    pendingText.set(el, flush);
+    clearTimeout(timer);
+    timer = setTimeout(flush, 800);
+  };
+  el.onchange = flush;
+}
+const flushText = () => Promise.all([...pendingText.values()].map((f) => f()));
+
+async function reloadContent(note) {
+  content = await api("/api/content");
+  render();
+  refreshStatus();
+  if (note) toast(note, true);
+}
+
+function saveContent(msg = "Saved ✓") {
+  saving = saving.then(() => doSave(msg));
+  return saving;
+}
+
+async function doSave(msg) {
   try {
-    content = await api("/api/content", {
+    // Keep this page's own copy (the boxes on screen are tied to it); just take the server's new revision number.
+    const saved = await api("/api/content", {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
+        rev: content.rev,
         categories: content.categories.map((c) => ({ slug: c.slug, cover: c.cover, items: c.items.map((i) => ({ id: i.id, title: i.title })) })),
         projects: content.projects,
         about: { bio: content.about.bio || "" },
         site: { motion: content.site.motion !== false, galleryFx: content.site.galleryFx !== false, trueShapes: content.site.trueShapes === true, homeHover: content.site.homeHover === true, cinema: content.site.cinema === true, grain: content.site.grain === true, tilt: content.site.tilt === true },
       }),
     });
+    content.rev = saved.rev;
     toast(msg);
     refreshStatus();
   } catch (e) {
-    toast(e.message, true);
+    if (e.stale) {
+      // Another admin window saved newer changes. Load them instead of overwriting them.
+      await reloadContent("This window was out of date, so it has been refreshed with your latest saved changes. Please redo your last edit.").catch(() => {});
+    } else toast(e.message, true);
   }
 }
 
@@ -485,11 +526,11 @@ function renderAbout() {
 
   const bio = $("#about-bio");
   bio.value = content.about.bio || "";
-  bio.onchange = () => { content.about.bio = bio.value; saveContent("Bio saved ✓"); };
+  liveText(bio, (v) => (content.about.bio = v), "Bio saved ✓");
 
   const sub = $("#proj-subtitle");
   sub.value = content.projects.subtitle;
-  sub.onchange = () => { content.projects.subtitle = sub.value; saveContent(); };
+  liveText(sub, (v) => (content.projects.subtitle = v));
   renderProjects();
   $("#proj-add").onclick = () => {
     content.projects.entries.push({ title: "NEW ROLE — YEAR", body: "" });
@@ -515,8 +556,8 @@ function renderProjects() {
       <div class="proj-media"></div>
     </div>`;
     renderLinked(e, $(".proj-media", li));
-    $("input", li).onchange = (ev) => { e.title = ev.target.value; saveContent(); };
-    $("textarea", li).onchange = (ev) => { e.body = ev.target.value; saveContent(); };
+    liveText($("input", li), (v) => (e.title = v));
+    liveText($("textarea", li), (v) => (e.body = v));
     const swap = (j) => { if (j < 0 || j >= entries.length) return; [entries[i], entries[j]] = [entries[j], entries[i]]; renderProjects(); saveContent("Order saved ✓"); };
     $(".up", li).onclick = () => swap(i - 1);
     $(".down", li).onclick = () => swap(i + 1);
@@ -620,6 +661,9 @@ $("#publish").onclick = async () => {
   btn.disabled = true;
   btn.textContent = "Publishing…";
   try {
+    // Save anything still being typed, and wait for every save to finish, before publishing.
+    await flushText();
+    await saving;
     const r = await api("/api/publish", { method: "POST" });
     toast(r.message);
   } catch (e) {
@@ -628,6 +672,15 @@ $("#publish").onclick = async () => {
   btn.textContent = "Publish";
   refreshStatus();
 };
+
+// When you come back to this window, pick up changes made in another window (if you have nothing unsaved here).
+document.addEventListener("visibilitychange", async () => {
+  if (document.visibilityState !== "visible" || !content || pendingText.size) return;
+  try {
+    const fresh = await api("/api/content");
+    if (fresh.rev !== content.rev) { content = fresh; render(); refreshStatus(); }
+  } catch {}
+});
 
 // ---------- start ----------
 (async () => {
