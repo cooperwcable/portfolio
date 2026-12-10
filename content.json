@@ -9,13 +9,14 @@
     "linkedin": "https://www.linkedin.com/in/coopercable",
     "homeHover": true,
     "cinema": false,
-    "grain": true
+    "grain": true,
+    "tilt": true
   },
   "categories": [
     {
       "slug": "3d-work",
       "title": "3D Work",
-      "cover": "media/site/home-3d-work.jpg",
+      "cover": "media/3d-work/thumbs/4k-test-77a712-poster-ae52.jpg",
       "items": [
         {
           "id": "594b1e7173",

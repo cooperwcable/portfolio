@@ -32,7 +32,7 @@ async function saveContent(msg = "Saved ✓") {
         categories: content.categories.map((c) => ({ slug: c.slug, cover: c.cover, items: c.items.map((i) => ({ id: i.id, title: i.title })) })),
         projects: content.projects,
         about: { bio: content.about.bio || "" },
-        site: { motion: content.site.motion !== false, galleryFx: content.site.galleryFx !== false, trueShapes: content.site.trueShapes === true, homeHover: content.site.homeHover === true, cinema: content.site.cinema === true, grain: content.site.grain === true },
+        site: { motion: content.site.motion !== false, galleryFx: content.site.galleryFx !== false, trueShapes: content.site.trueShapes === true, homeHover: content.site.homeHover === true, cinema: content.site.cinema === true, grain: content.site.grain === true, tilt: content.site.tilt === true },
       }),
     });
     toast(msg);
@@ -474,6 +474,13 @@ function renderAbout() {
   grain.onchange = () => {
     content.site.grain = grain.checked;
     saveContent(grain.checked ? "Background grain on ✓" : "Background grain off ✓");
+  };
+
+  const tilt = $("#site-tilt");
+  tilt.checked = content.site.tilt === true;
+  tilt.onchange = () => {
+    content.site.tilt = tilt.checked;
+    saveContent(tilt.checked ? "Card tilt on ✓" : "Card tilt off ✓");
   };
 
   const bio = $("#about-bio");

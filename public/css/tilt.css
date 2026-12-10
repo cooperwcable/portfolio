@@ -1,0 +1,34 @@
+/* Card tilt: home cards and the About Me / Projects cards tilt slightly toward the pointer,
+   with a soft light sheen. Mouse/trackpad only; phones and tablets stay flat.
+   Switch: admin → About & Projects → Site settings → "Card tilt". */
+.tilt-on :is(.cards > .card, .more-link) {
+  --rx: 0deg;
+  --ry: 0deg;
+  --mx: 50%;
+  --my: 50%;
+  --shine: 0;
+  --press: 1;
+  position: relative;
+}
+
+.tilt-on :is(.cards > .card, .more-link).tilting {
+  transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(-4px) scale(var(--press));
+  transition: transform 0.55s cubic-bezier(0.2, 0.7, 0.2, 1), background-color 0.25s ease, color 0.25s ease;
+}
+.tilt-on :is(.cards > .card, .more-link).tilting.moving {
+  transition: transform 0.12s ease-out, background-color 0.25s ease, color 0.25s ease;
+}
+.tilt-on :is(.cards > .card, .more-link).tilting:active { --press: 0.985; }
+
+/* The sheen: a soft patch of light that follows the pointer */
+.tilt-on :is(.cards > .card, .more-link)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: radial-gradient(circle at var(--mx) var(--my), rgba(255, 255, 255, var(--sheen, 0.26)), rgba(255, 255, 255, 0) 60%);
+  opacity: var(--shine);
+  transition: opacity 0.45s ease;
+}
+.tilt-on .more-link { --sheen: 0.13; }
