@@ -27,8 +27,8 @@
   inset: 0;
   z-index: 2;
   pointer-events: none;
-  background: radial-gradient(circle at var(--mx) var(--my), rgba(255, 255, 255, var(--sheen, 0.26)), rgba(255, 255, 255, 0) 60%);
+  background: radial-gradient(circle at var(--mx) var(--my), rgba(255, 255, 255, var(--sheen, 0.16)), rgba(255, 255, 255, 0) 60%);
   opacity: var(--shine);
   transition: opacity 0.45s ease;
 }
-.tilt-on .more-link { --sheen: 0.13; }
+.tilt-on .more-link { --sheen: 0.08; }

@@ -6,7 +6,7 @@
   document.documentElement.classList.add("tilt-on");
 
   document.querySelectorAll(".cards > .card, .more-link").forEach((el) => {
-    const MAX = el.classList.contains("more-link") ? 2.5 : 5; // degrees at the very edge
+    const MAX = el.classList.contains("more-link") ? 1.5 : 3; // degrees at the very edge
     let last = null;
     let frame = 0;
     let settle = 0;
