@@ -33,6 +33,9 @@ if (tiles.length) {
       v.controls = true;
       v.autoplay = true;
       v.playsInline = true;
+      v.loop = true; // keeps looping in the player and in fullscreen
+      // Backup for players that ignore "loop" (e.g. some phone fullscreen players): restart when it ends.
+      v.addEventListener("ended", () => { v.currentTime = 0; v.play().catch(() => {}); });
       stage.appendChild(v);
     } else if (t.dataset.pdf) {
       const f = document.createElement("iframe");
