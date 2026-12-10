@@ -13,16 +13,9 @@
 
 .motion main { overflow-x: clip; }
 
-/* The textured background stays still as before, but on its own layer so scrolling doesn't repaint the page. */
-.motion body { background-image: none; }
-.motion body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background: url("../media/site/background.jpg") center top / cover;
-}
+/* The background image is one flat colour, so use the colour itself. A pinned (fixed) background makes Macs
+   rebuild it whenever an animation starts or stops, which showed as a white flash. Phones ignore pinned backgrounds. */
+.motion body { background: #ece5d5; }
 
 /* ---------- Page load ---------- */
 .motion .page-title { animation: mo-fade-up 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
@@ -37,6 +30,12 @@
 }
 .motion .shown:not(.settled) {
   transition: opacity 0.6s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+/* While something is gliding in: prepare it for animation up front, and ignore the mouse so hover effects
+   (image zoom, video preview) don't start halfway through. */
+.motion :is(.cards > .card, .more-link, .gallery > .tile, .accordion details, .about-intro > *, .about > *):not(.settled) {
+  will-change: opacity, transform;
+  pointer-events: none;
 }
 
 /* ---------- Header ---------- */
