@@ -2,19 +2,17 @@
 // Optional: turn it off in the admin (About & Projects → Site settings → Extra animations)
 // and this file stops being loaded. Nothing in main.js depends on it.
 (() => {
-  // Swiping in the lightbox is useful even with reduced motion, so only the visual effects check this.
+  // The "motion" class is set in the page <head> (so nothing flashes before it hides); this is a backup.
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (!calm) document.documentElement.classList.add("motion");
 
   // ---------- Scroll reveal: things glide up as they come into view, one after another ----------
-  if (!calm && "IntersectionObserver" in window) {
-    const targets = document.querySelectorAll(
-      ".cards > .card, .more-link, .gallery > .tile, .accordion details, .about-intro > *, .about > *"
-    );
-    const finish = (el) => {
-      el.classList.remove("reveal", "in");
-      el.style.transitionDelay = "";
-    };
+  const targets = document.querySelectorAll(
+    ".cards > .card, .more-link, .gallery > .tile, .accordion details, .about-intro > *, .about > *"
+  );
+  if (calm || !("IntersectionObserver" in window)) {
+    targets.forEach((el) => el.classList.add("shown", "settled"));
+  } else {
     const io = new IntersectionObserver(
       (entries) => {
         entries
@@ -22,19 +20,19 @@
           .forEach((e, i) => {
             const el = e.target;
             io.unobserve(el);
-            const delay = Math.min(i, 8) * 70;
+            const delay = Math.min(i, 8) * 60;
             el.style.transitionDelay = `${delay}ms`;
-            requestAnimationFrame(() => el.classList.add("in"));
-            // Hand back to the normal hover/press styles once it has arrived.
-            setTimeout(() => finish(el), delay + 900);
+            el.classList.add("shown");
+            // Afterwards, hand back to the normal hover/press styles.
+            setTimeout(() => {
+              el.classList.add("settled");
+              el.style.transitionDelay = "";
+            }, delay + 800);
           });
       },
-      { rootMargin: "0px 0px -6% 0px", threshold: 0.08 }
+      { rootMargin: "0px 0px -5% 0px", threshold: 0.05 }
     );
-    targets.forEach((el) => {
-      el.classList.add("reveal");
-      io.observe(el);
-    });
+    targets.forEach((el) => io.observe(el));
   }
 
   // ---------- Lightbox: slide direction, swipe left/right, swipe down to close ----------

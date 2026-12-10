@@ -7,12 +7,13 @@
   @view-transition { navigation: auto; }
   .site-header { view-transition-name: site-header; }
   ::view-transition-old(root) { animation: mo-fade-out 0.25s ease both; }
-  ::view-transition-new(root) { animation: mo-fade-up 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  ::view-transition-new(root) { animation: mo-fade-in 0.35s ease both; }
 }
 
 @keyframes mo-fade-out { to { opacity: 0; } }
+@keyframes mo-fade-in { from { opacity: 0; } }
 @keyframes mo-fade-up { from { opacity: 0; transform: translateY(14px); } }
-@keyframes mo-track-in { from { opacity: 0; letter-spacing: 0.22em; filter: blur(6px); } }
+@keyframes mo-hero-in { from { opacity: 0; transform: translateY(22px) scale(0.985); } }
 @keyframes mo-draw { from { transform: scaleX(0); } }
 @keyframes mo-zoom-in { from { opacity: 0; transform: scale(0.94); } }
 @keyframes mo-from-right { from { opacity: 0; transform: translateX(70px); } }
@@ -20,18 +21,30 @@
 
 .motion main { overflow-x: clip; }
 
+/* The textured background stays still as before, but on its own layer so scrolling doesn't repaint the page. */
+.motion body { background-image: none; }
+.motion body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: url("../media/site/background.jpg") center top / cover;
+}
+
 /* ---------- Page load ---------- */
 .motion .page-title { animation: mo-fade-up 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
-.motion .hero-title { animation: mo-track-in 1.2s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.motion .hero-title { animation: mo-hero-in 1s cubic-bezier(0.2, 0.7, 0.2, 1) both; transform-origin: left bottom; }
 .motion .subtitle { animation: mo-fade-up 0.8s 0.25s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
 .motion .rule { transform-origin: left center; animation: mo-draw 1.1s 0.35s cubic-bezier(0.65, 0, 0.2, 1) both; }
 
-/* ---------- Scroll reveal (motion.js adds .reveal, then .in as things come into view) ---------- */
-.motion .reveal { opacity: 0; transform: translateY(28px); }
-.motion .reveal.in {
-  opacity: 1;
-  transform: none;
-  transition: opacity 0.7s ease, transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+/* ---------- Scroll reveal: hidden from the very first frame, motion.js adds .shown as each comes into view ---------- */
+.motion :is(.cards > .card, .more-link, .gallery > .tile, .accordion details, .about-intro > *, .about > *):not(.shown) {
+  opacity: 0;
+  transform: translateY(24px);
+}
+.motion .shown:not(.settled) {
+  transition: opacity 0.6s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
 /* ---------- Header ---------- */
@@ -49,10 +62,9 @@
 
 /* ---------- Home cards ---------- */
 .motion .card { overflow: hidden; }
-.motion .card img { transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1), filter 0.5s ease; }
-.motion .card:hover img { transform: scale(1.06); filter: saturate(1.12); }
-.motion .card-label { position: relative; z-index: 1; background: var(--card); transition: letter-spacing 0.35s ease; }
-.motion .card:hover .card-label { letter-spacing: 0.06em; }
+.motion .card img { transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.motion .card:hover img { transform: scale(1.06); }
+.motion .card-label { position: relative; z-index: 1; background: var(--card); }
 
 /* ---------- Press feedback (click / tap) ---------- */
 .motion .card:active,

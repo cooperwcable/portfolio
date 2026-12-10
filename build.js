@@ -48,7 +48,7 @@ ${pages.map((p) => `    <li><a href="${p.file}"${p.file === current ? ' aria-cur
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400&display=swap">
-<link rel="stylesheet" href="css/style.css">${motion ? '\n<link rel="stylesheet" href="css/motion.css">' : ""}
+<link rel="stylesheet" href="css/style.css">${motion ? `\n<link rel="stylesheet" href="css/motion.css">\n<script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("motion");</script>` : ""}
 </head>
 <body>
 ${header(file)}
