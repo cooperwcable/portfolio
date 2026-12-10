@@ -65,6 +65,8 @@
   // Fade out before closing (the close itself is done by main.js).
   let bypass = false;
   function closeSoftly() {
+    // The gallery viewer effects (gallery-fx.js) have their own close animation.
+    if (window.lightbox && window.lightbox.fx) return window.lightbox.close();
     if (calm) return closeBtn.click();
     lb.classList.add("closing");
     setTimeout(() => {

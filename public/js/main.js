@@ -74,16 +74,20 @@ if (tiles.length) {
     document.body.style.overflow = "";
   };
 
-  tiles.forEach((t, i) => t.addEventListener("click", () => open(i)));
-  lb.querySelector(".lb-close").addEventListener("click", close);
-  lb.querySelector(".lb-prev").addEventListener("click", () => show(index - 1));
-  lb.querySelector(".lb-next").addEventListener("click", () => show(index + 1));
-  lb.addEventListener("click", (e) => { if (e.target === lb) close(); });
+  // Everything goes through this object so the optional effect files (motion.js, gallery-fx.js) can hook in.
+  const api = { open, close, show, el: lb, tiles, get index() { return index; } };
+  window.lightbox = api;
+
+  tiles.forEach((t, i) => t.addEventListener("click", () => api.open(i)));
+  lb.querySelector(".lb-close").addEventListener("click", () => api.close());
+  lb.querySelector(".lb-prev").addEventListener("click", () => api.show(index - 1));
+  lb.querySelector(".lb-next").addEventListener("click", () => api.show(index + 1));
+  lb.addEventListener("click", (e) => { if (e.target === lb) api.close(); });
   document.addEventListener("keydown", (e) => {
     if (!lb.classList.contains("open")) return;
-    if (e.key === "Escape") close();
-    if (e.key === "ArrowLeft") show(index - 1);
-    if (e.key === "ArrowRight") show(index + 1);
+    if (e.key === "Escape") api.close();
+    if (e.key === "ArrowLeft") api.show(index - 1);
+    if (e.key === "ArrowRight") api.show(index + 1);
   });
 }
 

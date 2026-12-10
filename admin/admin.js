@@ -32,7 +32,7 @@ async function saveContent(msg = "Saved ✓") {
         categories: content.categories.map((c) => ({ slug: c.slug, cover: c.cover, items: c.items.map((i) => ({ id: i.id, title: i.title })) })),
         projects: content.projects,
         about: { bio: content.about.bio || "" },
-        site: { motion: content.site.motion !== false },
+        site: { motion: content.site.motion !== false, galleryFx: content.site.galleryFx !== false },
       }),
     });
     toast(msg);
@@ -439,6 +439,13 @@ function renderAbout() {
   motion.onchange = () => {
     content.site.motion = motion.checked;
     saveContent(motion.checked ? "Extra animations on ✓" : "Extra animations off ✓");
+  };
+
+  const gfx = $("#site-gallery-fx");
+  gfx.checked = content.site.galleryFx !== false;
+  gfx.onchange = () => {
+    content.site.galleryFx = gfx.checked;
+    saveContent(gfx.checked ? "Gallery viewer effects on ✓" : "Gallery viewer effects off ✓");
   };
 
   const bio = $("#about-bio");

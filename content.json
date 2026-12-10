@@ -3,7 +3,8 @@
     "name": "Cooper Cable",
     "tagline": "Media Production / Advertising",
     "email": "cooper.cable2@gmail.com",
-    "motion": true
+    "motion": true,
+    "galleryFx": true
   },
   "categories": [
     {

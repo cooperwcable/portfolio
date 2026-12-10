@@ -16,6 +16,9 @@ function build(content) {
   const { site, categories, projects, about } = content;
   // Extra animations (css/motion.css + js/motion.js). Switch in the admin: About & Projects → Site settings.
   const motion = site.motion !== false;
+  // Gallery viewer effects (css/gallery-fx.css + js/gallery-fx.js), only on gallery pages. Separate switch.
+  const galleryFx = site.galleryFx !== false;
+  const galleryFiles = new Set(categories.map((c) => `${c.slug}.html`));
 
   const pages = [
     ...categories.map((c) => ({ file: `${c.slug}.html`, title: c.title })),
@@ -33,6 +36,7 @@ ${pages.map((p) => `    <li><a href="${p.file}"${p.file === current ? ' aria-cur
 
   const footer = `<footer class="site-footer"><div class="wrap"><span>${esc(site.name.toUpperCase())}</span><a href="mailto:${esc(site.email)}">EMAIL ↗</a></div></footer>
 <script src="js/main.js"></script>${motion ? '\n<script src="js/motion.js"></script>' : ""}`;
+  const galleryScript = '\n<script src="js/gallery-fx.js"></script>';
 
   const page = (file, title, body) => {
     const fullTitle = file === "index.html" ? `${site.name} Portfolio` : `${title} | ${site.name} Portfolio`;
@@ -48,14 +52,14 @@ ${pages.map((p) => `    <li><a href="${p.file}"${p.file === current ? ' aria-cur
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400&display=swap">
-<link rel="stylesheet" href="css/style.css">${motion ? `\n<link rel="stylesheet" href="css/motion.css">\n<script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("motion");</script>` : ""}
+<link rel="stylesheet" href="css/style.css">${motion ? `\n<link rel="stylesheet" href="css/motion.css">\n<script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("motion");</script>` : ""}${galleryFx && galleryFiles.has(file) ? '\n<link rel="stylesheet" href="css/gallery-fx.css">' : ""}
 </head>
 <body>
 ${header(file)}
 <main><div class="wrap">
 ${body}
 </div></main>
-${footer}
+${footer}${galleryFx && galleryFiles.has(file) ? galleryScript : ""}
 </body>
 </html>
 `;

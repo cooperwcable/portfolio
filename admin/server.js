@@ -216,6 +216,7 @@ const server = http.createServer(async (req, res) => {
       if (next.site) {
         for (const k of ["name", "tagline", "email"]) if (typeof next.site[k] === "string") content.site[k] = next.site[k];
         if (typeof next.site.motion === "boolean") content.site.motion = next.site.motion;
+        if (typeof next.site.galleryFx === "boolean") content.site.galleryFx = next.site.galleryFx;
       }
       if (next.about && typeof next.about.bio === "string") content.about.bio = next.about.bio.slice(0, 5000);
       if (next.projects && Array.isArray(next.projects.entries)) {
