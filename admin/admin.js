@@ -360,18 +360,19 @@ async function uploadFiles(slug, files, list) {
     list.prepend(li);
     const bar = $("progress", li);
     try {
-      if (file.size > 95 * 1048576) {
-        throw new Error(`${file.name} is ${mb} MB. GitHub only accepts files under 100 MB; export a smaller version (e.g. 1080p H.264 MP4) and try again.`);
-      }
       const isVideo = /^video\//.test(file.type) || /\.(mov|mp4|m4v|webm)$/i.test(file.name);
+      // Big videos are fine: the admin shrinks them to fit. Other files must already be under 100 MB.
+      if (!isVideo && file.size > 95 * 1048576) {
+        throw new Error(`${file.name} is ${mb} MB. The site can only hold files under 100 MB; export a smaller version and try again.`);
+      }
       const shape = isVideo ? await videoShape(file) : { portrait: false };
       const label = $("span", li);
-      const { item, warning } = await uploadOne(
+      const { item, warning, note } = await uploadOne(
         `/api/upload?category=${encodeURIComponent(slug)}&name=${encodeURIComponent(file.name)}&portrait=${shape.portrait ? 1 : 0}`,
         file,
         (p) => {
           bar.value = p;
-          if (p >= 1 && isVideo && !li.dataset.prep) { li.dataset.prep = 1; bar.removeAttribute("value"); label.insertAdjacentHTML("beforeend", ' <span class="muted">· preparing video for all browsers…</span>'); }
+          if (p >= 1 && isVideo && !li.dataset.prep) { li.dataset.prep = 1; bar.removeAttribute("value"); label.insertAdjacentHTML("beforeend", ' <span class="muted prep">· preparing video for all browsers… (big files can take a few minutes)</span>'); }
         }
       );
       if (item.type === "video") {
@@ -379,9 +380,12 @@ async function uploadFiles(slug, files, list) {
         await makePoster(item).catch(() => li.insertAdjacentHTML("beforeend", `<span class="error">Uploaded, but no thumbnail could be made. Use 🎞 on the tile to pick one.</span>`));
       }
       if (warning) li.insertAdjacentHTML("beforeend", `<span class="error">${esc(warning)}</span>`);
+      $(".prep", li)?.remove();
+      if (note) label.insertAdjacentHTML("beforeend", ` <span class="muted">· ${esc(note)}</span>`);
       bar.replaceWith(Object.assign(document.createElement("span"), { className: "done", textContent: "✓ Added" }));
     } catch (e) {
       bar.remove();
+      $(".prep", li)?.remove();
       li.insertAdjacentHTML("beforeend", `<span class="error">${esc(e.message)}</span>`);
     }
     content = await api("/api/content");

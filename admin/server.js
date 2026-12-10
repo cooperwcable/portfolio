@@ -78,18 +78,34 @@ function isWebSafeVideo(abs) {
   return [66, 77, 100].includes(d[i + 5]); // baseline / main / high (8-bit)
 }
 
+// GitHub refuses files of 100 MB or more, so everything published stays a little under that.
+const MAX_BYTES = 95 * 1048576;
+const sizeOf = (rel) => fs.statSync(pub(rel)).size;
+const mb = (n) => (n / 1048576).toFixed(0) + " MB";
+
 // Convert to H.264 MP4 with macOS's built-in avconvert. Landscape videos are capped at 1920x1080;
 // portrait videos at 1080x1920 (the 4K preset caps the long side at 2160, so they aren't shrunk).
+// If the result is still too big for GitHub, step down in size (720p, then 540p) until it fits.
 async function toWebMp4(rel, portrait) {
   const out = rel.replace(/\.[^.]+$/, "") + (/\.mp4$/i.test(rel) ? "-web" : "") + ".mp4";
-  const preset = portrait ? "Preset3840x2160" : "Preset1920x1080";
-  const r = await run("avconvert", ["--source", pub(rel), "--preset", preset, "--output", pub(out), "--replace"], { timeout: 30 * 60 * 1000 });
-  if (!r.ok || !fs.existsSync(pub(out)) || !isWebSafeVideo(pub(out))) {
-    if (fs.existsSync(pub(out))) fs.unlinkSync(pub(out));
-    return { ok: false, rel, error: r.out };
+  const steps = portrait
+    ? [["Preset3840x2160", "1080p"], ["Preset1920x1080", "720p"], ["Preset1280x720", "540p"]]
+    : [["Preset1920x1080", "1080p"], ["Preset1280x720", "720p"], ["Preset960x540", "540p"]];
+  for (const [preset, label] of steps) {
+    const r = await run("avconvert", ["--source", pub(rel), "--preset", preset, "--output", pub(out), "--replace"], { timeout: 60 * 60 * 1000 });
+    if (!r.ok || !fs.existsSync(pub(out)) || !isWebSafeVideo(pub(out))) {
+      if (fs.existsSync(pub(out))) fs.unlinkSync(pub(out));
+      return { ok: false, rel, error: r.out };
+    }
+    const size = sizeOf(out);
+    if (size <= MAX_BYTES) {
+      moveToTrash(rel); // keep the original in .trash, not in the published site
+      return { ok: true, rel: out, note: `Converted to a ${label} MP4 (${mb(size)}).` };
+    }
   }
-  moveToTrash(rel); // keep the original in .trash, not in the published site
-  return { ok: true, rel: out };
+  const size = sizeOf(out);
+  fs.unlinkSync(pub(out));
+  return { ok: false, rel, tooBig: true, error: `Even shrunk to 540p this video is ${mb(size)}, and the site can only hold files under 100 MB. Trim it shorter and try again.` };
 }
 
 // Fallback thumbnail using macOS Quick Look, for when the browser can't capture a frame.
@@ -245,18 +261,22 @@ const server = http.createServer(async (req, res) => {
         const r = await run("sips", ["-s", "format", "jpeg", "-s", "formatOptions", "90", pub(rel), "--out", pub(jpg)]);
         if (r.ok) { fs.unlinkSync(pub(rel)); rel = jpg; }
       }
-      let warning;
-      if (kind === "video" && !isWebSafeVideo(pub(rel))) {
+      let warning, note;
+      const reject = (msg) => { fs.unlinkSync(pub(rel)); return send(res, 400, { error: msg }); }; // your original file is untouched
+      if (kind === "video" && (!isWebSafeVideo(pub(rel)) || sizeOf(rel) > MAX_BYTES)) {
         const conv = await toWebMp4(rel, u.searchParams.get("portrait") === "1");
-        if (conv.ok) rel = conv.rel;
+        if (conv.ok) { rel = conv.rel; note = conv.note; }
+        else if (conv.tooBig) return reject(conv.error);
+        else if (sizeOf(rel) > MAX_BYTES) return reject(`“${original}” is ${mb(sizeOf(rel))} and couldn't be shrunk. Export it as a 1080p H.264 MP4 under 100 MB and try again.`);
         else warning = "This video couldn't be converted to MP4, so it may only play in Safari. Try exporting it as H.264 MP4.";
       }
+      if (kind !== "video" && sizeOf(rel) > MAX_BYTES) return reject(`“${original}” is ${mb(sizeOf(rel))}. The site can only hold files under 100 MB; export a smaller version and try again.`);
       const item = { id: crypto.randomBytes(5).toString("hex"), type: kind, src: rel, title: "" };
       if (kind !== "video") item.thumb = (await makeThumb(rel, cat.slug)) || (kind === "image" ? rel : undefined);
       const position = u.searchParams.get("position") === "end" ? "end" : "start";
       position === "end" ? cat.items.push(item) : cat.items.unshift(item);
       save();
-      return send(res, 200, { item, category: cat.slug, warning });
+      return send(res, 200, { item, category: cat.slug, warning, note });
     }
 
     const findVideo = (id) => {
@@ -303,7 +323,7 @@ const server = http.createServer(async (req, res) => {
       if (!item) return send(res, 404, { error: "Video not found." });
       if (isWebSafeVideo(pub(item.src))) return send(res, 200, { item, unchanged: true });
       const conv = await toWebMp4(item.src, u.searchParams.get("portrait") === "1");
-      if (!conv.ok) return send(res, 500, { error: "Conversion failed: " + conv.error });
+      if (!conv.ok) return send(res, conv.tooBig ? 400 : 500, { error: conv.tooBig ? conv.error : "Conversion failed: " + conv.error });
       item.src = conv.rel;
       save();
       return send(res, 200, { item });

@@ -14,7 +14,7 @@
           "id": "529cfcd58e",
           "type": "video",
           "src": "media/3d-work/rain-84e502.mp4",
-          "title": "",
+          "title": "VFX Shot Made Fully In BLENDER3d For A Clients Short Film",
           "poster": "media/3d-work/rain-84e502-poster-c34b.jpg",
           "thumb": "media/3d-work/thumbs/rain-84e502-poster-c34b.jpg"
         },
@@ -195,7 +195,7 @@
     {
       "slug": "motion-design",
       "title": "Motion Design",
-      "cover": "media/site/home-motion-design.jpg",
+      "cover": "media/motion-design/thumbs/02-cable-logo-animation-poster-8964.jpg",
       "items": [
         {
           "id": "c3d93de6f1",
@@ -210,8 +210,8 @@
           "type": "video",
           "src": "media/motion-design/02-cable-logo-animation.mp4",
           "title": "",
-          "poster": "media/motion-design/02-cable-logo-animation-poster.jpg",
-          "thumb": "media/motion-design/thumbs/02-cable-logo-animation.jpg"
+          "poster": "media/motion-design/02-cable-logo-animation-poster-8964.jpg",
+          "thumb": "media/motion-design/thumbs/02-cable-logo-animation-poster-8964.jpg"
         },
         {
           "id": "5f6e32cba7",
@@ -385,7 +385,7 @@
     {
       "slug": "photography",
       "title": "Photography",
-      "cover": "media/site/home-photography.jpg",
+      "cover": "media/photography/thumbs/01.jpg",
       "items": [
         {
           "id": "57e3c10316",

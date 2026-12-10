@@ -18,7 +18,8 @@ Close the Terminal window when you're done to stop the admin.
 
 - **Videos:** any MP4 or MOV works. Videos that aren't already web-friendly (e.g. HEVC/H.265 from an
   iPhone or Final Cut, or ProRes) are converted to H.264 MP4 automatically so they play in every browser.
-  Keep files under 100 MB.
+  Big videos are fine: if the MP4 would be over 100 MB (GitHub's limit), it's shrunk to 720p or 540p to fit.
+  Other files (images, PDFs) must be under 100 MB.
 - **Video thumbnails** are picked automatically from the best-looking frame. To choose your own, click
   🎞 on the tile, scrub to the frame you want and click **Use this frame**.
 - If a video tile shows **⚠ Fix for all browsers**, click it to convert that video.
