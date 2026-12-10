@@ -226,7 +226,14 @@ const server = http.createServer(async (req, res) => {
       if (next.about && typeof next.about.bio === "string") content.about.bio = next.about.bio.slice(0, 5000);
       if (next.projects && Array.isArray(next.projects.entries)) {
         content.projects.subtitle = String(next.projects.subtitle || "");
-        content.projects.entries = next.projects.entries.map((e) => ({ title: String(e.title || ""), body: String(e.body || "") }));
+        // Linked media: ids of pieces already in a gallery (only ones that still exist are kept).
+        const known = new Set(content.categories.flatMap((c) => c.items.map((i) => i.id)));
+        content.projects.entries = next.projects.entries.map((e) => {
+          const out = { title: String(e.title || ""), body: String(e.body || "") };
+          const media = Array.isArray(e.media) ? [...new Set(e.media.map(String))].filter((id) => known.has(id)).slice(0, 24) : [];
+          if (media.length) out.media = media;
+          return out;
+        });
       }
       save();
       return send(res, 200, content);

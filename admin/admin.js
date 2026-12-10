@@ -512,7 +512,9 @@ function renderProjects() {
         <button class="rm" title="Remove" aria-label="Remove">✕</button>
       </div>
       <textarea aria-label="Description">${esc(e.body)}</textarea>
+      <div class="proj-media"></div>
     </div>`;
+    renderLinked(e, $(".proj-media", li));
     $("input", li).onchange = (ev) => { e.title = ev.target.value; saveContent(); };
     $("textarea", li).onchange = (ev) => { e.body = ev.target.value; saveContent(); };
     const swap = (j) => { if (j < 0 || j >= entries.length) return; [entries[i], entries[j]] = [entries[j], entries[i]]; renderProjects(); saveContent("Order saved ✓"); };
@@ -521,6 +523,80 @@ function renderProjects() {
     $(".rm", li).onclick = () => { if (confirm(`Remove “${e.title}”?`)) { entries.splice(i, 1); renderProjects(); saveContent("Removed ✓"); } };
     ol.appendChild(li);
   });
+}
+
+// Linked media on a Projects entry: pieces already in a gallery, shown inside that entry's dropdown.
+const findItem = (id) => {
+  for (const c of content.categories) {
+    const it = c.items.find((x) => x.id === id);
+    if (it) return { it, c };
+  }
+  return null;
+};
+
+function renderLinked(e, box) {
+  const linked = (e.media || []).map(findItem).filter(Boolean);
+  box.innerHTML = `${linked.map(({ it, c }, k) => `<span class="pm-item" title="${esc(c.title)}${it.title ? " — " + esc(it.title) : ""}">
+      ${it.thumb ? `<img src="${mediaUrl(it.thumb)}" alt="" loading="lazy">` : `<span class="pm-none">${esc(it.type)}</span>`}
+      ${it.type === "video" ? '<span class="pm-badge">▶</span>' : ""}
+      <button class="pm-left" data-k="${k}" title="Move left" aria-label="Move left">‹</button>
+      <button class="pm-rm" data-k="${k}" title="Unlink" aria-label="Unlink">✕</button>
+    </span>`).join("")}
+    <button class="ghost pm-add">${linked.length ? "Change media" : "+ Link media"}</button>`;
+  const ids = linked.map(({ it }) => it.id);
+  const commit = (next, msg) => { e.media = next; renderLinked(e, box); saveContent(msg); };
+  box.querySelectorAll(".pm-rm").forEach((b) => (b.onclick = () => commit(ids.filter((_, k) => k !== +b.dataset.k), "Unlinked ✓")));
+  box.querySelectorAll(".pm-left").forEach((b) => (b.onclick = () => {
+    const k = +b.dataset.k;
+    if (k === 0) return;
+    const next = [...ids];
+    [next[k - 1], next[k]] = [next[k], next[k - 1]];
+    commit(next, "Order saved ✓");
+  }));
+  $(".pm-add", box).onclick = () => openMediaPicker(ids, (next) => commit(next, next.length ? "Media linked ✓" : "Media unlinked ✓"));
+}
+
+function openMediaPicker(current, done) {
+  const chosen = [...current];
+  const m = document.createElement("div");
+  m.className = "modal";
+  m.innerHTML = `<div class="modal-box picker-box" role="dialog" aria-modal="true" aria-label="Link media">
+    <h3>Link media to this entry</h3>
+    <p class="hint">Click pieces to add or remove them. They show up inside this entry's dropdown, in the order you pick them.
+    To link something new, upload it to a gallery first.</p>
+    <div class="picker-groups">${content.categories.map((c) => `<section>
+      <h4>${esc(c.title)}</h4>
+      <div class="picker-grid">${c.items.map((it) => `<button class="pick" data-id="${esc(it.id)}" title="${esc(it.title || "")}">
+        ${it.thumb ? `<img src="${mediaUrl(it.thumb)}" alt="" loading="lazy">` : `<span class="pm-none">${esc(it.type)}</span>`}
+        ${it.type === "video" ? '<span class="pm-badge">▶</span>' : ""}<span class="pick-num"></span></button>`).join("")}</div>
+    </section>`).join("")}</div>
+    <div class="modal-actions">
+      <span class="picker-count hint"></span>
+      <span style="flex:1"></span>
+      <button class="ghost cancel">Cancel</button>
+      <button class="primary use">Done</button>
+    </div></div>`;
+  document.body.appendChild(m);
+  const paint = () => {
+    m.querySelectorAll(".pick").forEach((b) => {
+      const n = chosen.indexOf(b.dataset.id);
+      b.classList.toggle("on", n >= 0);
+      $(".pick-num", b).textContent = n >= 0 ? n + 1 : "";
+    });
+    $(".picker-count", m).textContent = `${chosen.length} linked`;
+  };
+  m.querySelectorAll(".pick").forEach((b) => (b.onclick = () => {
+    const n = chosen.indexOf(b.dataset.id);
+    if (n >= 0) chosen.splice(n, 1);
+    else if (chosen.length < 24) chosen.push(b.dataset.id);
+    else toast("Up to 24 pieces per entry.", true);
+    paint();
+  }));
+  const close = () => m.remove();
+  m.addEventListener("click", (ev) => { if (ev.target === m) close(); });
+  $(".cancel", m).onclick = close;
+  $(".use", m).onclick = () => { close(); done(chosen); };
+  paint();
 }
 
 // ---------- publish ----------

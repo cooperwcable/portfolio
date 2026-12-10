@@ -36,6 +36,8 @@ Close the Terminal window when you're done to stop the admin.
   Files: `public/css|js/home-hover.*` and `public/css|js/cinema.*`.
 - **Background grain** has its own switch in Site settings. The tile is `public/media/site/grain.png`, made by
   `node make-grain.js` (add a number for strength, e.g. `node make-grain.js 0.7` for softer). Styles: `public/css/grain.css`.
+- **Linked media on Projects / Experience:** in About & Projects, each entry has "+ Link media" to pick pieces from your
+  galleries. They show as small thumbnails inside that entry's dropdown and open in the same viewer.
 - **Link previews** (the picture and text shown when a link is shared): `node make-share-images.js` redraws the
   pictures in `public/media/site/share-*.jpg` (needs Google Chrome). Run it again after changing a cover.
 - **iPhone photos (HEIC)** are converted to JPG automatically.

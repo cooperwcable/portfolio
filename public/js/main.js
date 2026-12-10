@@ -62,6 +62,12 @@ if (tiles.length) {
   const stage = lb.querySelector(".stage");
   const count = lb.querySelector(".lb-count");
   let index = 0;
+  // The viewer steps through the pieces in the same group: a gallery, or one Projects entry's linked media.
+  let list = tiles;
+  const groupOf = (t) => {
+    const box = t.closest(".gallery, .entry-media");
+    return box ? [...box.querySelectorAll(".tile")] : tiles;
+  };
 
   // Video controls stay out of the way while a video plays: they appear when you move the mouse over it
   // or tap it, and hide again after a couple of seconds without movement. Paused videos keep their controls.
@@ -80,8 +86,8 @@ if (tiles.length) {
   };
 
   const show = (i) => {
-    index = (i + tiles.length) % tiles.length;
-    const t = tiles[index];
+    index = (i + list.length) % list.length;
+    const t = list[index];
     stage.innerHTML = "";
     if (t.dataset.video) {
       const v = document.createElement("video");
@@ -123,7 +129,8 @@ if (tiles.length) {
       cap.appendChild(a);
     }
     if (cap.textContent) stage.appendChild(cap);
-    count.textContent = `${index + 1} / ${tiles.length}`;
+    count.textContent = `${index + 1} / ${list.length}`;
+    lb.classList.toggle("single", list.length < 2);
   };
 
   const open = (i) => {
@@ -141,7 +148,10 @@ if (tiles.length) {
   const api = { open, close, show, el: lb, tiles, get index() { return index; } };
   window.lightbox = api;
 
-  tiles.forEach((t, i) => t.addEventListener("click", () => api.open(i)));
+  tiles.forEach((t) => t.addEventListener("click", () => {
+    list = groupOf(t);
+    api.open(list.indexOf(t));
+  }));
   lb.querySelector(".lb-close").addEventListener("click", () => api.close());
   lb.querySelector(".lb-prev").addEventListener("click", () => api.show(index - 1));
   lb.querySelector(".lb-next").addEventListener("click", () => api.show(index + 1));

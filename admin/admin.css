@@ -212,3 +212,27 @@ h2 { margin: 36px 0 10px; font-size: 18px; }
 
 .check-field { display: flex; gap: 10px; align-items: flex-start; max-width: 640px; margin: 8px 0 24px; line-height: 1.45; cursor: pointer; }
 .check-field input { width: 18px; height: 18px; margin: 2px 0 0; flex: none; }
+
+/* Projects: linked media */
+.proj-media { grid-column: 1 / 2; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.pm-item { position: relative; width: 74px; height: 56px; border-radius: 5px; overflow: hidden; background: #ddd; }
+.pm-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pm-none { display: grid; place-items: center; width: 100%; height: 100%; font-size: 11px; text-transform: uppercase; color: #666; }
+.pm-badge { position: absolute; left: 4px; bottom: 3px; font-size: 10px; color: #fff; text-shadow: 0 0 3px #000; pointer-events: none; }
+.pm-item button { position: absolute; top: 3px; width: 20px; height: 20px; padding: 0; border: 0; border-radius: 50%;
+  background: rgba(0, 0, 0, 0.65); color: #fff; font-size: 11px; line-height: 20px; cursor: pointer; opacity: 0; transition: opacity 0.15s; }
+.pm-item:hover button, .pm-item button:focus-visible { opacity: 1; }
+.pm-left { left: 3px; }
+.pm-rm { right: 3px; }
+.pm-add { font-size: 13px; }
+.picker-box { width: min(860px, calc(100vw - 32px)); max-height: calc(100vh - 48px); display: flex; flex-direction: column; }
+.picker-groups { overflow: auto; flex: 1; margin: 4px 0 10px; padding-right: 4px; }
+.picker-groups h4 { margin: 14px 0 8px; font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; }
+.picker-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 6px; }
+.pick { position: relative; aspect-ratio: 4 / 3; padding: 0; border: 2px solid transparent; border-radius: 6px; overflow: hidden; background: #ddd; cursor: pointer; }
+.pick img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pick.on { border-color: #000; }
+.pick.on img { opacity: 0.75; }
+.pick-num { position: absolute; top: 4px; right: 4px; min-width: 20px; height: 20px; border-radius: 10px; background: #000; color: #fff;
+  font-size: 11px; line-height: 20px; text-align: center; display: none; }
+.pick.on .pick-num { display: block; }

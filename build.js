@@ -193,21 +193,22 @@ ${[
     .join("\n")}
 </nav>`);
 
+  // One clickable piece (opens the full-size viewer). Used by the galleries and the Projects page.
+  const tileHtml = (it, altText, shaped) => {
+    const alt = esc(it.title || altText);
+    const cap = it.title ? ` data-title="${esc(it.title)}"` : "";
+    const img = it.thumb ? `<img src="${url(it.thumb)}" alt="${alt}" loading="lazy">` : "";
+    const ar = shaped && it.thumb ? ` data-ar="${jpegAspect(path.join(PUBLIC, it.thumb))}"` : "";
+    if (it.type === "video")
+      return `<button class="tile"${ar} data-video="${url(it.src)}" data-full="${url(it.poster || it.thumb || "")}"${cap}>${img}<span class="play" aria-hidden="true"></span></button>`;
+    if (it.type === "pdf")
+      return `<button class="tile tile-pdf"${ar} data-pdf="${url(it.src)}"${cap}>${img}<span class="pdf-badge">PDF</span></button>`;
+    return `<button class="tile"${ar} data-full="${url(it.src)}"${cap}>${img}</button>`;
+  };
+
   // Gallery pages
   for (const c of categories) {
-    const tiles = c.items
-      .map((it, i) => {
-        const alt = esc(it.title || `${c.title} ${i + 1}`);
-        const cap = it.title ? ` data-title="${esc(it.title)}"` : "";
-        const img = it.thumb ? `<img src="${url(it.thumb)}" alt="${alt}" loading="lazy">` : "";
-        const ar = trueShapes && it.thumb ? ` data-ar="${jpegAspect(path.join(PUBLIC, it.thumb))}"` : "";
-        if (it.type === "video")
-          return `<button class="tile"${ar} data-video="${url(it.src)}" data-full="${url(it.poster || it.thumb || "")}"${cap}>${img}<span class="play" aria-hidden="true"></span></button>`;
-        if (it.type === "pdf")
-          return `<button class="tile tile-pdf"${ar} data-pdf="${url(it.src)}"${cap}>${img}<span class="pdf-badge">PDF</span></button>`;
-        return `<button class="tile"${ar} data-full="${url(it.src)}"${cap}>${img}</button>`;
-      })
-      .join("\n");
+    const tiles = c.items.map((it, i) => tileHtml(it, `${c.title} ${i + 1}`, trueShapes)).join("\n");
     page(`${c.slug}.html`, c.title, `<h1 class="page-title">${esc(c.title)}</h1>
 <div class="gallery${trueShapes ? " gallery--true" : ""}">
 ${tiles || '<p class="empty">New work coming soon.</p>'}
@@ -215,8 +216,16 @@ ${tiles || '<p class="empty">New work coming soon.</p>'}
   }
 
   // Projects
+  // Linked media: pieces from the galleries, picked per entry in the admin.
+  const byId = new Map(categories.flatMap((c) => c.items.map((it) => [it.id, { it, c }])));
   const entries = projects.entries
-    .map((e, i) => `<details><summary>${String(i + 1).padStart(2, "0")} / ${esc(e.title)}</summary><p>${esc(e.body)}</p></details>`)
+    .map((e, i) => {
+      const linked = (e.media || []).map((id) => byId.get(id)).filter(Boolean);
+      const media = linked.length
+        ? `<div class="entry-media">${linked.map(({ it, c }) => tileHtml(it, `${e.title} — ${c.title}`, false)).join("")}</div>`
+        : "";
+      return `<details><summary>${String(i + 1).padStart(2, "0")} / ${esc(e.title)}</summary>${e.body ? `<p>${esc(e.body)}</p>` : ""}${media}</details>`;
+    })
     .join("\n");
   page("projects.html", "Projects / Experience", `<h1 class="page-title">Projects / Experience</h1>
 <p class="subtitle">${esc(projects.subtitle)}</p>

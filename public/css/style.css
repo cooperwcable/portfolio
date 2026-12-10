@@ -308,6 +308,7 @@ main { flex: 1; padding-bottom: 90px; }
 .lb-close { top: 8px; right: 12px; }
 .lb-prev { left: 8px; top: 50%; transform: translateY(-50%); }
 .lb-next { right: 8px; top: 50%; transform: translateY(-50%); }
+.lightbox.single :is(.lb-prev, .lb-next, .lb-count) { display: none; }
 .lb-count { position: absolute; bottom: 16px; left: 0; right: 0; text-align: center; color: #ccc; font-family: var(--mono); font-size: 12px; }
 
 /* ---------- Projects accordion ---------- */
@@ -343,6 +344,17 @@ main { flex: 1; padding-bottom: 90px; }
 }
 
 .accordion details[open] summary::after { transform: rotate(-135deg); }
+
+/* Pieces linked to a Projects entry (picked in the admin) */
+.entry-media {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 8px;
+  max-width: 820px;
+  margin: 0 0 22px;
+}
+.entry-media .tile { aspect-ratio: 4 / 3; }
+@media (max-width: 520px) { .entry-media { grid-template-columns: repeat(2, 1fr); gap: 6px; } }
 
 .accordion p {
   margin: 0 0 20px;
