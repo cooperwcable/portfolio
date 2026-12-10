@@ -22,6 +22,22 @@ if (tiles.length) {
   const count = lb.querySelector(".lb-count");
   let index = 0;
 
+  // Video controls stay out of the way while a video plays: they appear when you move the mouse over it
+  // or tap it, and hide again after a couple of seconds without movement. Paused videos keep their controls.
+  const quietControls = (v) => {
+    let idle = 0;
+    const hideSoon = () => {
+      clearTimeout(idle);
+      idle = setTimeout(() => { if (!v.paused) v.controls = false; }, 2200);
+    };
+    const reveal = () => { v.controls = true; hideSoon(); };
+    v.controls = false;
+    v.addEventListener("pointermove", reveal);
+    v.addEventListener("pointerdown", reveal);
+    v.addEventListener("pause", () => { clearTimeout(idle); v.controls = true; });
+    v.addEventListener("play", () => { if (v.controls) hideSoon(); });
+  };
+
   const show = (i) => {
     index = (i + tiles.length) % tiles.length;
     const t = tiles[index];
@@ -30,13 +46,17 @@ if (tiles.length) {
       const v = document.createElement("video");
       v.src = t.dataset.video;
       v.poster = t.dataset.full || "";
-      v.controls = true;
-      v.autoplay = true;
       v.playsInline = true;
       v.loop = true; // keeps looping in the player and in fullscreen
       // Backup for players that ignore "loop" (e.g. some phone fullscreen players): restart when it ends.
       v.addEventListener("ended", () => { v.currentTime = 0; v.play().catch(() => {}); });
+      quietControls(v);
       stage.appendChild(v);
+      // Start playing straight away. If the browser won't allow sound yet, play muted and show the controls.
+      v.play().catch(() => {
+        v.muted = true;
+        v.play().catch(() => {}).finally(() => v.dispatchEvent(new Event("pointermove")));
+      });
     } else if (t.dataset.pdf) {
       const f = document.createElement("iframe");
       f.src = t.dataset.pdf;
