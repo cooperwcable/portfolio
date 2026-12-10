@@ -310,6 +310,14 @@
           "thumb": "media/motion-design/thumbs/13-churchani-w-bgr-2-1.jpg"
         },
         {
+          "id": "7faea27b8d",
+          "type": "video",
+          "src": "media/motion-design/logo-explainer-simple-9a0bbd-web.mp4",
+          "title": "",
+          "poster": "media/motion-design/logo-explainer-simple-9a0bbd-web-poster-17e8.jpg",
+          "thumb": "media/motion-design/thumbs/logo-explainer-simple-9a0bbd-web-poster-17e8.jpg"
+        },
+        {
           "id": "8e9d6930da",
           "type": "video",
           "src": "media/motion-design/14-vfx-17-1.mp4",
