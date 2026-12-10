@@ -1,0 +1,13 @@
+/* True-shape gallery layout (see js/true-shapes.js). Optional: switch off in the admin
+   (About & Projects → Site settings → True-shape gallery layout) and this file stops being loaded. */
+
+.gallery--true { --ts-gap: 6px; }
+@media (min-width: 1001px) { .gallery--true { --ts-gap: 10px; } }
+
+/* Before the script has placed the pieces (or without it): a plain grid, already at true shapes. */
+.gallery--true .tile { aspect-ratio: auto; }
+.gallery--true:not(.ts-ready) { align-items: start; }
+
+/* Placed: each piece is positioned by the script. */
+.gallery--true.ts-ready { display: block; position: relative; }
+.gallery--true.ts-ready .tile { position: absolute; }

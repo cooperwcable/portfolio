@@ -9,6 +9,24 @@ const PUBLIC = path.join(ROOT, "public");
 const esc = (s = "") =>
   String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
+// Width ÷ height of a JPEG (read from its header), for the true-shape gallery layout. 1 if unknown.
+function jpegAspect(file) {
+  try {
+    const d = fs.readFileSync(file);
+    let i = 2;
+    while (i + 9 < d.length && d[i] === 0xff) {
+      const m = d[i + 1];
+      const len = d.readUInt16BE(i + 2);
+      if (m >= 0xc0 && m <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(m)) {
+        const h = d.readUInt16BE(i + 5), w = d.readUInt16BE(i + 7);
+        return w && h ? Math.round((w / h) * 1000) / 1000 : 1;
+      }
+      i += 2 + len;
+    }
+  } catch {}
+  return 1;
+}
+
 // Encode each path segment so file names with spaces etc. still work.
 const url = (p = "") => p.split("/").map(encodeURIComponent).join("/");
 
@@ -22,6 +40,8 @@ function build(content) {
   // Gallery viewer effects (css/gallery-fx.css + js/gallery-fx.js), only on gallery pages. Separate switch.
   const galleryFx = site.galleryFx !== false;
   const galleryFiles = new Set(categories.map((c) => `${c.slug}.html`));
+  // True-shape layout (pieces at their real proportions, staggered). Separate switch, off unless turned on.
+  const trueShapes = site.trueShapes === true;
 
   const pages = [
     ...categories.map((c) => ({ file: `${c.slug}.html`, title: c.title })),
@@ -40,6 +60,7 @@ ${pages.map((p) => `    <li><a href="${p.file}"${p.file === current ? ' aria-cur
   const footer = `<footer class="site-footer"><div class="wrap"><span>${esc(site.name.toUpperCase())}</span><a href="mailto:${esc(site.email)}">EMAIL ↗</a></div></footer>
 <script src="${ver("js/main.js")}"></script>${motion ? `\n<script src="${ver("js/motion.js")}"></script>` : ""}`;
   const galleryScript = `\n<script src="${ver("js/gallery-fx.js")}"></script>`;
+  const shapesScript = `\n<script src="${ver("js/true-shapes.js")}"></script>`;
 
   const page = (file, title, body) => {
     const fullTitle = file === "index.html" ? `${site.name} Portfolio` : `${title} | ${site.name} Portfolio`;
@@ -55,14 +76,14 @@ ${pages.map((p) => `    <li><a href="${p.file}"${p.file === current ? ' aria-cur
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400&display=swap">
-<link rel="stylesheet" href="${ver("css/style.css")}">${motion ? `\n<link rel="stylesheet" href="${ver("css/motion.css")}">\n<script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("motion");</script>` : ""}${galleryFx && galleryFiles.has(file) ? `\n<link rel="stylesheet" href="${ver("css/gallery-fx.css")}">` : ""}
+<link rel="stylesheet" href="${ver("css/style.css")}">${motion ? `\n<link rel="stylesheet" href="${ver("css/motion.css")}">\n<script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("motion");</script>` : ""}${galleryFx && galleryFiles.has(file) ? `\n<link rel="stylesheet" href="${ver("css/gallery-fx.css")}">` : ""}${trueShapes && galleryFiles.has(file) ? `\n<link rel="stylesheet" href="${ver("css/true-shapes.css")}">` : ""}
 </head>
 <body>
 ${header(file)}
 <main><div class="wrap">
 ${body}
 </div></main>
-${footer}${galleryFx && galleryFiles.has(file) ? galleryScript : ""}
+${footer}${trueShapes && galleryFiles.has(file) ? shapesScript : ""}${galleryFx && galleryFiles.has(file) ? galleryScript : ""}
 </body>
 </html>
 `;
@@ -98,15 +119,16 @@ ${[
         const alt = esc(it.title || `${c.title} ${i + 1}`);
         const cap = it.title ? ` data-title="${esc(it.title)}"` : "";
         const img = it.thumb ? `<img src="${url(it.thumb)}" alt="${alt}" loading="lazy">` : "";
+        const ar = trueShapes && it.thumb ? ` data-ar="${jpegAspect(path.join(PUBLIC, it.thumb))}"` : "";
         if (it.type === "video")
-          return `<button class="tile" data-video="${url(it.src)}" data-full="${url(it.poster || it.thumb || "")}"${cap}>${img}<span class="play" aria-hidden="true"></span></button>`;
+          return `<button class="tile"${ar} data-video="${url(it.src)}" data-full="${url(it.poster || it.thumb || "")}"${cap}>${img}<span class="play" aria-hidden="true"></span></button>`;
         if (it.type === "pdf")
-          return `<button class="tile tile-pdf" data-pdf="${url(it.src)}"${cap}>${img}<span class="pdf-badge">PDF</span></button>`;
-        return `<button class="tile" data-full="${url(it.src)}"${cap}>${img}</button>`;
+          return `<button class="tile tile-pdf"${ar} data-pdf="${url(it.src)}"${cap}>${img}<span class="pdf-badge">PDF</span></button>`;
+        return `<button class="tile"${ar} data-full="${url(it.src)}"${cap}>${img}</button>`;
       })
       .join("\n");
     page(`${c.slug}.html`, c.title, `<h1 class="page-title">${esc(c.title)}</h1>
-<div class="gallery">
+<div class="gallery${trueShapes ? " gallery--true" : ""}">
 ${tiles || '<p class="empty">New work coming soon.</p>'}
 </div>`);
   }

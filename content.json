@@ -4,7 +4,8 @@
     "tagline": "Media Production / Advertising",
     "email": "cooper.cable2@gmail.com",
     "motion": true,
-    "galleryFx": true
+    "galleryFx": true,
+    "trueShapes": true
   },
   "categories": [
     {

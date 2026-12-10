@@ -29,6 +29,8 @@ Close the Terminal window when you're done to stop the admin.
   `public/js/motion.js`. Visitors whose device has *Reduce Motion* turned on don't see them.
 - **Gallery viewer effects** (grow-from-tile, colour glow, thumbnail strip, hover spotlight) have
   their own switch in the same place. They live in `public/css/gallery-fx.css` and `public/js/gallery-fx.js`.
+- **True-shape gallery layout** (pieces at their real proportions in a staggered grid) has its own switch too.
+  It lives in `public/css/true-shapes.css` and `public/js/true-shapes.js`.
 - **iPhone photos (HEIC)** are converted to JPG automatically.
 - **Removed files** go to the `.trash` folder (not deleted), so you can get them back.
 - Click **Publish** and your live site updates within a couple of minutes (via GitHub Pages).
