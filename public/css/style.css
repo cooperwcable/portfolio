@@ -443,7 +443,7 @@ main { flex: 1; padding-bottom: 90px; }
 .cta-title {
   font-family: var(--serif);
   font-weight: 700;
-  font-size: clamp(22px, 2.4vw, 34px);
+  font-size: clamp(17px, 2.4vw, 34px); /* never larger than the About Me / Projects card titles */
   letter-spacing: 0.04em;
   line-height: 1.1;
   text-transform: uppercase;
