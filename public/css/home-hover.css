@@ -1,0 +1,26 @@
+/* Home cards: hover plays a short silent clip (or slowly zooms the cover when there's no clip).
+   Switch: admin → About & Projects → Site settings → "Home cards play on hover". */
+.card-media { display: block; position: relative; overflow: hidden; }
+.cards .card .card-media img { transition: transform 5s cubic-bezier(0.2, 0.6, 0.2, 1); }
+
+.card-media video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.45s ease;
+  pointer-events: none;
+}
+.card.is-playing .card-media video { opacity: 1; }
+
+/* No clip: a slow push-in on the cover instead */
+@media (hover: hover) and (pointer: fine) {
+  .card:not([data-hover-video]):hover .card-media img { transform: scale(1.07); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cards .card .card-media img { transition: none; }
+  .card:not([data-hover-video]):hover .card-media img { transform: none; }
+}

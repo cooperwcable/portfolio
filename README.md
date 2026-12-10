@@ -31,6 +31,9 @@ Close the Terminal window when you're done to stop the admin.
   their own switch in the same place. They live in `public/css/gallery-fx.css` and `public/js/gallery-fx.js`.
 - **True-shape gallery layout** (pieces at their real proportions in a staggered grid) has its own switch too.
   It lives in `public/css/true-shapes.css` and `public/js/true-shapes.js`.
+- **Home cards play on hover** and **Cinema mode** each have their own switch in Site settings. The 3D Work card's clip
+  is set by `hoverVideo` in content.json; other cards use the video whose thumbnail is the cover (no clip → slow zoom).
+  Files: `public/css|js/home-hover.*` and `public/css|js/cinema.*`.
 - **Link previews** (the picture and text shown when a link is shared): `node make-share-images.js` redraws the
   pictures in `public/media/site/share-*.jpg` (needs Google Chrome). Run it again after changing a cover.
 - **iPhone photos (HEIC)** are converted to JPG automatically.

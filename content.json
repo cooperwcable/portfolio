@@ -6,7 +6,9 @@
     "motion": true,
     "galleryFx": true,
     "trueShapes": true,
-    "linkedin": "https://www.linkedin.com/in/coopercable"
+    "linkedin": "https://www.linkedin.com/in/coopercable",
+    "homeHover": true,
+    "cinema": false
   },
   "categories": [
     {
@@ -202,7 +204,8 @@
           "poster": "media/3d-work/22-lebron-poster.jpg",
           "thumb": "media/3d-work/thumbs/22-lebron.jpg"
         }
-      ]
+      ],
+      "hoverVideo": "media/3d-work/14-blender-rough-draft-1.mp4"
     },
     {
       "slug": "motion-design",

@@ -1,0 +1,28 @@
+/* Cinema mode: on video-heavy galleries the page dims to near-black while you're in the work,
+   and fades back to beige at "Let's work together".
+   Switch: admin → About & Projects → Site settings → "Cinema mode". */
+@property --ink { syntax: "<color>"; inherits: true; initial-value: #000; }
+@property --line { syntax: "<color>"; inherits: true; initial-value: rgba(0, 0, 0, 0.25); }
+
+html { transition: --ink 0.9s ease, --line 0.9s ease; }
+
+/* Sits above the beige background and below everything else */
+.cinema-veil {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: #0c0b0a;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.9s ease;
+}
+
+html.cinema-on { --ink: #ece6dc; --line: rgba(236, 230, 220, 0.25); }
+html.cinema-on .cinema-veil { opacity: 1; }
+html.cinema-on { scrollbar-color: rgba(236, 230, 220, 0.45) transparent; }
+html.cinema-on ::selection { background: #ece6dc; color: #000; }
+
+@media (prefers-reduced-motion: reduce) {
+  html, .cinema-veil { transition: none; }
+}
+html.cinema-on ::-webkit-scrollbar-thumb { background-color: rgba(236, 230, 220, 0.45); }

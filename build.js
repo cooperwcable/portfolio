@@ -42,6 +42,19 @@ function build(content) {
   const galleryFiles = new Set(categories.map((c) => `${c.slug}.html`));
   // True-shape layout (pieces at their real proportions, staggered). Separate switch, off unless turned on.
   const trueShapes = site.trueShapes === true;
+  // Home cards play a short clip on hover (css/home-hover.css + js/home-hover.js). Off unless turned on.
+  const homeHover = site.homeHover === true;
+  // Cinema mode: video-heavy galleries dim to near-black as you scroll into the work. Off unless turned on.
+  const cinema = site.cinema === true;
+  const cinemaFiles = new Set(
+    categories.filter((c) => c.items.length && c.items.filter((i) => i.type === "video").length * 2 >= c.items.length).map((c) => `${c.slug}.html`)
+  );
+  // Clip for a home card: the category's hoverVideo, else the video whose thumbnail is the cover.
+  const hoverClip = (c) => {
+    if (c.hoverVideo && fs.existsSync(path.join(PUBLIC, c.hoverVideo))) return c.hoverVideo;
+    const match = c.items.find((i) => i.type === "video" && (i.thumb === c.cover || i.poster === c.cover));
+    return match ? match.src : "";
+  };
 
   const pages = [
     ...categories.map((c) => ({ file: `${c.slug}.html`, title: c.title })),
@@ -132,20 +145,21 @@ ${pages.map((p) => `    <li><a href="${p.file}"${p.file === current ? ' aria-cur
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(fullTitle)}</title>
 <meta name="description" content="${esc(describe(file, fullTitle))}">
+<meta name="theme-color" content="#e9e1d4">
 ${previewTags(file, fullTitle)}
 <link rel="icon" type="image/png" href="media/site/favicon.png">
 <link rel="apple-touch-icon" href="media/site/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400&display=swap">
-<link rel="stylesheet" href="${ver("css/style.css")}">${motion ? `\n<link rel="stylesheet" href="${ver("css/motion.css")}">\n<script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("motion");</script>` : ""}${galleryFx && galleryFiles.has(file) ? `\n<link rel="stylesheet" href="${ver("css/gallery-fx.css")}">` : ""}${trueShapes && galleryFiles.has(file) ? `\n<link rel="stylesheet" href="${ver("css/true-shapes.css")}">` : ""}
+<link rel="stylesheet" href="${ver("css/style.css")}">${motion ? `\n<link rel="stylesheet" href="${ver("css/motion.css")}">\n<script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("motion");</script>` : ""}${galleryFx && galleryFiles.has(file) ? `\n<link rel="stylesheet" href="${ver("css/gallery-fx.css")}">` : ""}${trueShapes && galleryFiles.has(file) ? `\n<link rel="stylesheet" href="${ver("css/true-shapes.css")}">` : ""}${homeHover && file === "index.html" ? `\n<link rel="stylesheet" href="${ver("css/home-hover.css")}">` : ""}${cinema && cinemaFiles.has(file) ? `\n<link rel="stylesheet" href="${ver("css/cinema.css")}">` : ""}
 </head>
 <body>
 ${header(file)}
 <main><div class="wrap">
 ${body}
 </div></main>
-${footer}${trueShapes && galleryFiles.has(file) ? shapesScript : ""}${galleryFx && galleryFiles.has(file) ? galleryScript : ""}
+${footer}${trueShapes && galleryFiles.has(file) ? shapesScript : ""}${galleryFx && galleryFiles.has(file) ? galleryScript : ""}${homeHover && file === "index.html" ? `\n<script src="${ver("js/home-hover.js")}"></script>` : ""}${cinema && cinemaFiles.has(file) ? `\n<script src="${ver("js/cinema.js")}"></script>` : ""}
 </body>
 </html>
 `;
@@ -156,7 +170,8 @@ ${footer}${trueShapes && galleryFiles.has(file) ? shapesScript : ""}${galleryFx 
   const cards = categories
     .map((c, i) => {
       const cover = c.cover || (c.items[0] && c.items[0].thumb) || "";
-      return `<a class="card" href="${c.slug}.html">${cover ? `<img src="${url(cover)}" alt="${esc(c.title)}">` : '<span class="card-empty"></span>'}<span class="card-label">${String(i + 1).padStart(2, "0")}<br>${esc(c.title)} →</span></a>`;
+      const clip = homeHover ? hoverClip(c) : "";
+      return `<a class="card" href="${c.slug}.html"${clip ? ` data-hover-video="${url(clip)}"` : ""}>${cover ? `<img src="${url(cover)}" alt="${esc(c.title)}">` : '<span class="card-empty"></span>'}<span class="card-label">${String(i + 1).padStart(2, "0")}<br>${esc(c.title)} →</span></a>`;
     })
     .join("\n");
   page("index.html", "Home", `<h1 class="page-title hero-title">${esc(site.name)}</h1>

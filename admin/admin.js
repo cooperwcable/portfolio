@@ -32,7 +32,7 @@ async function saveContent(msg = "Saved ✓") {
         categories: content.categories.map((c) => ({ slug: c.slug, cover: c.cover, items: c.items.map((i) => ({ id: i.id, title: i.title })) })),
         projects: content.projects,
         about: { bio: content.about.bio || "" },
-        site: { motion: content.site.motion !== false, galleryFx: content.site.galleryFx !== false, trueShapes: content.site.trueShapes === true },
+        site: { motion: content.site.motion !== false, galleryFx: content.site.galleryFx !== false, trueShapes: content.site.trueShapes === true, homeHover: content.site.homeHover === true, cinema: content.site.cinema === true },
       }),
     });
     toast(msg);
@@ -453,6 +453,20 @@ function renderAbout() {
   shapes.onchange = () => {
     content.site.trueShapes = shapes.checked;
     saveContent(shapes.checked ? "True-shape layout on ✓" : "True-shape layout off ✓");
+  };
+
+  const homeHover = $("#site-home-hover");
+  homeHover.checked = content.site.homeHover === true;
+  homeHover.onchange = () => {
+    content.site.homeHover = homeHover.checked;
+    saveContent(homeHover.checked ? "Home cards play on hover ✓" : "Home card hover clips off ✓");
+  };
+
+  const cinema = $("#site-cinema");
+  cinema.checked = content.site.cinema === true;
+  cinema.onchange = () => {
+    content.site.cinema = cinema.checked;
+    saveContent(cinema.checked ? "Cinema mode on ✓" : "Cinema mode off ✓");
   };
 
   const bio = $("#about-bio");
