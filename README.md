@@ -39,8 +39,7 @@ Close the Terminal window when you're done to stop the admin.
 - **Smooth page transitions, Next gallery link, Full-screen menu, Scroll depth** each have a switch in Site settings.
   Files: `public/css/transitions.css`, `public/css/next-gallery.css`, `public/css/big-menu.css` + `public/js/big-menu.js`
   (hover previews use each section's cover), and `public/js/depth.js`.
-- **Zoom into galleries** (switch): `public/css/home-zoom.css` + `public/js/home-zoom.js`. The full-screen menu only
-  replaces the written-out links below 1100px.
+- The full-screen menu only replaces the written-out links below 1100px.
 - **Linked media on Projects / Experience:** in About & Projects, each entry has "+ Link media" to pick pieces from your
   galleries. They show as small thumbnails inside that entry's dropdown and open in the same viewer.
 - **Link previews** (the picture and text shown when a link is shared): `node make-share-images.js` redraws the

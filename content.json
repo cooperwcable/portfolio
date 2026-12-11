@@ -11,11 +11,10 @@
     "cinema": false,
     "grain": true,
     "tilt": true,
-    "pageTransitions": true,
+    "pageTransitions": false,
     "nextGallery": true,
     "bigMenu": true,
-    "depth": true,
-    "homeZoom": true
+    "depth": true
   },
   "categories": [
     {

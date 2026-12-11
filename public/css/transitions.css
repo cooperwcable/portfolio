@@ -1,17 +1,28 @@
-/* Smooth page transitions: pages glide into each other instead of hard-loading, and a card's title
-   grows into the next page's title. Chrome, Edge and Safari 18.2+; other browsers just load normally.
-   Switch: admin → About & Projects → Site settings → "Smooth page transitions". */
+/* Smooth page transitions: the page you leave fades away on top of the new page, and a card's title glides into
+   the next page's title. Chrome, Edge and Safari 18.2+; other browsers just load normally.
+   Switch: admin → About & Projects → Site settings → "Smooth page transitions".
+
+   Flicker guards (an earlier page fade flashed white and made entrances skip):
+   - The new page sits still and fully solid underneath; only the old page fades. The two are never both
+     see-through, and the tan fill behind them means there is nothing white to show through anyway.
+   - The new page's own entrance animations play normally underneath, so nothing restarts or jumps back.
+   - A title that glides in from a card doesn't also play its fade-in (that made it blink). */
 @view-transition { navigation: auto; }
 
 /* The header gets its own layer for the transition, so lift it above the page or its menu would open underneath. */
 .site-header { view-transition-name: site-header; position: relative; z-index: 40; }
 
-::view-transition-old(root) { animation: vt-out 0.32s cubic-bezier(0.4, 0, 0.2, 1) both; }
-::view-transition-new(root) { animation: vt-in 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
-::view-transition-group(*) { animation-duration: 0.55s; animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1); }
+::view-transition { background: #ece5d5; }
+::view-transition-new(root) { animation: none; }
+::view-transition-old(root) { animation: vt-out 0.28s cubic-bezier(0.4, 0, 0.2, 1) both; }
+::view-transition-group(*) { animation-duration: 0.5s; animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1); }
+/* Header is the same on every page: switch instantly instead of cross-fading two copies. */
+::view-transition-old(site-header) { animation: none; display: none; }
+::view-transition-new(site-header) { animation: none; }
 
-@keyframes vt-out { to { opacity: 0; transform: translateY(-10px); } }
-@keyframes vt-in { from { opacity: 0; transform: translateY(16px); } }
+@keyframes vt-out { to { opacity: 0; } }
+
+.vt-arrived .page-title { animation: none !important; }
 
 @media (prefers-reduced-motion: reduce) {
   @view-transition { navigation: none; }
