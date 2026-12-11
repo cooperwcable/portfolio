@@ -14,7 +14,7 @@
     "pageTransitions": false,
     "nextGallery": true,
     "bigMenu": true,
-    "depth": true
+    "depth": false
   },
   "categories": [
     {
