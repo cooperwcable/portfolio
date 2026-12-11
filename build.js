@@ -51,7 +51,7 @@ function build(content) {
   // Card tilt on the home page (css/tilt.css + js/tilt.js). Off unless turned on.
   const tilt = site.tilt === true;
   // Gift pop-up on the home page, first visit only (css/gift.css + js/gift.js). On unless turned off.
-  const gift = site.gift !== false && fs.existsSync(path.join(PUBLIC, "media/site/gift-photo.webp"));
+  const gift = site.gift !== false && fs.existsSync(path.join(PUBLIC, "media/site/gift-photo.jpg"));
   const cinemaFiles = new Set(
     categories.filter((c) => c.items.length && c.items.filter((i) => i.type === "video").length * 2 >= c.items.length).map((c) => `${c.slug}.html`)
   );
@@ -160,7 +160,7 @@ ${previewTags(file, fullTitle)}
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400&display=swap">
 <link rel="stylesheet" href="${ver("css/style.css")}">${motion ? `\n<link rel="stylesheet" href="${ver("css/motion.css")}">\n<script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("motion");</script>` : ""}${galleryFx && galleryFiles.has(file) ? `\n<link rel="stylesheet" href="${ver("css/gallery-fx.css")}">` : ""}${trueShapes && galleryFiles.has(file) ? `\n<link rel="stylesheet" href="${ver("css/true-shapes.css")}">` : ""}${grain ? `\n<link rel="stylesheet" href="${ver("css/grain.css")}">` : ""}${homeHover && file === "index.html" ? `\n<link rel="stylesheet" href="${ver("css/home-hover.css")}">` : ""}${cinema && cinemaFiles.has(file) ? `\n<link rel="stylesheet" href="${ver("css/cinema.css")}">` : ""}${tilt && file === "index.html" ? `\n<link rel="stylesheet" href="${ver("css/tilt.css")}">` : ""}${gift && file === "index.html" ? `\n<link rel="stylesheet" href="${ver("css/gift.css")}">` : ""}
 </head>
-<body${gift && file === "index.html" ? ` data-gift-photo="${ver("media/site/gift-photo.webp")}"` : ""}>
+<body${gift && file === "index.html" ? ` data-gift-photo="${ver("media/site/gift-photo.jpg")}"` : ""}>
 ${header(file)}
 <main><div class="wrap">
 ${body}
