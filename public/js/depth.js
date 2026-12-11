@@ -1,12 +1,12 @@
 // Subtle scroll depth on gallery pages: columns drift at slightly different speeds as you scroll,
-// so the grid feels layered. Each column moves as one piece, so pieces never overlap.
+// so the grid feels layered. The top of the gallery starts flush; the drift builds as you scroll down. Each column moves as one piece, so pieces never overlap.
 // Larger screens only, and off for people who ask their device for reduced motion.
 (() => {
   const gallery = document.querySelector(".gallery");
   if (!gallery) return;
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const wide = matchMedia("(min-width: 700px)");
-  const AMP = [-22, 14, -10, 20, -16, 12]; // pixels each column drifts at the very start/end of the gallery
+  const AMP = [-28, 18, -14, 26, -20, 16]; // pixels each column has drifted by the end of the gallery
   let columns = [];
   let queued = false;
 
@@ -27,9 +27,9 @@
     const r = gallery.getBoundingClientRect();
     const vh = innerHeight;
     if (r.bottom < -200 || r.top > vh + 200) return; // off screen
-    const p = Math.min(1, Math.max(0, (vh - r.top) / (vh + r.height))) - 0.5; // -0.5 … 0.5 through the gallery
+    const p = Math.min(1, Math.max(0, scrollY / (r.height + vh * 0.25))); // 0 at the top of the page … 1 near the end
     columns.forEach((list, i) => {
-      const y = (AMP[i % AMP.length] * 2 * p).toFixed(1);
+      const y = (AMP[i % AMP.length] * p).toFixed(1);
       list.forEach((t) => (t.style.translate = `0 ${y}px`));
     });
   };

@@ -38,6 +38,8 @@
       show(links.find((a) => a.getAttribute("aria-current")) || links[0]);
     }
   }).observe(nav, { attributes: true, attributeFilter: ["class"] });
+  // Widening the window past the point where the links fit closes the menu (the links show in the header again).
+  matchMedia("(min-width: 1100px)").addEventListener("change", (e) => { if (e.matches) nav.classList.remove("open"); });
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && nav.classList.contains("open")) nav.classList.remove("open");
   });

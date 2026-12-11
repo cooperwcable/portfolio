@@ -14,7 +14,8 @@
     "pageTransitions": true,
     "nextGallery": true,
     "bigMenu": true,
-    "depth": true
+    "depth": true,
+    "homeZoom": true
   },
   "categories": [
     {
