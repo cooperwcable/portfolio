@@ -13,8 +13,7 @@
     "tilt": true,
     "pageTransitions": false,
     "nextGallery": true,
-    "bigMenu": true,
-    "depth": false
+    "bigMenu": true
   },
   "categories": [
     {

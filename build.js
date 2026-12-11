@@ -56,8 +56,6 @@ function build(content) {
   const nextGallery = site.nextGallery === true;
   // Full-screen menu with previews (css/big-menu.css + js/big-menu.js). Off unless turned on.
   const bigMenu = site.bigMenu === true;
-  // Subtle scroll depth on gallery pages (js/depth.js). Off unless turned on.
-  const depth = site.depth === true;
   // Name shared by a home card's title and the matching page title, so transitions can morph one into the other.
   const vt = (slug) => (transitions ? ` style="view-transition-name: t-${slug}"` : "");
   const cinemaFiles = new Set(
@@ -184,7 +182,7 @@ ${header(file)}
 <main><div class="wrap">
 ${body}
 </div></main>
-${footer}${trueShapes && galleryFiles.has(file) ? shapesScript : ""}${galleryFx && galleryFiles.has(file) ? galleryScript : ""}${homeHover && file === "index.html" ? `\n<script src="${ver("js/home-hover.js")}"></script>` : ""}${cinema && cinemaFiles.has(file) ? `\n<script src="${ver("js/cinema.js")}"></script>` : ""}${tilt && file === "index.html" ? `\n<script src="${ver("js/tilt.js")}"></script>` : ""}${bigMenu ? `\n<script src="${ver("js/big-menu.js")}"></script>` : ""}${depth && galleryFiles.has(file) ? `\n<script src="${ver("js/depth.js")}"></script>` : ""}
+${footer}${trueShapes && galleryFiles.has(file) ? shapesScript : ""}${galleryFx && galleryFiles.has(file) ? galleryScript : ""}${homeHover && file === "index.html" ? `\n<script src="${ver("js/home-hover.js")}"></script>` : ""}${cinema && cinemaFiles.has(file) ? `\n<script src="${ver("js/cinema.js")}"></script>` : ""}${tilt && file === "index.html" ? `\n<script src="${ver("js/tilt.js")}"></script>` : ""}${bigMenu ? `\n<script src="${ver("js/big-menu.js")}"></script>` : ""}
 </body>
 </html>
 `;
