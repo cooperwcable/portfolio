@@ -50,8 +50,6 @@ function build(content) {
   const grain = site.grain === true;
   // Card tilt on the home page (css/tilt.css + js/tilt.js). Off unless turned on.
   const tilt = site.tilt === true;
-  // Gift pop-up on the home page, first visit only (css/gift.css + js/gift.js). On unless turned off.
-  const gift = site.gift !== false && fs.existsSync(path.join(PUBLIC, "media/site/gift-photo.jpg"));
   // Smooth page transitions (css/transitions.css). Off unless turned on.
   const transitions = site.pageTransitions === true;
   // "Next gallery" link at the end of each gallery. Off unless turned on.
@@ -179,14 +177,14 @@ ${previewTags(file, fullTitle)}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400&display=swap">
-<link rel="stylesheet" href="${ver("css/style.css")}">${motion ? `\n<link rel="stylesheet" href="${ver("css/motion.css")}">\n<script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("motion");</script>` : ""}${galleryFx && galleryFiles.has(file) ? `\n<link rel="stylesheet" href="${ver("css/gallery-fx.css")}">` : ""}${trueShapes && galleryFiles.has(file) ? `\n<link rel="stylesheet" href="${ver("css/true-shapes.css")}">` : ""}${grain ? `\n<link rel="stylesheet" href="${ver("css/grain.css")}">` : ""}${homeHover && file === "index.html" ? `\n<link rel="stylesheet" href="${ver("css/home-hover.css")}">` : ""}${cinema && cinemaFiles.has(file) ? `\n<link rel="stylesheet" href="${ver("css/cinema.css")}">` : ""}${tilt && file === "index.html" ? `\n<link rel="stylesheet" href="${ver("css/tilt.css")}">` : ""}${gift && file === "index.html" ? `\n<link rel="stylesheet" href="${ver("css/gift.css")}">` : ""}${transitions ? `\n<link rel="stylesheet" href="${ver("css/transitions.css")}">` : ""}${nextGallery && galleryFiles.has(file) ? `\n<link rel="stylesheet" href="${ver("css/next-gallery.css")}">` : ""}${bigMenu ? `\n<link rel="stylesheet" href="${ver("css/big-menu.css")}">` : ""}
+<link rel="stylesheet" href="${ver("css/style.css")}">${motion ? `\n<link rel="stylesheet" href="${ver("css/motion.css")}">\n<script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("motion");</script>` : ""}${galleryFx && galleryFiles.has(file) ? `\n<link rel="stylesheet" href="${ver("css/gallery-fx.css")}">` : ""}${trueShapes && galleryFiles.has(file) ? `\n<link rel="stylesheet" href="${ver("css/true-shapes.css")}">` : ""}${grain ? `\n<link rel="stylesheet" href="${ver("css/grain.css")}">` : ""}${homeHover && file === "index.html" ? `\n<link rel="stylesheet" href="${ver("css/home-hover.css")}">` : ""}${cinema && cinemaFiles.has(file) ? `\n<link rel="stylesheet" href="${ver("css/cinema.css")}">` : ""}${tilt && file === "index.html" ? `\n<link rel="stylesheet" href="${ver("css/tilt.css")}">` : ""}${transitions ? `\n<link rel="stylesheet" href="${ver("css/transitions.css")}">` : ""}${nextGallery && galleryFiles.has(file) ? `\n<link rel="stylesheet" href="${ver("css/next-gallery.css")}">` : ""}${bigMenu ? `\n<link rel="stylesheet" href="${ver("css/big-menu.css")}">` : ""}
 </head>
-<body${gift && file === "index.html" ? ` data-gift-photo="${ver("media/site/gift-photo.jpg")}"` : ""}>
+<body>
 ${header(file)}
 <main><div class="wrap">
 ${body}
 </div></main>
-${footer}${trueShapes && galleryFiles.has(file) ? shapesScript : ""}${galleryFx && galleryFiles.has(file) ? galleryScript : ""}${homeHover && file === "index.html" ? `\n<script src="${ver("js/home-hover.js")}"></script>` : ""}${cinema && cinemaFiles.has(file) ? `\n<script src="${ver("js/cinema.js")}"></script>` : ""}${tilt && file === "index.html" ? `\n<script src="${ver("js/tilt.js")}"></script>` : ""}${gift && file === "index.html" ? `\n<script src="${ver("js/gift.js")}"></script>` : ""}${bigMenu ? `\n<script src="${ver("js/big-menu.js")}"></script>` : ""}${depth && galleryFiles.has(file) ? `\n<script src="${ver("js/depth.js")}"></script>` : ""}
+${footer}${trueShapes && galleryFiles.has(file) ? shapesScript : ""}${galleryFx && galleryFiles.has(file) ? galleryScript : ""}${homeHover && file === "index.html" ? `\n<script src="${ver("js/home-hover.js")}"></script>` : ""}${cinema && cinemaFiles.has(file) ? `\n<script src="${ver("js/cinema.js")}"></script>` : ""}${tilt && file === "index.html" ? `\n<script src="${ver("js/tilt.js")}"></script>` : ""}${bigMenu ? `\n<script src="${ver("js/big-menu.js")}"></script>` : ""}${depth && galleryFiles.has(file) ? `\n<script src="${ver("js/depth.js")}"></script>` : ""}
 </body>
 </html>
 `;

@@ -69,7 +69,7 @@ async function doSave(msg) {
         categories: content.categories.map((c) => ({ slug: c.slug, cover: c.cover, items: c.items.map((i) => ({ id: i.id, title: i.title })) })),
         projects: content.projects,
         about: { bio: content.about.bio || "" },
-        site: { motion: content.site.motion !== false, galleryFx: content.site.galleryFx !== false, trueShapes: content.site.trueShapes === true, homeHover: content.site.homeHover === true, cinema: content.site.cinema === true, grain: content.site.grain === true, tilt: content.site.tilt === true, pageTransitions: content.site.pageTransitions === true, nextGallery: content.site.nextGallery === true, bigMenu: content.site.bigMenu === true, depth: content.site.depth === true, gift: content.site.gift !== false },
+        site: { motion: content.site.motion !== false, galleryFx: content.site.galleryFx !== false, trueShapes: content.site.trueShapes === true, homeHover: content.site.homeHover === true, cinema: content.site.cinema === true, grain: content.site.grain === true, tilt: content.site.tilt === true, pageTransitions: content.site.pageTransitions === true, nextGallery: content.site.nextGallery === true, bigMenu: content.site.bigMenu === true, depth: content.site.depth === true },
       }),
     });
     content.rev = saved.rev;
@@ -522,13 +522,6 @@ function renderAbout() {
   tilt.onchange = () => {
     content.site.tilt = tilt.checked;
     saveContent(tilt.checked ? "Card tilt on ✓" : "Card tilt off ✓");
-  };
-
-  const gift = $("#site-gift");
-  gift.checked = content.site.gift !== false;
-  gift.onchange = () => {
-    content.site.gift = gift.checked;
-    saveContent(gift.checked ? "Gift pop-up on ✓" : "Gift pop-up off ✓");
   };
 
   [["pageTransitions", "#site-transitions", "Smooth page transitions"], ["nextGallery", "#site-next-gallery", "Next gallery link"],
