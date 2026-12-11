@@ -31,25 +31,28 @@
 <link rel="stylesheet" href="css/gallery-fx.css?v=1980c3cf">
 <link rel="stylesheet" href="css/true-shapes.css?v=c313482e">
 <link rel="stylesheet" href="css/grain.css?v=86b65cd2">
+<link rel="stylesheet" href="css/transitions.css?v=39849c22">
+<link rel="stylesheet" href="css/next-gallery.css?v=c5241b96">
+<link rel="stylesheet" href="css/big-menu.css?v=a87dc9d0">
 </head>
 <body>
-<header class="site-header"><div class="wrap">
+<header class="site-header has-big-menu"><div class="wrap">
   <a class="logo" href="index.html" aria-label="Cooper Cable — home"><img src="media/site/logo-cc.png" alt="Cooper Cable logo" width="78" height="53"></a>
   <div class="header-end">
   <nav class="nav" aria-label="Site"><button class="menu-toggle menu-close" aria-label="Close menu">Close</button><ul>
-    <li><a href="3d-work.html" aria-current="page">3D Work</a></li>
-    <li><a href="motion-design.html">Motion Design</a></li>
-    <li><a href="graphic-design.html">Graphic Design</a></li>
-    <li><a href="photography.html">Photography</a></li>
-    <li><a href="projects.html">Projects / Experience</a></li>
-    <li><a href="about.html">About Me</a></li>
+    <li><a href="3d-work.html" aria-current="page" data-preview="media/3d-work/thumbs/4k-test-77a712-poster-ae52.jpg">3D Work</a></li>
+    <li><a href="motion-design.html" data-preview="media/motion-design/thumbs/05-study-sprint-animation.jpg">Motion Design</a></li>
+    <li><a href="graphic-design.html" data-preview="media/graphic-design/thumbs/03.jpg">Graphic Design</a></li>
+    <li><a href="photography.html" data-preview="media/photography/thumbs/02.jpg">Photography</a></li>
+    <li><a href="projects.html" data-preview="media/motion-design/thumbs/11-final-3-1-1-poster-3b4b.jpg">Projects / Experience</a></li>
+    <li><a href="about.html" data-preview="media/site/cooper-photo-e97931.jpg">About Me</a></li>
   </ul></nav>
   <a class="contact-btn" href="mailto:cooper.cable2@gmail.com" data-contact>Contact</a>
   <button class="menu-toggle" aria-label="Open menu">Menu</button>
   </div>
 </div></header>
 <main><div class="wrap">
-<h1 class="page-title">3D Work</h1>
+<h1 class="page-title" style="view-transition-name: t-3d-work">3D Work</h1>
 <div class="gallery gallery--true">
 <button class="tile" data-ar="2.2" data-video="media/3d-work/4k-test-77a712.mp4" data-full="media/3d-work/4k-test-77a712-poster-ae52.jpg" data-title="Made Fully in BLENDER3d For Upcoming Client Feature Film "><img src="media/3d-work/thumbs/4k-test-77a712-poster-ae52.jpg" alt="Made Fully in BLENDER3d For Upcoming Client Feature Film " loading="lazy"><span class="play" aria-hidden="true"></span></button>
 <button class="tile" data-ar="2.671" data-video="media/3d-work/rain-84e502.mp4" data-full="media/3d-work/rain-84e502-poster-c34b.jpg" data-title="VFX Shot Made Fully In BLENDER3d For A Clients Short Film"><img src="media/3d-work/thumbs/rain-84e502-poster-c34b.jpg" alt="VFX Shot Made Fully In BLENDER3d For A Clients Short Film" loading="lazy"><span class="play" aria-hidden="true"></span></button>
@@ -76,6 +79,11 @@
 <button class="tile" data-ar="1.779" data-video="media/3d-work/21-tight-1-side-angle-v2-1.mp4" data-full="media/3d-work/21-tight-1-side-angle-v2-1-poster.jpg"><img src="media/3d-work/thumbs/21-tight-1-side-angle-v2-1.jpg" alt="3D Work 23" loading="lazy"><span class="play" aria-hidden="true"></span></button>
 <button class="tile" data-ar="0.562" data-video="media/3d-work/22-lebron.mp4" data-full="media/3d-work/22-lebron-poster.jpg"><img src="media/3d-work/thumbs/22-lebron.jpg" alt="3D Work 24" loading="lazy"><span class="play" aria-hidden="true"></span></button>
 </div>
+<a class="next-gallery" href="motion-design.html">
+  <span class="ng-text"><span class="ng-kicker">Next — 02</span>
+  <span class="ng-title"><span style="view-transition-name: t-motion-design">Motion Design</span> <span class="ng-arrow" aria-hidden="true">→</span></span></span>
+  <span class="ng-media"><img src="media/motion-design/thumbs/05-study-sprint-animation.jpg" alt="" loading="lazy"></span>
+</a>
 </div></main>
 <section class="contact-cta" aria-labelledby="contact-title"><div class="wrap">
   <p class="cta-kicker">Have a project in mind?</p>
@@ -102,5 +110,7 @@
 <script src="js/motion.js?v=3046b8db"></script>
 <script src="js/true-shapes.js?v=532dc736"></script>
 <script src="js/gallery-fx.js?v=3a08f543"></script>
+<script src="js/big-menu.js?v=f55d64eb"></script>
+<script src="js/depth.js?v=7841f864"></script>
 </body>
 </html>

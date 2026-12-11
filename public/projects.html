@@ -29,25 +29,27 @@
 <link rel="stylesheet" href="css/motion.css?v=42d5edaa">
 <script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("motion");</script>
 <link rel="stylesheet" href="css/grain.css?v=86b65cd2">
+<link rel="stylesheet" href="css/transitions.css?v=39849c22">
+<link rel="stylesheet" href="css/big-menu.css?v=a87dc9d0">
 </head>
 <body>
-<header class="site-header"><div class="wrap">
+<header class="site-header has-big-menu"><div class="wrap">
   <a class="logo" href="index.html" aria-label="Cooper Cable — home"><img src="media/site/logo-cc.png" alt="Cooper Cable logo" width="78" height="53"></a>
   <div class="header-end">
   <nav class="nav" aria-label="Site"><button class="menu-toggle menu-close" aria-label="Close menu">Close</button><ul>
-    <li><a href="3d-work.html">3D Work</a></li>
-    <li><a href="motion-design.html">Motion Design</a></li>
-    <li><a href="graphic-design.html">Graphic Design</a></li>
-    <li><a href="photography.html">Photography</a></li>
-    <li><a href="projects.html" aria-current="page">Projects / Experience</a></li>
-    <li><a href="about.html">About Me</a></li>
+    <li><a href="3d-work.html" data-preview="media/3d-work/thumbs/4k-test-77a712-poster-ae52.jpg">3D Work</a></li>
+    <li><a href="motion-design.html" data-preview="media/motion-design/thumbs/05-study-sprint-animation.jpg">Motion Design</a></li>
+    <li><a href="graphic-design.html" data-preview="media/graphic-design/thumbs/03.jpg">Graphic Design</a></li>
+    <li><a href="photography.html" data-preview="media/photography/thumbs/02.jpg">Photography</a></li>
+    <li><a href="projects.html" aria-current="page" data-preview="media/motion-design/thumbs/11-final-3-1-1-poster-3b4b.jpg">Projects / Experience</a></li>
+    <li><a href="about.html" data-preview="media/site/cooper-photo-e97931.jpg">About Me</a></li>
   </ul></nav>
   <a class="contact-btn" href="mailto:cooper.cable2@gmail.com" data-contact>Contact</a>
   <button class="menu-toggle" aria-label="Open menu">Menu</button>
   </div>
 </div></header>
 <main><div class="wrap">
-<h1 class="page-title">Projects / Experience</h1>
+<h1 class="page-title" style="view-transition-name: t-projects">Projects / Experience</h1>
 <p class="subtitle">Selected Projects &amp; Professional Experience</p>
 <hr class="rule">
 <div class="accordion">
@@ -84,5 +86,6 @@
 <footer class="site-footer"><div class="wrap"><span>COOPER CABLE</span><a href="mailto:cooper.cable2@gmail.com">EMAIL ↗</a><a href="https://www.linkedin.com/in/coopercable" target="_blank" rel="noopener">LINKEDIN ↗</a></div></footer>
 <script src="js/main.js?v=9b66ebbf"></script>
 <script src="js/motion.js?v=3046b8db"></script>
+<script src="js/big-menu.js?v=f55d64eb"></script>
 </body>
 </html>

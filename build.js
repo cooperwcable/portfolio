@@ -50,6 +50,16 @@ function build(content) {
   const grain = site.grain === true;
   // Card tilt on the home page (css/tilt.css + js/tilt.js). Off unless turned on.
   const tilt = site.tilt === true;
+  // Smooth page transitions (css/transitions.css). Off unless turned on.
+  const transitions = site.pageTransitions === true;
+  // "Next gallery" link at the end of each gallery. Off unless turned on.
+  const nextGallery = site.nextGallery === true;
+  // Full-screen menu with previews (css/big-menu.css + js/big-menu.js). Off unless turned on.
+  const bigMenu = site.bigMenu === true;
+  // Subtle scroll depth on gallery pages (js/depth.js). Off unless turned on.
+  const depth = site.depth === true;
+  // Name shared by a home card's title and the matching page title, so transitions can morph one into the other.
+  const vt = (slug) => (transitions ? ` style="view-transition-name: t-${slug}"` : "");
   const cinemaFiles = new Set(
     categories.filter((c) => c.items.length && c.items.filter((i) => i.type === "video").length * 2 >= c.items.length).map((c) => `${c.slug}.html`)
   );
@@ -66,11 +76,22 @@ function build(content) {
     { file: "about.html", title: "About Me" },
   ];
 
-  const header = (current) => `<header class="site-header"><div class="wrap">
+  const previewFor = (file) => {
+    const c = categories.find((x) => `${x.slug}.html` === file);
+    if (c) return c.cover || (c.items[0] && c.items[0].thumb) || "";
+    if (file === "about.html") return about.photo || "";
+    if (file === "projects.html") {
+      const id = (projects.entries.find((e) => (e.media || []).length) || {}).media?.[0];
+      const hit = id && categories.flatMap((x) => x.items).find((it) => it.id === id);
+      return hit ? hit.thumb || "" : "";
+    }
+    return "";
+  };
+  const header = (current) => `<header class="site-header${bigMenu ? " has-big-menu" : ""}"><div class="wrap">
   <a class="logo" href="index.html" aria-label="${esc(site.name)} — home"><img src="media/site/logo-cc.png" alt="${esc(site.name)} logo" width="78" height="53"></a>
   <div class="header-end">
   <nav class="nav" aria-label="Site"><button class="menu-toggle menu-close" aria-label="Close menu">Close</button><ul>
-${pages.map((p) => `    <li><a href="${p.file}"${p.file === current ? ' aria-current="page"' : ""}>${esc(p.title)}</a></li>`).join("\n")}
+${pages.map((p) => `    <li><a href="${p.file}"${p.file === current ? ' aria-current="page"' : ""}${bigMenu && previewFor(p.file) ? ` data-preview="${url(previewFor(p.file))}"` : ""}>${esc(p.title)}</a></li>`).join("\n")}
   </ul></nav>
   <a class="contact-btn" href="mailto:${esc(site.email)}" data-contact>Contact</a>
   <button class="menu-toggle" aria-label="Open menu">Menu</button>
@@ -156,14 +177,14 @@ ${previewTags(file, fullTitle)}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400&display=swap">
-<link rel="stylesheet" href="${ver("css/style.css")}">${motion ? `\n<link rel="stylesheet" href="${ver("css/motion.css")}">\n<script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("motion");</script>` : ""}${galleryFx && galleryFiles.has(file) ? `\n<link rel="stylesheet" href="${ver("css/gallery-fx.css")}">` : ""}${trueShapes && galleryFiles.has(file) ? `\n<link rel="stylesheet" href="${ver("css/true-shapes.css")}">` : ""}${grain ? `\n<link rel="stylesheet" href="${ver("css/grain.css")}">` : ""}${homeHover && file === "index.html" ? `\n<link rel="stylesheet" href="${ver("css/home-hover.css")}">` : ""}${cinema && cinemaFiles.has(file) ? `\n<link rel="stylesheet" href="${ver("css/cinema.css")}">` : ""}${tilt && file === "index.html" ? `\n<link rel="stylesheet" href="${ver("css/tilt.css")}">` : ""}
+<link rel="stylesheet" href="${ver("css/style.css")}">${motion ? `\n<link rel="stylesheet" href="${ver("css/motion.css")}">\n<script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("motion");</script>` : ""}${galleryFx && galleryFiles.has(file) ? `\n<link rel="stylesheet" href="${ver("css/gallery-fx.css")}">` : ""}${trueShapes && galleryFiles.has(file) ? `\n<link rel="stylesheet" href="${ver("css/true-shapes.css")}">` : ""}${grain ? `\n<link rel="stylesheet" href="${ver("css/grain.css")}">` : ""}${homeHover && file === "index.html" ? `\n<link rel="stylesheet" href="${ver("css/home-hover.css")}">` : ""}${cinema && cinemaFiles.has(file) ? `\n<link rel="stylesheet" href="${ver("css/cinema.css")}">` : ""}${tilt && file === "index.html" ? `\n<link rel="stylesheet" href="${ver("css/tilt.css")}">` : ""}${transitions ? `\n<link rel="stylesheet" href="${ver("css/transitions.css")}">` : ""}${nextGallery && galleryFiles.has(file) ? `\n<link rel="stylesheet" href="${ver("css/next-gallery.css")}">` : ""}${bigMenu ? `\n<link rel="stylesheet" href="${ver("css/big-menu.css")}">` : ""}
 </head>
 <body>
 ${header(file)}
 <main><div class="wrap">
 ${body}
 </div></main>
-${footer}${trueShapes && galleryFiles.has(file) ? shapesScript : ""}${galleryFx && galleryFiles.has(file) ? galleryScript : ""}${homeHover && file === "index.html" ? `\n<script src="${ver("js/home-hover.js")}"></script>` : ""}${cinema && cinemaFiles.has(file) ? `\n<script src="${ver("js/cinema.js")}"></script>` : ""}${tilt && file === "index.html" ? `\n<script src="${ver("js/tilt.js")}"></script>` : ""}
+${footer}${trueShapes && galleryFiles.has(file) ? shapesScript : ""}${galleryFx && galleryFiles.has(file) ? galleryScript : ""}${homeHover && file === "index.html" ? `\n<script src="${ver("js/home-hover.js")}"></script>` : ""}${cinema && cinemaFiles.has(file) ? `\n<script src="${ver("js/cinema.js")}"></script>` : ""}${tilt && file === "index.html" ? `\n<script src="${ver("js/tilt.js")}"></script>` : ""}${bigMenu ? `\n<script src="${ver("js/big-menu.js")}"></script>` : ""}${depth && galleryFiles.has(file) ? `\n<script src="${ver("js/depth.js")}"></script>` : ""}
 </body>
 </html>
 `;
@@ -175,7 +196,7 @@ ${footer}${trueShapes && galleryFiles.has(file) ? shapesScript : ""}${galleryFx 
     .map((c, i) => {
       const cover = c.cover || (c.items[0] && c.items[0].thumb) || "";
       const clip = homeHover ? hoverClip(c) : "";
-      return `<a class="card" href="${c.slug}.html"${clip ? ` data-hover-video="${url(clip)}"` : ""}>${cover ? `<img src="${url(cover)}" alt="${esc(c.title)}">` : '<span class="card-empty"></span>'}<span class="card-label">${String(i + 1).padStart(2, "0")}<br>${esc(c.title)} →</span></a>`;
+      return `<a class="card" href="${c.slug}.html"${clip ? ` data-hover-video="${url(clip)}"` : ""}>${cover ? `<img src="${url(cover)}" alt="${esc(c.title)}">` : '<span class="card-empty"></span>'}<span class="card-label">${String(i + 1).padStart(2, "0")}<br><span class="card-title"${vt(c.slug)}>${esc(c.title)}</span> →</span></a>`;
     })
     .join("\n");
   page("index.html", "Home", `<h1 class="page-title hero-title">${esc(site.name)}</h1>
@@ -189,7 +210,7 @@ ${[
     ["about.html", "About Me", "Bio, résumé & cover letter"],
     ["projects.html", "Projects / Experience", projects.subtitle || "Selected projects & experience"],
   ]
-    .map(([href, title, sub], i) => `<a class="more-link" href="${href}"><span class="more-num">${String(categories.length + i + 1).padStart(2, "0")}</span><span class="more-title">${esc(title)}</span><span class="more-sub">${esc(sub)}</span><span class="more-arrow" aria-hidden="true">→</span></a>`)
+    .map(([href, title, sub], i) => `<a class="more-link" href="${href}"><span class="more-num">${String(categories.length + i + 1).padStart(2, "0")}</span><span class="more-title"${vt(href.replace(".html", ""))}>${esc(title)}</span><span class="more-sub">${esc(sub)}</span><span class="more-arrow" aria-hidden="true">→</span></a>`)
     .join("\n")}
 </nav>`);
 
@@ -209,10 +230,20 @@ ${[
   // Gallery pages
   for (const c of categories) {
     const tiles = c.items.map((it, i) => tileHtml(it, `${c.title} ${i + 1}`, trueShapes)).join("\n");
-    page(`${c.slug}.html`, c.title, `<h1 class="page-title">${esc(c.title)}</h1>
+    const ci = categories.indexOf(c);
+    const nx = categories[(ci + 1) % categories.length];
+    const nxCover = nx.cover || (nx.items[0] && nx.items[0].thumb) || "";
+    const nextLink = nextGallery && categories.length > 1
+      ? `\n<a class="next-gallery" href="${nx.slug}.html">
+  <span class="ng-text"><span class="ng-kicker">Next — ${String(categories.indexOf(nx) + 1).padStart(2, "0")}</span>
+  <span class="ng-title"><span${vt(nx.slug)}>${esc(nx.title)}</span> <span class="ng-arrow" aria-hidden="true">→</span></span></span>
+  ${nxCover ? `<span class="ng-media"><img src="${url(nxCover)}" alt="" loading="lazy"></span>` : ""}
+</a>`
+      : "";
+    page(`${c.slug}.html`, c.title, `<h1 class="page-title"${vt(c.slug)}>${esc(c.title)}</h1>
 <div class="gallery${trueShapes ? " gallery--true" : ""}">
 ${tiles || '<p class="empty">New work coming soon.</p>'}
-</div>`);
+</div>${nextLink}`);
   }
 
   // Projects
@@ -230,7 +261,7 @@ ${tiles || '<p class="empty">New work coming soon.</p>'}
       return `<details><summary>${String(i + 1).padStart(2, "0")} / ${esc(e.title)}</summary>${paras(e.body)}${media}</details>`;
     })
     .join("\n");
-  page("projects.html", "Projects / Experience", `<h1 class="page-title">Projects / Experience</h1>
+  page("projects.html", "Projects / Experience", `<h1 class="page-title"${vt("projects")}>Projects / Experience</h1>
 <p class="subtitle">${esc(projects.subtitle)}</p>
 <hr class="rule">
 <div class="accordion">
@@ -245,7 +276,7 @@ ${entries}
   ${about.photo ? `<img class="about-photo" src="${url(about.photo)}" alt="Portrait of ${esc(site.name)}" width="1046" height="1320">` : ""}
 </section>
 ` : "";
-  page("about.html", "About Me", `<h1 class="page-title">About Me</h1>
+  page("about.html", "About Me", `<h1 class="page-title"${vt("about")}>About Me</h1>
 ${intro}<div class="about">
   <div>
     <img src="${url(about.resumePreview)}" alt="Preview of ${esc(site.name)}'s résumé">

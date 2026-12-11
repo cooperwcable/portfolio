@@ -1,0 +1,43 @@
+/* "Next gallery" link at the end of each gallery page.
+   Switch: admin → About & Projects → Site settings → "Next gallery link". */
+.next-gallery {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin: clamp(40px, 6vw, 72px) 0 0;
+  padding: clamp(18px, 2.4vw, 28px) 0;
+  border-top: 1px solid var(--line);
+  text-decoration: none;
+  color: var(--ink);
+}
+.ng-text { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.ng-kicker { font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; }
+.ng-title {
+  font-family: var(--serif);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-size: clamp(30px, 5.4vw, 64px);
+  line-height: 1;
+}
+.ng-arrow { display: inline-block; font-weight: 400; transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.ng-media {
+  flex: 0 0 auto;
+  width: clamp(110px, 22vw, 260px);
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 6px;
+  background: var(--card);
+}
+.ng-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.next-gallery:hover .ng-arrow, .next-gallery:focus-visible .ng-arrow { transform: translateX(10px); }
+.next-gallery:hover .ng-media img, .next-gallery:focus-visible .ng-media img { transform: scale(1.06); }
+
+@media (max-width: 520px) {
+  .next-gallery { gap: 14px; }
+  .ng-media { width: 96px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ng-arrow, .ng-media img { transition: none; }
+}

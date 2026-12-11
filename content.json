@@ -10,7 +10,11 @@
     "homeHover": true,
     "cinema": false,
     "grain": true,
-    "tilt": true
+    "tilt": true,
+    "pageTransitions": true,
+    "nextGallery": true,
+    "bigMenu": true,
+    "depth": true
   },
   "categories": [
     {
