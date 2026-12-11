@@ -229,6 +229,7 @@ const server = http.createServer(async (req, res) => {
         if (typeof next.site.cinema === "boolean") content.site.cinema = next.site.cinema;
         if (typeof next.site.grain === "boolean") content.site.grain = next.site.grain;
         if (typeof next.site.tilt === "boolean") content.site.tilt = next.site.tilt;
+        if (typeof next.site.gift === "boolean") content.site.gift = next.site.gift;
       }
       if (next.about && typeof next.about.bio === "string") content.about.bio = next.about.bio.slice(0, 5000);
       if (next.projects && Array.isArray(next.projects.entries)) {
